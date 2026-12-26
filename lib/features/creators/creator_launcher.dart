@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../models/models.dart';
+import '../../models/models.dart' hide CreatorSession;
 import '../../state/app_store.dart';
 import 'creator_schema.dart';
 import 'creator_session.dart';

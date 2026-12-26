@@ -34,7 +34,6 @@ import 'state/app_store.dart';
 import 'theme.dart';
 import 'screens/chats_screen.dart';
 import 'screens/characters_screen.dart';
-import 'screens/discover_screen.dart';
 import 'screens/more_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/web_pair_first_screen.dart';
@@ -797,7 +796,7 @@ class RootShell extends StatefulWidget {
 }
 
 class _RootShellState extends State<RootShell> {
-  static const _tabOrder = ['chats', 'characters', 'discover', 'more'];
+  static const _tabOrder = ['chats', 'characters', 'more'];
 
   // Wave CY.18.150: stable identity for the 4-tab IndexedStack. When the
   // Discover webview flips `wantsFullWidthContent`, the shell rebuilds the
@@ -936,15 +935,12 @@ class _RootShellState extends State<RootShell> {
       ActiveTabGate(
           active: index == 1, childBuilder: (_) => CharactersScreen()),
       ActiveTabGate(
-          active: index == 2, childBuilder: (_) => DiscoverScreen()),
-      ActiveTabGate(
-          active: index == 3, childBuilder: (_) => MoreScreen()),
+          active: index == 2, childBuilder: (_) => MoreScreen()),
     ];
-    const labels = ['Chats', 'Library', 'Discover', 'More'];
+    const labels = ['Chats', 'Biblioteca', 'Más'];
     const icons = [
       Icons.chat_bubble_outline,
       Icons.people_outline,
-      Icons.explore_outlined,
       Icons.more_horiz,
     ];
 
