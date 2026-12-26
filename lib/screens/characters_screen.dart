@@ -1839,10 +1839,13 @@ class _OrgChip extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: EmberColors.textMid),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style:
-                TextStyle(color: EmberColors.textHigh, fontSize: 12),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: EmberColors.textHigh, fontSize: 12),
+            ),
           ),
           if (trailingIcon != null) ...[
             const SizedBox(width: 2),
