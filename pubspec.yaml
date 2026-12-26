@@ -255,6 +255,7 @@ flutter:
   # Wave CY.18.181: dynamic scene backgrounds. The manifest and the
   # images/ subdir are listed separately (Flutter does NOT recurse).
   assets:
+    - assets/rebuild/creadores.json
     - assets/examples/
     - assets/examples/avatars/
     - assets/scene_bg/manifest.json

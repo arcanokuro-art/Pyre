@@ -11,7 +11,8 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 - El almacenamiento incluye revisiones de perfil, escritura transaccional y copia de SQLite. Aún falta migrar y restaurar datos de la aplicación original.
 - La simulación valida ámbito, revisión, autorización, conocimiento, cronología, presupuesto de eventos, pausa y control del usuario. La aplicación del lote es atómica. El motor todavía no tiene planificador conectado al chat ni llamadas de API.
 - Se añadió inicialización del puente en Linux y Android y preparación de compilación nativa. La generación de bindings se realiza antes de compilar.
-- La interfaz original se conserva durante la migración. Los cuatro creadores nativos y la paridad de navegación y chat siguen pendientes.
+- La interfaz original se conserva durante la migración. Se prepararon cuatro vistas de formulario Flutter con esquemas de controles estáticos, listas repetibles y selección de recursos. Todavía no están conectadas al flujo de creación, ni se ha verificado su paridad completa.
+- Quedan pendientes las asociaciones de lorebooks y avatar en su lugar nativo, las condiciones y el orden de todos los controles dinámicos, la integración con la biblioteca y el chat, y la comparación visual.
 
 ## Estado de requisitos
 
@@ -20,7 +21,7 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 | R01–R02 | Base conservada, falta comparar y probar capturas y flujos |
 | R03 | Semántica de checkpoints de la base inspeccionada, migración pendiente |
 | R04 | Adaptadores de la base por migrar y probar |
-| R05–R09 | Contratos y almacenamiento iniciales, faltan formularios, constantes, vínculos, lorebooks y recursos |
+| R05–R09 | Formularios y recursos en desarrollo, pendientes de integración y pruebas de paridad |
 | R10–R11 | Historial e intercambio pendientes de integración |
 | R12 | SQLite inicial, falta migración, restauración y bóveda |
 | R13 | Traducción completa pendiente |
@@ -61,4 +62,4 @@ Los bindings se generan localmente o en CI. El workflow de validación no public
 
 ## Evidencia y límites
 
-La verificación de los cuatro hashes y la sintaxis de los scripts de empaquetado se ejecutaron localmente. El primer workflow aprobó 9 pruebas Rust y Clippy. Android falló al preparar el SDK y Linux encontró avisos preexistentes durante el análisis Flutter. Se ajustó el workflow para volver a validar ambos sistemas. El entorno de preparación carecía de Rust y Flutter, por lo que las pruebas de compilación se delegan al workflow de la rama. Consultar sus resultados antes de considerar válido el puente o los paquetes. Queda pendiente registrar resultados concretos de CI y pruebas físicas.
+La verificación de los cuatro hashes y la sintaxis de los scripts de empaquetado se ejecutaron localmente. La tercera ejecución aprobó 16 pruebas Rust y Clippy. La generación del puente reveló un conflicto de documentación Rust que se corrigió. La compilación y las pruebas de interfaz requieren una nueva ejecución de CI. El entorno de preparación carecía de Rust y Flutter, por lo que las pruebas de compilación se delegan al workflow de la rama. Consultar sus resultados antes de considerar válido el puente o los paquetes. Queda pendiente registrar resultados concretos de CI y pruebas físicas.
