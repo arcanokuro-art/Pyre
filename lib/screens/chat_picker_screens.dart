@@ -408,7 +408,7 @@ class _OrganizedCharacterPickerBodyState
     // inflates on-screen rows — same virtualization as the library tab.
     final rows = <Widget Function()>[];
     if (onHome && liveFolders.isNotEmpty) {
-      rows.add(() => _sectionLabel('FOLDERS'));
+      rows.add(() => _sectionLabel('CARPETAS'));
       for (final f in liveFolders) {
         final count = selectableIn(f);
         rows.add(() => ListTile(
@@ -416,7 +416,7 @@ class _OrganizedCharacterPickerBodyState
                   Icon(Icons.folder_outlined, color: EmberColors.textMid),
               title: Text(f.name),
               subtitle: Text(
-                '$count character${count == 1 ? '' : 's'}',
+                '$count personaje${count == 1 ? '' : 's'}',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               trailing: const Icon(Icons.chevron_right, size: 18),
@@ -426,7 +426,7 @@ class _OrganizedCharacterPickerBodyState
       rows.add(() => const SizedBox(height: 8));
     }
     if (organized.favs.isNotEmpty) {
-      rows.add(() => _sectionLabel('FAVORITES'));
+      rows.add(() => _sectionLabel('FAVORITOS'));
       for (final c in organized.favs) {
         rows.add(() => widget.buildRow(c));
       }

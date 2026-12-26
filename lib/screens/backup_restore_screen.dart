@@ -435,7 +435,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, setSt) {
-          final canReset = ctl.text.trim().toLowerCase() == 'reset';
+          final canReset = ctl.text.trim().toLowerCase() == 'restablecer';
           return AlertDialog(
             title: const Text('Escribe para confirmar'),
             content: Column(
@@ -443,12 +443,12 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                    'Solo podrás deshacerlo desde el respaldo. Escribe "reset" para confirmar.'),
+                    'Solo podrás deshacerlo desde el respaldo. Escribe "restablecer" para confirmar.'),
                 const SizedBox(height: 12),
                 TextField(
                   controller: ctl,
                   autofocus: true,
-                  decoration: const InputDecoration(hintText: 'reset'),
+                  decoration: const InputDecoration(hintText: 'restablecer'),
                   onChanged: (_) => setSt(() {}),
                 ),
               ],

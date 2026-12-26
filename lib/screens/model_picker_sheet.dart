@@ -144,7 +144,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
                 decoration: const InputDecoration(
-                  hintText: 'Search…',
+                  hintText: 'Buscar…',
                   prefixIcon: Icon(Icons.search, size: 18),
                   isDense: true,
                 ),

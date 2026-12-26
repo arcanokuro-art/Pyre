@@ -6,6 +6,34 @@ import 'creator_resources.dart';
 
 /// Formulario nativo basado en las claves y opciones de la referencia verificada.
 /// Las secciones con recursos y listas se integran mediante [sectionContent].
+// Las etiquetas traducidas conservan los valores originales al guardar.
+const _optionLabelsEsMx = <String, String>{
+  'High-waisted': 'Cintura alta',
+  'Tie-side': 'Lazos laterales',
+  'High-leg': 'Corte alto en pierna',
+  'Low-rise': 'Cintura baja',
+  'French-cut': 'Corte francés',
+  'Halter': 'Con tira al cuello',
+  'Halter con lazo al cuello y lazo trasero': 'Con lazo al cuello y en la espalda',
+  'Buzz cut': 'Corte al ras',
+  'Buzz Cut': 'Corte al ras',
+  'Bowl cut': 'Corte de tazón',
+  'Long Bob': 'Bob largo',
+  'Wolf cut': 'Corte lobo',
+  'Wolf Cut': 'Corte lobo',
+  'Blunt Bob': 'Bob recto',
+  'French Bob': 'Bob francés',
+  'Italian Bob': 'Bob italiano',
+  'Hime cut': 'Corte hime',
+  'Octopus cut': 'Corte pulpo',
+  'Jellyfish cut': 'Corte medusa',
+  'Crew Cut': 'Corte militar corto',
+  'Low Fade': 'Degradado bajo',
+  'High Fade': 'Degradado alto',
+  'Side Part': 'Raya lateral',
+  'Top Knot': 'Moño alto',
+};
+
 typedef CreatorSectionContent = Widget Function(String sectionId, JsonMap data, VoidCallback changed);
 
 class CreatorForm extends StatefulWidget {
@@ -150,7 +178,7 @@ class _CreatorFormState extends State<CreatorForm> {
             decoration: InputDecoration(labelText: label),
             items: [
               for (final option in options)
-                DropdownMenuItem(value: option['value'], child: Text(option['label']!, overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: option['value'], child: Text(_optionLabelsEsMx[option['label']] ?? option['label']!, overflow: TextOverflow.ellipsis)),
             ],
             onChanged: field['disabled'] == true ? null : (v) {
               if (v == null) return;
