@@ -18,7 +18,7 @@ Package: pyre-dev
 Version: 1.2.3+17~dev
 Architecture: amd64
 Maintainer: Pyre development
-Depends: libgtk-3-0, libsecret-1-0, libstdc++6
+Depends: libgtk-3-0, libsecret-1-0, libnotify4, libayatana-appindicator3-1, libstdc++6
 Description: Pyre, compilación de desarrollo
  Paquete de pruebas de la reconstrucción de Pyre.
 CONTROL
