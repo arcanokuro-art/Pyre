@@ -8,9 +8,9 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 - Se inspeccionaron la navegación Flutter, el chat, los modelos, el almacenamiento de memoria, las huellas de rama, los servicios de API y el ensamblador de prompts de la base.
 - Se introdujo un workspace Rust con dominio, almacenamiento SQLite, simulación y superficie de puente.
 - Se añadieron módulos de memoria con huellas compatibles con Dart, activación contextual de lorebooks y planificación de contexto con presupuesto.
-- Se prepararon adaptadores HTTP/SSE de OpenAI compatible y Anthropic. Las pruebas locales de estos adaptadores y su integración con el chat están pendientes de CI.
+- Se prepararon adaptadores HTTP/SSE de OpenAI compatible y Anthropic, con cancelación, límites de trabajos y lectura incremental mediante el puente. La integración con la pantalla de chat y las pruebas con proveedores reales siguen pendientes.
 - El almacenamiento incluye revisiones de perfil, escritura transaccional y copia de SQLite. Aún falta migrar y restaurar datos de la aplicación original.
-- La simulación valida ámbito, revisión, autorización, conocimiento, cronología, presupuesto de eventos, pausa y control del usuario. La aplicación del lote es atómica. El motor todavía no tiene planificador conectado al chat ni llamadas de API.
+- La simulación valida ámbito, revisión, autorización, conocimiento, cronología, presupuesto de eventos, pausa y control del usuario. La aplicación del lote es atómica. Se añadió un planificador determinista de candidatos con modos clásico, dinámico y autónomo. Su conexión al chat y la generación de candidatos siguen pendientes.
 - Se añadió inicialización del puente en Linux y Android y preparación de compilación nativa. La generación de bindings se realiza antes de compilar.
 - La interfaz original se conserva durante la migración. Se prepararon cuatro vistas de formulario Flutter con esquemas de controles estáticos, listas repetibles y selección de recursos. Todavía no están conectadas al flujo de creación, ni se ha verificado su paridad completa.
 - Quedan pendientes las asociaciones de lorebooks y avatar en su lugar nativo, las condiciones y el orden de todos los controles dinámicos, la integración con la biblioteca y el chat, y la comparación visual.
@@ -63,4 +63,4 @@ Los bindings se generan localmente o en CI. El workflow de validación no public
 
 ## Evidencia y límites
 
-La verificación de los cuatro hashes y la sintaxis de los scripts de empaquetado se ejecutaron localmente. La tercera ejecución aprobó 16 pruebas Rust y Clippy. La generación del puente reveló un conflicto de documentación Rust que se corrigió. La compilación y las pruebas de interfaz requieren una nueva ejecución de CI. El entorno de preparación carecía de Rust y Flutter, por lo que las pruebas de compilación se delegan al workflow de la rama. Consultar sus resultados antes de considerar válido el puente o los paquetes. Queda pendiente registrar resultados concretos de CI y pruebas físicas.
+Se verificaron localmente los cuatro hashes y la sintaxis de los scripts de empaquetado. La cuarta ejecución aprobó Rust y el análisis Flutter, pero falló en dos pruebas nuevas de interfaz y en Android por la versión de Gradle. Se corrigieron las pruebas y se actualizó Gradle. La quinta ejecución aprobó Rust y Clippy. Las pruebas Flutter, la compilación y el empaquetado de esa ejecución se deben consultar en CI. Los cambios posteriores requieren otra ejecución. No se han realizado pruebas físicas de instalación.

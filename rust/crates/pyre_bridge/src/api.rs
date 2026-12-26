@@ -162,3 +162,41 @@ pub fn plan_prompt_json(document: String) -> String {
             .map_err(|_| invalid_json())
     })())
 }
+
+/// Genera una propuesta sin persistirla. La confirmación usa apply_simulation_json.
+#[flutter_rust_bridge::frb]
+pub fn plan_simulation_json(snapshot: String, request: String) -> String {
+    response((|| {
+        let state: Snapshot = serde_json::from_str(&snapshot).map_err(|_| invalid_json())?;
+        let request: pyre_simulation::PlanningRequest =
+            serde_json::from_str(&request).map_err(|_| invalid_json())?;
+        serde_json::to_value(pyre_simulation::plan(&state, &request)?).map_err(|_| invalid_json())
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn start_api_json(id: String, request: String, key: String) -> String {
+    response((|| {
+        let request: pyre_api::Request = serde_json::from_str(&request).map_err(|_| invalid_json())?;
+        pyre_api::jobs::start(id, request, key)?;
+        Ok(Value::Null)
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn poll_api_json(id: String, cursor: u64) -> String {
+    response((|| {
+        let cursor = usize::try_from(cursor).map_err(|_| invalid_json())?;
+        serde_json::to_value(pyre_api::jobs::poll(&id, cursor)?).map_err(|_| invalid_json())
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn cancel_api_json(id: String) -> String {
+    response(pyre_api::jobs::cancel(&id).map(|_| Value::Null))
+}
+
+#[flutter_rust_bridge::frb]
+pub fn release_api_json(id: String) -> String {
+    response(pyre_api::jobs::release(&id).map(|_| Value::Null))
+}

@@ -293,3 +293,141 @@ mod tests {
         assert_eq!(advance(&s, &r).unwrap_err().code, "cronologia");
     }
 }
+
+/// Una posibilidad propuesta por el narrador o por una regla explícita del mundo.
+/// La prioridad solo ordena propuestas ya conocidas.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Candidate {
+    pub event: Event,
+    pub priority: i32,
+    pub trigger: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PlanningRequest {
+    pub scope: StoryScope,
+    pub base_revision: u64,
+    pub mode: Mode,
+    pub authorized: bool,
+    pub trigger: Option<String>,
+    pub max_events: usize,
+    pub candidates: Vec<Candidate>,
+}
+
+/// Prepara un lote determinista y limitado. Cada candidato se valida con las
+/// mismas reglas que su aplicación. El llamador decide si confirma el lote.
+pub fn plan(snapshot: &Snapshot, request: &PlanningRequest) -> Result<Advance, DomainError> {
+    let mut proposal = Advance {
+        scope: request.scope.clone(),
+        base_revision: request.base_revision,
+        mode: request.mode,
+        authorized: request.authorized,
+        trigger: request.trigger.clone(),
+        max_events: request.max_events.min(32),
+        events: Vec::new(),
+    };
+    // La autorización y el ámbito se comprueban también cuando no hay eventos.
+    advance(snapshot, &proposal)?;
+    if snapshot.revision != request.base_revision {
+        return Err(DomainError::new("revision_desfasada", "El estado cambió. Actualiza la propuesta."));
+    }
+    if request.mode == Mode::Classic {
+        return Ok(proposal);
+    }
+    if request.candidates.len() > 4096 {
+        return Err(DomainError::new("presupuesto", "Hay demasiados candidatos para una sola planificación."));
+    }
+    let mut candidates: Vec<&Candidate> = request.candidates.iter().collect();
+    candidates.sort_by(|a, b| {
+        a.event.narrative_tick.cmp(&b.event.narrative_tick)
+            .then_with(|| b.priority.cmp(&a.priority))
+            .then_with(|| a.event.id.cmp(&b.event.id))
+    });
+    let mut seen = BTreeSet::new();
+    for candidate in candidates {
+        if proposal.events.len() >= proposal.max_events {
+            break;
+        }
+        if request.mode == Mode::Dynamic
+            && (request.trigger.as_deref().unwrap_or("").trim().is_empty()
+                || candidate.trigger != request.trigger)
+        {
+            continue;
+        }
+        if snapshot.events.contains_key(&candidate.event.id) || !seen.insert(candidate.event.id.clone()) {
+            continue;
+        }
+        proposal.events.push(candidate.event.clone());
+        if advance(snapshot, &proposal).is_err() {
+            proposal.events.pop();
+        }
+    }
+    Ok(proposal)
+}
+
+#[cfg(test)]
+mod planner_tests {
+    use super::*;
+
+    fn fixture() -> (Snapshot, PlanningRequest) {
+        let scope = StoryScope { story_id: "historia".into(), branch_id: "rama".into() };
+        let snapshot = Snapshot {
+            scope: scope.clone(), revision: 2, narrative_tick: 3, paused: false,
+            actors: BTreeMap::from([
+                ("char".into(), Actor { kind: ProfileKind::CharMujer, activity: None,
+                    known_evidence: BTreeSet::from(["pista".into()]) }),
+                ("user".into(), Actor { kind: ProfileKind::UserHombre, activity: None,
+                    known_evidence: BTreeSet::new() }),
+            ]),
+            events: BTreeMap::new(),
+        };
+        let event = Event { id: "a".into(), actor_id: "char".into(), participants: vec!["user".into()],
+            narrative_tick: 4, description: "Lee una carta".into(),
+            evidence_ids: vec!["pista".into()], activity: None };
+        let request = PlanningRequest { scope, base_revision: 2, mode: Mode::Dynamic,
+            authorized: true, trigger: Some("pista".into()), max_events: 1,
+            candidates: vec![Candidate { event, priority: 1, trigger: Some("pista".into()) }] };
+        (snapshot, request)
+    }
+
+    #[test]
+    fn selects_valid_candidates_without_changing_state() {
+        let (snapshot, mut request) = fixture();
+        let mut invalid = request.candidates[0].clone();
+        invalid.event.id = "invalido".into();
+        invalid.event.actor_id = "user".into();
+        invalid.priority = 100;
+        request.candidates.push(invalid);
+        let proposal = plan(&snapshot, &request).unwrap();
+        assert_eq!(proposal.events.len(), 1);
+        assert_eq!(proposal.events[0].id, "a");
+        assert!(snapshot.events.is_empty());
+        assert_eq!(advance(&snapshot, &proposal).unwrap().revision, 3);
+    }
+
+    #[test]
+    fn modes_and_budget_are_respected() {
+        let (snapshot, mut request) = fixture();
+        request.mode = Mode::Classic;
+        assert!(plan(&snapshot, &request).unwrap().events.is_empty());
+        request.mode = Mode::Dynamic;
+        request.trigger = Some("otra".into());
+        assert!(plan(&snapshot, &request).unwrap().events.is_empty());
+        request.mode = Mode::Autonomous;
+        assert_eq!(plan(&snapshot, &request).unwrap().events.len(), 1);
+        request.max_events = 0;
+        assert!(plan(&snapshot, &request).unwrap().events.is_empty());
+    }
+
+    #[test]
+    fn rejects_paused_or_stale_requests() {
+        let (mut snapshot, mut request) = fixture();
+        request.base_revision = 1;
+        assert_eq!(plan(&snapshot, &request).unwrap_err().code, "revision_desfasada");
+        request.base_revision = 2;
+        snapshot.paused = true;
+        assert_eq!(plan(&snapshot, &request).unwrap_err().code, "simulacion_pausada");
+    }
+}

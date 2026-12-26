@@ -218,7 +218,7 @@ pub async fn stream(
 mod tests {
     use super::*;
 
-    fn request() -> Request {
+    pub(super) fn request() -> Request {
         Request { provider: Provider::OpenAiCompatible, endpoint: "https://example.org/v1/chat/completions".into(),
             model: "modelo".into(), messages: vec![Message { role: Role::User, content: "Hola".into() }],
             max_output_tokens: 10, timeout_seconds: 5, allow_local_http: false }
@@ -300,4 +300,171 @@ mod tests {
         assert_eq!(result.unwrap_err().code, "cancelado");
     }
 
+}
+
+/// Trabajos iniciados explícitamente por la interfaz. El estado y las claves
+/// viven solo en memoria. Liberar un trabajo solicita su cancelación.
+pub mod jobs {
+    use super::{stream, DomainError, Request, StreamEvent};
+    use serde::Serialize;
+    use serde_json::Value;
+    use std::collections::BTreeMap;
+    use std::sync::{Arc, Mutex, OnceLock};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use tokio::sync::watch;
+
+    const MAX_JOBS: usize = 8;
+    const MAX_EVENTS: usize = 4096;
+    const MAX_BYTES: usize = 2 * 1024 * 1024;
+
+    #[derive(Debug, Clone, Serialize)]
+    #[serde(tag = "type", content = "data", rename_all = "snake_case")]
+    pub enum Output {
+        Text(String),
+        Usage(Value),
+        Done,
+        Error(DomainError),
+    }
+
+    struct Job {
+        events: Vec<Output>,
+        bytes: usize,
+        finished: bool,
+        cancel: watch::Sender<bool>,
+    }
+
+    static ACTIVE: AtomicUsize = AtomicUsize::new(0);
+    struct ActiveGuard;
+    impl Drop for ActiveGuard {
+        fn drop(&mut self) { ACTIVE.fetch_sub(1, Ordering::SeqCst); }
+    }
+
+    type Registry = Mutex<BTreeMap<String, Arc<Mutex<Job>>>>;
+    fn registry() -> &'static Registry {
+        static REGISTRY: OnceLock<Registry> = OnceLock::new();
+        REGISTRY.get_or_init(|| Mutex::new(BTreeMap::new()))
+    }
+
+    fn invalid() -> DomainError {
+        DomainError::new("trabajo_invalido", "La solicitud no está disponible o supera los límites.")
+    }
+
+    #[derive(Serialize)]
+    pub struct Page {
+        pub events: Vec<Output>,
+        pub next: usize,
+        pub finished: bool,
+    }
+
+    pub fn start(id: String, request: Request, key: String) -> Result<(), DomainError> {
+        super::validate_endpoint(&request)?;
+        if id.trim().is_empty() || id.len() > 128 { return Err(invalid()); }
+        let (cancel, receiver) = watch::channel(false);
+        let job = Arc::new(Mutex::new(Job { events: Vec::new(), bytes: 0, finished: false, cancel }));
+        let mut jobs = registry().lock().map_err(|_| invalid())?;
+        if jobs.len() >= MAX_JOBS || jobs.contains_key(&id)
+            || ACTIVE.load(Ordering::SeqCst) >= MAX_JOBS { return Err(invalid()); }
+        ACTIVE.fetch_add(1, Ordering::SeqCst);
+        jobs.insert(id.clone(), job.clone());
+        let result = std::thread::Builder::new().name("pyre-api".into()).spawn(move || {
+            let _guard = ActiveGuard;
+            let result = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
+                Ok(runtime) => runtime.block_on(stream(&request, &key, receiver, |event| {
+                    if let Ok(mut state) = job.lock() {
+                        let output = match event {
+                            StreamEvent::Text(s) => Output::Text(s),
+                            StreamEvent::Usage(v) => Output::Usage(v),
+                            StreamEvent::Done => Output::Done,
+                        };
+                        let size = match &output {
+                            Output::Text(s) => s.len(),
+                            Output::Usage(v) => v.to_string().len(),
+                            _ => 0,
+                        };
+                        if state.events.len() >= MAX_EVENTS || state.bytes.saturating_add(size) > MAX_BYTES {
+                            let _ = state.cancel.send(true);
+                        } else {
+                            state.bytes += size;
+                            state.events.push(output);
+                        }
+                    }
+                })),
+                Err(_) => Err(DomainError::new("nucleo", "No se pudo iniciar la conexión.")),
+            };
+            if let Ok(mut state) = job.lock() {
+                if let Err(error) = result { state.events.push(Output::Error(error)); }
+                state.finished = true;
+            }
+        });
+        if result.is_err() {
+            ACTIVE.fetch_sub(1, Ordering::SeqCst);
+            jobs.remove(&id);
+            return Err(invalid());
+        }
+        Ok(())
+    }
+
+    pub fn poll(id: &str, cursor: usize) -> Result<Page, DomainError> {
+        let jobs = registry().lock().map_err(|_| invalid())?;
+        let job = jobs.get(id).ok_or_else(invalid)?.lock().map_err(|_| invalid())?;
+        if cursor > job.events.len() { return Err(invalid()); }
+        Ok(Page { events: job.events[cursor..].to_vec(), next: job.events.len(), finished: job.finished })
+    }
+
+    pub fn cancel(id: &str) -> Result<(), DomainError> {
+        let jobs = registry().lock().map_err(|_| invalid())?;
+        let job = jobs.get(id).ok_or_else(invalid)?.lock().map_err(|_| invalid())?;
+        let _ = job.cancel.send(true);
+        Ok(())
+    }
+
+    pub fn release(id: &str) -> Result<(), DomainError> {
+        let mut jobs = registry().lock().map_err(|_| invalid())?;
+        let job = jobs.remove(id).ok_or_else(invalid)?;
+        let job = job.lock().map_err(|_| invalid())?;
+        let _ = job.cancel.send(true);
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod job_tests {
+    use super::{jobs, tests::request};
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn job_stream_can_be_polled_and_released() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut buffer = [0u8; 8192];
+            let _ = socket.read(&mut buffer).unwrap();
+            let body = "data: {\"choices\":[{\"delta\":{\"content\":\"Hola\"}}]}\n\ndata: [DONE]\n\n";
+            write!(socket, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body).unwrap();
+        });
+        let mut request = request();
+        request.endpoint = format!("http://{address}/chat");
+        request.allow_local_http = true;
+        let id = "prueba-trabajo".to_owned();
+        jobs::start(id.clone(), request, String::new()).unwrap();
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            let page = jobs::poll(&id, 0).unwrap();
+            if page.finished {
+                let value = serde_json::to_value(page).unwrap();
+                assert_eq!(value["events"][0]["data"], "Hola");
+                assert_eq!(value["events"][1]["type"], "done");
+                break;
+            }
+            assert!(Instant::now() < deadline);
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert!(jobs::poll(&id, 999).is_err());
+        jobs::release(&id).unwrap();
+        assert!(jobs::poll(&id, 0).is_err());
+        server.join().unwrap();
+    }
 }

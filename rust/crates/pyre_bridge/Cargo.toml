@@ -16,3 +16,4 @@ serde_json.workspace = true
 pyre_memory = { path = "../pyre_memory" }
 pyre_lore = { path = "../pyre_lore" }
 pyre_prompt = { path = "../pyre_prompt" }
+pyre_api = { path = "../pyre_api" }
