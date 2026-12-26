@@ -38,11 +38,10 @@ void main() {
   });
 
   testWidgets('editar un perfil conserva datos existentes', (tester) async {
-    await tester.runAsync(() async {
-      await CreatorSchema.load(CreatorKind.userHombre);
-    });
+    final schema = await tester.runAsync(() => CreatorSchema.load(CreatorKind.userHombre));
     JsonMap? result;
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: UserHombreCreator(
+      schema: schema,
       initial: {'extension': {'dato': 'conservar'}},
       onChanged: (data) => result = data,
     ))));

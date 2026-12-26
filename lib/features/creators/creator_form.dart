@@ -10,18 +10,24 @@ typedef CreatorSectionContent = Widget Function(String sectionId, JsonMap data, 
 
 class CreatorForm extends StatefulWidget {
   final CreatorKind kind;
+  final CreatorSchema? schema;
   final JsonMap initial;
   final ValueChanged<JsonMap> onChanged;
   final Map<String, Map<String, String>> references;
   final CreatorSectionContent? sectionContent;
+  final Widget? header;
+  final Widget? footer;
 
   const CreatorForm({
     super.key,
     required this.kind,
+    this.schema,
     required this.initial,
     required this.onChanged,
     this.references = const {},
     this.sectionContent,
+    this.header,
+    this.footer,
   });
 
   @override
@@ -29,7 +35,8 @@ class CreatorForm extends StatefulWidget {
 }
 
 class _CreatorFormState extends State<CreatorForm> {
-  late final Future<CreatorSchema> _schema = CreatorSchema.load(widget.kind).then((schema) {
+  late final Future<CreatorSchema> _schema =
+      (widget.schema == null ? CreatorSchema.load(widget.kind) : Future.value(widget.schema!)).then((schema) {
     for (final section in schema.sections) {
       for (final field in (section['fields'] as List).cast<JsonMap>()) {
         final path = field['key'] as String;
@@ -172,6 +179,7 @@ class _CreatorFormState extends State<CreatorForm> {
       final schema = snapshot.data!;
       return Form(child: ListView(
         children: [
+          if (widget.header != null) widget.header!,
           for (final section in schema.sections)
             ExpansionTile(
               key: PageStorageKey('${widget.kind.key}:${section['id']}'),
@@ -195,6 +203,7 @@ class _CreatorFormState extends State<CreatorForm> {
                   }),
               ],
             ),
+          if (widget.footer != null) widget.footer!,
         ],
       ));
     },
@@ -204,17 +213,17 @@ class _CreatorFormState extends State<CreatorForm> {
 // Cada variante conserva su propio esquema.
 class CharHombreCreator extends CreatorForm {
   const CharHombreCreator({super.key, required super.initial, required super.onChanged,
-    super.references, super.sectionContent}) : super(kind: CreatorKind.charHombre);
+    super.references, super.sectionContent, super.schema}) : super(kind: CreatorKind.charHombre);
 }
 class CharMujerCreator extends CreatorForm {
   const CharMujerCreator({super.key, required super.initial, required super.onChanged,
-    super.references, super.sectionContent}) : super(kind: CreatorKind.charMujer);
+    super.references, super.sectionContent, super.schema}) : super(kind: CreatorKind.charMujer);
 }
 class UserHombreCreator extends CreatorForm {
   const UserHombreCreator({super.key, required super.initial, required super.onChanged,
-    super.references, super.sectionContent}) : super(kind: CreatorKind.userHombre);
+    super.references, super.sectionContent, super.schema}) : super(kind: CreatorKind.userHombre);
 }
 class UserMujerCreator extends CreatorForm {
   const UserMujerCreator({super.key, required super.initial, required super.onChanged,
-    super.references, super.sectionContent}) : super(kind: CreatorKind.userMujer);
+    super.references, super.sectionContent, super.schema}) : super(kind: CreatorKind.userMujer);
 }
