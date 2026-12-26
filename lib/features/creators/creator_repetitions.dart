@@ -179,6 +179,7 @@ class _RepeatedFieldsState extends State<RepeatedFields> {
       }
       items.add(row);
     }
+    setState(() {});
     widget.changed();
   }
 
@@ -200,6 +201,7 @@ class _RepeatedFieldsState extends State<RepeatedFields> {
         field.options != null ? {for (final o in field.options!) o: o.isEmpty ? 'Sin especificar' : o} : null);
     void update(String v) {
       writePath(row, field.path, v);
+      setState(() {});
       widget.changed();
     }
     if (options != null) {
@@ -231,7 +233,7 @@ class _RepeatedFieldsState extends State<RepeatedFields> {
               Expanded(child: Text('${widget.spec.title} #${i + 1}')),
               IconButton(tooltip: 'Eliminar', icon: const Icon(Icons.close), onPressed: () {
                 items.removeAt(i);
-                _epoch++;
+                setState(() => _epoch++);
                 widget.changed();
               }),
             ]),

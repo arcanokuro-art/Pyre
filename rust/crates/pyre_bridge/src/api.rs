@@ -12,7 +12,10 @@ fn response(result: Result<Value, DomainError>) -> String {
 }
 
 fn invalid_json() -> DomainError {
-    DomainError::new("json_invalido", "El documento JSON no cumple el contrato esperado.")
+    DomainError::new(
+        "json_invalido",
+        "El documento JSON no cumple el contrato esperado.",
+    )
 }
 
 #[flutter_rust_bridge::frb(sync)]
@@ -93,10 +96,16 @@ pub fn create_simulation_json(path: String, snapshot: String) -> String {
 #[flutter_rust_bridge::frb]
 pub fn valid_memory_json(story_id: String, messages: String, checkpoints: String) -> String {
     response((|| {
-        let messages: Vec<pyre_memory::Message> = serde_json::from_str(&messages).map_err(|_| invalid_json())?;
-        let checkpoints: Vec<pyre_memory::Checkpoint> = serde_json::from_str(&checkpoints).map_err(|_| invalid_json())?;
-        serde_json::to_value(pyre_memory::valid_checkpoints(&story_id, &messages, &checkpoints))
-            .map_err(|_| invalid_json())
+        let messages: Vec<pyre_memory::Message> =
+            serde_json::from_str(&messages).map_err(|_| invalid_json())?;
+        let checkpoints: Vec<pyre_memory::Checkpoint> =
+            serde_json::from_str(&checkpoints).map_err(|_| invalid_json())?;
+        serde_json::to_value(pyre_memory::valid_checkpoints(
+            &story_id,
+            &messages,
+            &checkpoints,
+        ))
+        .map_err(|_| invalid_json())
     })())
 }
 
@@ -107,18 +116,49 @@ pub fn scan_lore_json(document: String) -> String {
         let entries: Vec<pyre_lore::Entry> =
             serde_json::from_value(input.get("entries").cloned().ok_or_else(invalid_json)?)
                 .map_err(|_| invalid_json())?;
-        let text = input.get("text").and_then(Value::as_str).ok_or_else(invalid_json)?;
+        let text = input
+            .get("text")
+            .and_then(Value::as_str)
+            .ok_or_else(invalid_json)?;
         let rolls: std::collections::BTreeMap<String, u32> =
             serde_json::from_value(input.get("rolls").cloned().ok_or_else(invalid_json)?)
                 .map_err(|_| invalid_json())?;
         if rolls.values().any(|v| *v >= 100) {
             return Err(invalid_json());
         }
-        let char_name = input.get("char_name").and_then(Value::as_str).unwrap_or("{{char}}");
-        let user_name = input.get("user_name").and_then(Value::as_str).unwrap_or("{{user}}");
-        let hits = pyre_lore::scan(&entries, text,
-            |s| s.replace("{{char}}", char_name).replace("{{user}}", user_name),
-            |id| rolls.get(id).copied().unwrap_or(100));
+        let char_name = input
+            .get("char_name")
+            .and_then(Value::as_str)
+            .unwrap_or("{{char}}");
+        let user_name = input
+            .get("user_name")
+            .and_then(Value::as_str)
+            .unwrap_or("{{user}}");
+        let hits = pyre_lore::scan(
+            &entries,
+            text,
+            |s| {
+                s.replace("{{char}}", char_name)
+                    .replace("{{user}}", user_name)
+            },
+            |id| rolls.get(id).copied().unwrap_or(100),
+        );
         serde_json::to_value(hits).map_err(|_| invalid_json())
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn plan_prompt_json(document: String) -> String {
+    response((|| {
+        let input: Value = serde_json::from_str(&document).map_err(|_| invalid_json())?;
+        let segments: Vec<pyre_prompt::Segment> =
+            serde_json::from_value(input.get("segments").cloned().ok_or_else(invalid_json)?)
+                .map_err(|_| invalid_json())?;
+        let limit = input.get("context_limit").and_then(Value::as_u64)
+            .and_then(|v| usize::try_from(v).ok()).ok_or_else(invalid_json)?;
+        let reserved = input.get("reserved_output").and_then(Value::as_u64)
+            .and_then(|v| usize::try_from(v).ok()).ok_or_else(invalid_json)?;
+        serde_json::to_value(pyre_prompt::plan(&segments, limit, reserved)?)
+            .map_err(|_| invalid_json())
     })())
 }

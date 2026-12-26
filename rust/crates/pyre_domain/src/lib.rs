@@ -34,20 +34,32 @@ pub struct DomainError {
 
 impl DomainError {
     pub fn new(code: &str, message: &str) -> Self {
-        Self { code: code.into(), message: message.into() }
+        Self {
+            code: code.into(),
+            message: message.into(),
+        }
     }
 }
 
 impl Profile {
     pub fn validate(&self) -> Result<(), DomainError> {
         if self.id.trim().is_empty() {
-            return Err(DomainError::new("id_invalido", "El identificador del perfil está vacío."));
+            return Err(DomainError::new(
+                "id_invalido",
+                "El identificador del perfil está vacío.",
+            ));
         }
         if self.revision == 0 {
-            return Err(DomainError::new("revision_invalida", "La revisión debe ser mayor que cero."));
+            return Err(DomainError::new(
+                "revision_invalida",
+                "La revisión debe ser mayor que cero.",
+            ));
         }
         if !self.fields.is_object() {
-            return Err(DomainError::new("campos_invalidos", "Los campos del perfil deben ser un objeto JSON."));
+            return Err(DomainError::new(
+                "campos_invalidos",
+                "Los campos del perfil deben ser un objeto JSON.",
+            ));
         }
         Ok(())
     }
@@ -63,7 +75,10 @@ pub struct StoryScope {
 impl StoryScope {
     pub fn validate(&self) -> Result<(), DomainError> {
         if self.story_id.trim().is_empty() || self.branch_id.trim().is_empty() {
-            return Err(DomainError::new("ambito_invalido", "La historia y la rama son obligatorias."));
+            return Err(DomainError::new(
+                "ambito_invalido",
+                "La historia y la rama son obligatorias.",
+            ));
         }
         Ok(())
     }
@@ -76,8 +91,12 @@ mod tests {
 
     #[test]
     fn preserves_unknown_fields_and_distinguishes_kinds() {
-        let p = Profile { id: "p".into(), kind: ProfileKind::UserMujer, revision: 1,
-            fields: json!({"campo_original": {"valor": [1, 2]}}) };
+        let p = Profile {
+            id: "p".into(),
+            kind: ProfileKind::UserMujer,
+            revision: 1,
+            fields: json!({"campo_original": {"valor": [1, 2]}}),
+        };
         assert!(p.validate().is_ok());
         let copy: Profile = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
         assert_eq!(p, copy);
@@ -87,7 +106,12 @@ mod tests {
 
     #[test]
     fn rejects_invalid_profile() {
-        let p = Profile { id: " ".into(), kind: ProfileKind::CharMujer, revision: 1, fields: json!({}) };
+        let p = Profile {
+            id: " ".into(),
+            kind: ProfileKind::CharMujer,
+            revision: 1,
+            fields: json!({}),
+        };
         assert_eq!(p.validate().unwrap_err().code, "id_invalido");
     }
 }

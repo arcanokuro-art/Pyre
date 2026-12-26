@@ -21,7 +21,9 @@ pub struct Checkpoint {
 }
 
 pub fn path_hash(messages: &[Message], anchor: usize) -> Option<String> {
-    if anchor >= messages.len() { return None; }
+    if anchor >= messages.len() {
+        return None;
+    }
     let mut result = String::new();
     for message in &messages[..=anchor] {
         result.push_str(&format!("{}:{}|", message.id, message.selected_variant));
@@ -33,14 +35,24 @@ fn chain(running: &str, message: &Message) -> String {
     // Dart String.length cuenta unidades UTF-16.
     let id_len = message.id.encode_utf16().count();
     let text_len = message.text.encode_utf16().count();
-    let fingerprint = format!("i{id_len}:{}|k:{}|v:{}|g:{}|t{text_len}:{}",
-        message.id, message.kind, message.selected_variant,
-        message.greeting_variant.unwrap_or(-1), message.text);
-    format!("{:x}", Sha256::digest(format!("{running}\u{1e}{fingerprint}").as_bytes()))
+    let fingerprint = format!(
+        "i{id_len}:{}|k:{}|v:{}|g:{}|t{text_len}:{}",
+        message.id,
+        message.kind,
+        message.selected_variant,
+        message.greeting_variant.unwrap_or(-1),
+        message.text
+    );
+    format!(
+        "{:x}",
+        Sha256::digest(format!("{running}\u{1e}{fingerprint}").as_bytes())
+    )
 }
 
 pub fn content_hash(messages: &[Message], anchor: usize) -> Option<String> {
-    if anchor >= messages.len() { return None; }
+    if anchor >= messages.len() {
+        return None;
+    }
     let mut running = String::new();
     for message in &messages[..=anchor] {
         running = chain(&running, message);
@@ -51,23 +63,30 @@ pub fn content_hash(messages: &[Message], anchor: usize) -> Option<String> {
 /// Los checkpoints antiguos pueden tener huellas vacías. Se conserva la
 /// compatibilidad de la base y se exige que el ancla exista en esta historia.
 pub fn valid_checkpoints<'a>(
-    story_id: &str, messages: &[Message], checkpoints: &'a [Checkpoint]
+    story_id: &str,
+    messages: &[Message],
+    checkpoints: &'a [Checkpoint],
 ) -> Vec<&'a Checkpoint> {
-    let mut candidates: Vec<_> = checkpoints.iter()
-        .filter(|c| c.story_id == story_id && c.anchor < messages.len()).collect();
+    let mut candidates: Vec<_> = checkpoints
+        .iter()
+        .filter(|c| c.story_id == story_id && c.anchor < messages.len())
+        .collect();
     candidates.sort_by_key(|c| c.anchor);
     let mut valid = Vec::new();
     let mut path = String::new();
     let mut content = String::new();
     let mut cursor = 0;
     for (index, message) in messages.iter().enumerate() {
-        if cursor == candidates.len() { break; }
+        if cursor == candidates.len() {
+            break;
+        }
         path.push_str(&format!("{}:{}|", message.id, message.selected_variant));
         content = chain(&content, message);
         while cursor < candidates.len() && candidates[cursor].anchor == index {
             let c = candidates[cursor];
             if (c.path_hash.is_empty() || c.path_hash == path)
-                && (c.content_hash.is_empty() || c.content_hash == content) {
+                && (c.content_hash.is_empty() || c.content_hash == content)
+            {
                 valid.push(c);
             }
             cursor += 1;
@@ -78,13 +97,22 @@ pub fn valid_checkpoints<'a>(
 
 /// La base cuenta respuestas duraderas del personaje desde el último ancla.
 pub fn should_summarize(
-    enabled: bool, auto_every: usize, story_id: &str,
-    messages: &[Message], checkpoints: &[Checkpoint]
+    enabled: bool,
+    auto_every: usize,
+    story_id: &str,
+    messages: &[Message],
+    checkpoints: &[Checkpoint],
 ) -> bool {
-    if !enabled || auto_every == 0 { return false; }
+    if !enabled || auto_every == 0 {
+        return false;
+    }
     let valid = valid_checkpoints(story_id, messages, checkpoints);
     let start = valid.last().map_or(0, |c| c.anchor + 1);
-    messages[start..].iter().filter(|m| m.kind == "char").count() >= auto_every
+    messages[start..]
+        .iter()
+        .filter(|m| m.kind == "char")
+        .count()
+        >= auto_every
 }
 
 #[cfg(test)]
@@ -92,16 +120,25 @@ mod tests {
     use super::*;
 
     fn messages() -> Vec<Message> {
-        vec![Message { id: "m1".into(), kind: "char".into(), selected_variant: 0,
-            greeting_variant: None, text: "Hola 🌙".into() }]
+        vec![Message {
+            id: "m1".into(),
+            kind: "char".into(),
+            selected_variant: 0,
+            greeting_variant: None,
+            text: "Hola 🌙".into(),
+        }]
     }
 
     #[test]
     fn edits_and_branches_invalidate_checkpoints() {
         let mut m = messages();
-        let c = Checkpoint { story_id: "s".into(), anchor: 0,
-            path_hash: path_hash(&m, 0).unwrap(), content_hash: content_hash(&m, 0).unwrap(),
-            summary: "Inicio".into() };
+        let c = Checkpoint {
+            story_id: "s".into(),
+            anchor: 0,
+            path_hash: path_hash(&m, 0).unwrap(),
+            content_hash: content_hash(&m, 0).unwrap(),
+            summary: "Inicio".into(),
+        };
         assert_eq!(valid_checkpoints("s", &m, &[c.clone()]).len(), 1);
         assert!(valid_checkpoints("otra", &m, &[c.clone()]).is_empty());
         m[0].text.push('!');
@@ -113,8 +150,10 @@ mod tests {
 
     #[test]
     fn matches_dart_utf16_fingerprint() {
-        assert_eq!(content_hash(&messages(), 0).as_deref(),
-            Some("552b5fa442d92b423d1afbfeeff9931631f7e945c71bcb6514da1a396c673968"));
+        assert_eq!(
+            content_hash(&messages(), 0).as_deref(),
+            Some("552b5fa442d92b423d1afbfeeff9931631f7e945c71bcb6514da1a396c673968")
+        );
     }
 
     #[test]

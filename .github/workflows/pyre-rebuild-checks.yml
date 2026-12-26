@@ -57,6 +57,8 @@ jobs:
         run: flutter build linux --release
       - name: Verificar biblioteca nativa
         run: test -s build/linux/x64/release/bundle/lib/libpyre_bridge.so
+      - name: Probar puente y SQLite nativos
+        run: PYRE_TEST_NATIVE_LIB="$PWD/build/linux/x64/release/bundle/lib/libpyre_bridge.so" flutter test test/native_bridge_integration_test.dart
       - name: Empaquetar Debian de pruebas
         run: |
           bash tool/empaquetar_linux.sh

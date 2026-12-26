@@ -7,7 +7,8 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 - Se verificaron los cuatro HTML proporcionados contra tamaños y SHA-256 del Prompt Maestro. Los archivos originales permanecen privados.
 - Se inspeccionaron la navegación Flutter, el chat, los modelos, el almacenamiento de memoria, las huellas de rama, los servicios de API y el ensamblador de prompts de la base.
 - Se introdujo un workspace Rust con dominio, almacenamiento SQLite, simulación y superficie de puente.
-- Se añadieron módulos de memoria con huellas compatibles con Dart y activación contextual de lorebooks. Falta conectarlos al ensamblador del chat.
+- Se añadieron módulos de memoria con huellas compatibles con Dart, activación contextual de lorebooks y planificación de contexto con presupuesto.
+- Se prepararon adaptadores HTTP/SSE de OpenAI compatible y Anthropic. Las pruebas locales de estos adaptadores y su integración con el chat están pendientes de CI.
 - El almacenamiento incluye revisiones de perfil, escritura transaccional y copia de SQLite. Aún falta migrar y restaurar datos de la aplicación original.
 - La simulación valida ámbito, revisión, autorización, conocimiento, cronología, presupuesto de eventos, pausa y control del usuario. La aplicación del lote es atómica. El motor todavía no tiene planificador conectado al chat ni llamadas de API.
 - Se añadió inicialización del puente en Linux y Android y preparación de compilación nativa. La generación de bindings se realiza antes de compilar.

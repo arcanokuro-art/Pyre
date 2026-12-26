@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/pyre_domain", "crates/pyre_simulation", "crates/pyre_storage", "crates/pyre_bridge", "crates/pyre_memory", "crates/pyre_lore"]
+members = ["crates/pyre_domain", "crates/pyre_simulation", "crates/pyre_storage", "crates/pyre_bridge", "crates/pyre_memory", "crates/pyre_lore", "crates/pyre_prompt", "crates/pyre_api", "crates/pyre_transfer"]
 
 [workspace.package]
 version = "0.1.0"
