@@ -35,7 +35,7 @@ abstract final class PyreNative {
   static dynamic validateProfile(Map<String, dynamic> profile) =>
       decodeResult(bridge.validateProfileJson(document: jsonEncode(profile)));
 
-  static Future<String> _databasePath() async {
+  static Future<String> databasePath() async {
     final directory = await getApplicationSupportDirectory();
     await directory.create(recursive: true);
     return '${directory.path}${Platform.pathSeparator}pyre_rebuild.sqlite3';
@@ -44,7 +44,7 @@ abstract final class PyreNative {
   static Future<Map<String, dynamic>> saveProfile(
       Map<String, dynamic> profile, int expectedRevision) async {
     final result = await bridge.saveProfileJson(
-      path: await _databasePath(),
+      path: await databasePath(),
       document: jsonEncode(profile),
       expectedRevision: BigInt.from(expectedRevision),
     );
@@ -52,7 +52,7 @@ abstract final class PyreNative {
   }
 
   static Future<Map<String, dynamic>?> loadProfile(String id) async {
-    final result = await bridge.loadProfileJson(path: await _databasePath(), id: id);
+    final result = await bridge.loadProfileJson(path: await databasePath(), id: id);
     return decodeResult(result) as Map<String, dynamic>?;
   }
 }

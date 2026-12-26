@@ -6,6 +6,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform, visibleForTesting;
 import 'package:flutter/material.dart';
+import 'narrative_simulation_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -2928,6 +2929,16 @@ class _ChatScreenState extends State<ChatScreen> {
                       Navigator.pop(sheet);
                       Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => LiveSheetScreen(chatId: chat.id),
+                      ));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.hub_outlined),
+                    title: const Text('Simulación narrativa'),
+                    onTap: () {
+                      Navigator.pop(sheet);
+                      Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => NarrativeSimulationScreen(chat: chat),
                       ));
                     },
                   ),

@@ -6,7 +6,7 @@
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `invalid_json`, `response`
+// These functions are ignored because they are not marked as `pub`: `invalid_json`, `response`, `transfer_limits`
 
 String coreVersion() => RustLib.instance.api.crateApiCoreVersion();
 
@@ -95,3 +95,28 @@ Future<String> cancelApiJson({required String id}) =>
 
 Future<String> releaseApiJson({required String id}) =>
     RustLib.instance.api.crateApiReleaseApiJson(id: id);
+
+/// Prepara una iteración del planificador sin confirmar cambios.
+Future<String> scheduleSimulationJson({
+  required String snapshot,
+  required String request,
+}) => RustLib.instance.api.crateApiScheduleSimulationJson(
+  snapshot: snapshot,
+  request: request,
+);
+
+Future<String> loadSimulationJson({
+  required String path,
+  required String storyId,
+  required String branchId,
+}) => RustLib.instance.api.crateApiLoadSimulationJson(
+  path: path,
+  storyId: storyId,
+  branchId: branchId,
+);
+
+Future<String> exportBundleJson({required String document}) =>
+    RustLib.instance.api.crateApiExportBundleJson(document: document);
+
+Future<String> importBundleJson({required String data}) =>
+    RustLib.instance.api.crateApiImportBundleJson(data: data);

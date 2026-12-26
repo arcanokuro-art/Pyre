@@ -1010,6 +1010,7 @@ dependencies = [
 name = "pyre_bridge"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "flutter_rust_bridge",
  "pyre_api",
  "pyre_domain",
@@ -1018,6 +1019,7 @@ dependencies = [
  "pyre_prompt",
  "pyre_simulation",
  "pyre_storage",
+ "pyre_transfer",
  "serde_json",
 ]
 
