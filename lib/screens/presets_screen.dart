@@ -470,7 +470,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               store.notifyAndPersist();
             },
           ),
-          _menuSectionLabel('Edit'),
+          _menuSectionLabel('Editar'),
           // Wave CY.18.10: View / Copy / Export are now available for
           // ALL presets including the Pyre Default. The pre-Play-Store
           // "sealed" treatment is gone — the contents are visible (in
@@ -545,7 +545,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
                 _editPreset(context, p);
               },
             ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Exportar'),
           ListTile(
             leading: const Icon(Icons.file_download_outlined),
             title: const Text('Exportar JSON'),
@@ -718,7 +718,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          b.name.trim().isEmpty ? '(unnamed block)' : b.name,
+                          b.name.trim().isEmpty ? '(bloque sin nombre)' : b.name,
                           style: TextStyle(
                             color: b.enabled
                                 ? EmberColors.textHigh
@@ -991,7 +991,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: Text(existing == null ? 'New preset' : 'Edit preset'),
+      title: Text(existing == null ? 'Nuevo preajuste' : 'Editar preajuste'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -1246,7 +1246,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
             }
             Navigator.pop(ctx);
           },
-          child: Text(existing == null ? 'Create' : 'Save'),
+          child: Text(existing == null ? 'Crear' : 'Guardar'),
         ),
       ],
     ),
@@ -1349,7 +1349,7 @@ class _PromptBlocksSection extends StatelessWidget {
             onPressed: () => setLocal(() {
               blocks.add(PromptBlock(
                 id: newId('block'),
-                name: 'New block',
+                name: 'Nuevo bloque',
                 content: '',
                 enabled: true,
                 role: 'system',
@@ -1385,7 +1385,7 @@ class _BlockRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = block.name.trim().isEmpty ? '(unnamed block)' : block.name;
+    final name = block.name.trim().isEmpty ? '(bloque sin nombre)' : block.name;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(

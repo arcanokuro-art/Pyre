@@ -6126,7 +6126,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 4),
                                 child: Text(
-                                  isOoc ? 'OOC' : 'Scene',
+                                  isOoc ? 'Fuera de personaje' : 'Escena',
                                   style: TextStyle(
                                     color: EmberColors.primary,
                                     fontSize: 10,

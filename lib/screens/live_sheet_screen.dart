@@ -880,7 +880,7 @@ class _FactRow extends StatelessWidget {
         ),
         // Lock toggle
         IconButton(
-          tooltip: fact.locked ? 'Unlock fact' : 'Lock fact',
+          tooltip: fact.locked ? 'Desbloquear dato' : 'Bloquear dato',
           icon: Icon(
             fact.locked ? Icons.lock : Icons.lock_open_outlined,
             size: 16,

@@ -960,7 +960,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                                   strokeWidth: 2, color: Colors.white),
                             )
                           : const Icon(Icons.refresh, size: 16),
-                      label: Text(_retrying ? 'Retrying…' : 'Retry'),
+                      label: Text(_retrying ? 'Reintentando…' : 'Reintentar'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,
                         foregroundColor: Colors.white,

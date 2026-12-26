@@ -187,7 +187,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              widget.existing == null ? 'New persona' : 'Edit persona',
+              widget.existing == null ? 'Nuevo perfil' : 'Editar perfil',
               style: const TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w600),
             ),

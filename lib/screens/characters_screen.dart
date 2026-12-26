@@ -1713,7 +1713,7 @@ class ActiveFolderChip extends StatelessWidget {
         icon: Icons.folder_outlined,
         // Empty name = the folder vanished mid-view; same fallback label as
         // the Characters chip.
-        label: folderName.isEmpty ? 'Folder ✕' : '📁 $folderName',
+        label: folderName.isEmpty ? 'Carpeta ✕' : '📁 $folderName',
         trailing: GestureDetector(
           onTap: onClear,
           child: const Icon(Icons.close, size: 14),
@@ -1784,10 +1784,10 @@ class _OrgControlRow extends StatelessWidget {
               icon: Icons.folder_outlined,
               label: folderName == null
                   ? (store.folders.isEmpty
-                      ? 'Folders'
-                      : 'Folders (${store.folders.length})')
+                      ? 'Carpetas'
+                      : 'Carpetas (${store.folders.length})')
                   : folderName.isEmpty
-                      ? 'Folder ✕'
+                      ? 'Carpeta ✕'
                       : '📁 $folderName',
               trailing: store.charFolderId != null
                   ? GestureDetector(
@@ -2620,7 +2620,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
               );
             },
           ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Exportar'),
           ListTile(
             leading: const Icon(Icons.download_outlined),
             title: const Text('Exportar como tarjeta PNG'),
@@ -2708,7 +2708,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
   showMenuSheet<void>(
     context,
     itemsBuilder: (sheet) => [
-          _menuSectionLabel('Persona'),
+          _menuSectionLabel('Perfil'),
           // Wave CY.18.138: mirror the character kebab — lead with
           // "View details" (the persona details sheet, where the Edit
           // button offers "Edit with AI" / "Edit manually") instead of
@@ -2744,7 +2744,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
               );
             },
           ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Exportar'),
           // Wave CY.18.250: export a persona as a chara_card_v2 PNG (mirrors
           // the character "Export as PNG card"). Builds a card from the
           // persona's shareable fields + its gallery.
@@ -3231,7 +3231,7 @@ Future<String?> _promptFolderName(BuildContext context,
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: Text(initial.isEmpty ? 'New folder' : 'Rename folder'),
+      title: Text(initial.isEmpty ? 'Nueva carpeta' : 'Renombrar carpeta'),
       content: TextField(
         controller: controller,
         autofocus: true,

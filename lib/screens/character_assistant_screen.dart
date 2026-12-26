@@ -2931,7 +2931,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         message:
             'Esta tarjeta tiene ${(extracted.length / 1000).toStringAsFixed(0)} mil caracteres (~${(extracted.length / 4 / 1000).toStringAsFixed(0)} mil tokens). Algunos modelos tienen límites de contexto.',
         confirmLabel: 'Attach',
-        cancelLabel: 'Cancel',
+        cancelLabel: 'Cancelar',
       );
       if (!ok) return;
     }
@@ -3073,7 +3073,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           message:
               'Este archivo tiene ${(extracted.length / 1000).toStringAsFixed(0)} mil caracteres (~${(extracted.length / 4 / 1000).toStringAsFixed(0)} mil tokens).',
           confirmLabel: 'Attach',
-          cancelLabel: 'Cancel',
+          cancelLabel: 'Cancelar',
         );
         if (!ok) return;
       }
@@ -3243,7 +3243,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     var probability = entry.probability;
     var delete = false;
     String triLabel(bool? value) =>
-        value == null ? 'Default' : (value ? 'On' : 'Off');
+        value == null ? 'Predeterminado' : (value ? 'Activado' : 'Desactivado');
     bool? triNext(bool? value) => value == null ? true : (value ? false : null);
     final saved = await showDialog<bool>(
       context: context,
@@ -3857,7 +3857,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     color: EmberColors.danger,
                   ),
                   title: Text(
-                    cascade ? 'Delete this and after' : 'Delete just this',
+                    cascade ? 'Eliminar este y posteriores' : 'Eliminar solo este',
                     style: TextStyle(color: EmberColors.danger),
                   ),
                   subtitle: cascade
@@ -4391,7 +4391,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     }
     final book = Lorebook(
       id: newId('lore'),
-      name: name.trim().isEmpty ? 'New lorebook' : name.trim(),
+      name: name.trim().isEmpty ? 'Nuevo libro de conocimientos' : name.trim(),
       entries: entries,
     );
     store.addLorebook(book);
@@ -4428,7 +4428,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     } else {
       book = Lorebook(
         id: newId('lore'),
-        name: name.trim().isEmpty ? 'Embedded lorebook' : name.trim(),
+        name: name.trim().isEmpty ? 'Libro de conocimientos integrado' : name.trim(),
         entries: entries,
         hidden: true,
       );
@@ -4588,7 +4588,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     } else {
       final created = Persona(
         id: newId('persona'),
-        name: name.isEmpty ? 'You' : name,
+        name: name.isEmpty ? 'Tú' : name,
         tagline: tagline,
         description: description,
         dialogueExamples: dialogue,
@@ -4960,7 +4960,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       title: '¿Eliminar sesión?',
       message:
           'This deletes the conversation and the canvas for "${s.derivedTitle()}". Saved characters are NOT removed.',
-      confirmLabel: 'Delete',
+      confirmLabel: 'Eliminar',
     );
     if (!ok) return;
     if (!mounted) return;
@@ -5045,7 +5045,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               size: 16,
             ),
             label: Text(
-              _showCanvas ? 'Chat' : 'Sheet',
+              _showCanvas ? 'Chat' : 'Ficha',
               style: TextStyle(color: EmberColors.primary),
             ),
             onPressed: () => setState(() => _showCanvas = !_showCanvas),
@@ -5465,8 +5465,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                           icon: const Icon(Icons.auto_awesome, size: 14),
                           label: Text(
                             embeddedDrafting || embeddedDraftEntries.isNotEmpty
-                                ? 'Draft'
-                                : 'Add',
+                                ? 'Redactar'
+                                : 'Añadir',
                           ),
                           onPressed: () =>
                               _startEmbeddedLorebookDrafting(store),
@@ -5769,7 +5769,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                                       size: 16,
                                     ),
                                     const SizedBox(width: 8),
-                                    Text(s.pinned ? 'Unpin' : 'Pin to top'),
+                                    Text(s.pinned ? 'Desfijar' : 'Fijar arriba'),
                                   ],
                                 ),
                               ),
@@ -6061,36 +6061,36 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
   String _labelFor(String key, {bool personaMode = false}) {
     // Persona Creator: the dialogue field reads as "Dialogue examples"
     // (it's the persona's own speech samples), not "Message examples".
-    if (personaMode && key == 'mes_example') return 'Dialogue examples';
+    if (personaMode && key == 'mes_example') return 'Ejemplos de diálogo';
     switch (key) {
       case 'name':
-        return 'Name';
+        return 'Nombre';
       case 'description':
-        return 'Description';
+        return 'Descripción';
       case 'personality':
-        return 'Personality';
+        return 'Personalidad';
       case 'scenario':
-        return 'Scenario';
+        return 'Escenario';
       case 'first_mes':
-        return 'First message';
+        return 'Primer mensaje';
       case 'mes_example':
-        return 'Message examples';
+        return 'Ejemplos de mensajes';
       case 'creator_notes':
-        return 'Creator notes';
+        return 'Notas del creador';
       case 'system_prompt':
-        return 'System prompt';
+        return 'Instrucción del sistema';
       case 'post_history_instructions':
-        return 'Post-history instructions';
+        return 'Instrucciones posteriores al historial';
       case 'alternate_greetings':
-        return 'Alternate greetings';
+        return 'Saludos alternativos';
       case 'tags':
-        return 'Tags';
+        return 'Etiquetas';
       case 'creator':
-        return 'Creator';
+        return 'Creador';
       case 'character_version':
-        return 'Version';
+        return 'Versión';
       case 'extensions':
-        return 'Extensions';
+        return 'Extensiones';
       default:
         return key;
     }
@@ -6862,7 +6862,7 @@ class _MessageBodyState extends State<_MessageBody> {
                   ),
                   const SizedBox(width: 2),
                   Text(
-                    hideReasoning ? 'Show reasoning' : 'Hide reasoning',
+                    hideReasoning ? 'Mostrar razonamiento' : 'Ocultar razonamiento',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 11,
@@ -7418,7 +7418,7 @@ class _SheetStatusPill extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            name.isEmpty ? 'Untitled' : name,
+                            name.isEmpty ? 'Sin título' : name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -7683,7 +7683,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
   Widget build(BuildContext context) {
     final name = (widget.canvas['name'] is String)
         ? (widget.canvas['name'] as String).trim()
-        : 'Untitled';
+        : 'Sin título';
     final tagsRaw = widget.canvas['tags'];
     final tags = (tagsRaw is List) ? tagsRaw : const [];
     final filledFields = widget.canvas.values.where((v) {

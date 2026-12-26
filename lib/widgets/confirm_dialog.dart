@@ -23,8 +23,8 @@ Future<bool> confirmDelete(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Delete',
-  String cancelLabel = 'Cancel',
+  String confirmLabel = 'Eliminar',
+  String cancelLabel = 'Cancelar',
 }) async {
   final result = await showDialog<bool>(
     context: context,

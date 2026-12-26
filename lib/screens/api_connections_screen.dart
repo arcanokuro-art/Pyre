@@ -54,9 +54,9 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
       final host = Uri.parse(baseUrl).host;
       final parts = host.split('.').where((p) => p.isNotEmpty).toList();
       final core = parts.length >= 2 ? parts[parts.length - 2] : host;
-      return core.isEmpty ? 'AI provider' : core[0].toUpperCase() + core.substring(1);
+      return core.isEmpty ? 'Proveedor de IA' : core[0].toUpperCase() + core.substring(1);
     } catch (_) {
-      return 'AI provider';
+      return 'Proveedor de IA';
     }
   }
 
@@ -913,7 +913,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text(isNew ? 'Add provider' : 'Edit provider'),
+        title: Text(isNew ? 'Añadir proveedor' : 'Editar proveedor'),
         content: SizedBox(
           width: 380,
           child: SingleChildScrollView(
@@ -1499,7 +1499,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
               }
               Navigator.pop(ctx);
             },
-            child: Text(isNew ? 'Add' : 'Save'),
+            child: Text(isNew ? 'Añadir' : 'Guardar'),
           ),
         ],
       ),
@@ -1609,24 +1609,16 @@ class _PostProcessingHelp extends StatelessWidget {
           ],
         ),
         children: const [
-          _PostProcModeRow('None',
-              'Envía la lista de mensajes sin cambios, en formato OpenAI.'
-              'right choice for most providers.'),
-          _PostProcModeRow('Merge consecutive',
-              'Combina mensajes consecutivos del mismo rol.'
-              'Helps providers that reject two user (or two assistant) '
-              'turns in a row.'),
-          _PostProcModeRow('Semi-strict',
-              'Combina turnos consecutivos y ordena el formato, manteniendo separada la instrucción del sistema.'
-              'system prompt separate. A gentle fit for picky models.'),
-          _PostProcModeRow('Strict',
-              'Fuerza la alternancia de usuario y asistente e incorpora la instrucción del sistema.'
-              'prompt folded in. Needed by some DeepSeek / GLM / '
-              'Mistral-style endpoints that demand strict turn order.'),
-          _PostProcModeRow('Single user message',
-              'Convierte toda la conversación en un solo mensaje de usuario.'
-              'most aggressive option — use it when a model still ignores '
-              'instructions under Strict.'),
+          _PostProcModeRow('Ninguno',
+              'Envía la lista de mensajes sin cambios, en formato OpenAI. Es la opción adecuada para la mayoría de los proveedores.'),
+          _PostProcModeRow('Combinar consecutivos',
+              'Combina mensajes consecutivos del mismo rol. Ayuda con proveedores que rechazan dos turnos seguidos del mismo rol.'),
+          _PostProcModeRow('Semiestricto',
+              'Combina turnos consecutivos y ordena el formato, manteniendo separada la instrucción del sistema.'),
+          _PostProcModeRow('Estricto',
+              'Fuerza la alternancia de usuario y asistente e incorpora la instrucción del sistema. Algunos modelos requieren este orden.'),
+          _PostProcModeRow('Un solo mensaje de usuario',
+              'Convierte toda la conversación en un solo mensaje de usuario. Úsalo si el modelo sigue ignorando las instrucciones en modo estricto.'),
         ],
       ),
     );

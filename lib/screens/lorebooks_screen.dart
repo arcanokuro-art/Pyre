@@ -80,7 +80,7 @@ class LorebookList extends StatelessWidget {
                 'clutter — they still inject in chat). Create or import '
                 'a new one to add it here.'
             : 'Los libros aportan información del mundo o datos al chat cuando aparecen palabras clave.',
-        ctaLabel: 'Create',
+        ctaLabel: 'Crear',
         ctaIcon: Icons.add,
         onCta: () => editLorebook(context, null),
       );
@@ -267,7 +267,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
   await showMenuSheet<void>(
     context,
     itemsBuilder: (sheet) => [
-          _menuSectionLabel('Edit'),
+          _menuSectionLabel('Editar'),
           ListTile(
             leading: const Icon(Icons.edit_outlined),
             title: const Text('Editar entradas'),
@@ -333,7 +333,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
               );
             },
           ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Exportar'),
           ListTile(
             leading: const Icon(Icons.file_download_outlined),
             title: const Text('Exportar JSON'),
@@ -618,7 +618,7 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setLocal) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text(existing == null ? 'New lorebook' : 'Rename lorebook'),
+        title: Text(existing == null ? 'Nuevo libro de conocimientos' : 'Renombrar libro'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -652,7 +652,7 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
             onPressed: () {
               final name = nameCtl.text.trim();
               if (name.isEmpty) {
-                setLocal(() => nameError = 'Name is required');
+                setLocal(() => nameError = 'El nombre es obligatorio');
                 return;
               }
               if (existing == null) {
@@ -669,7 +669,7 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
               }
               Navigator.pop(ctx);
             },
-            child: Text(existing == null ? 'Create' : 'Save'),
+            child: Text(existing == null ? 'Crear' : 'Guardar'),
           ),
         ],
       ),
@@ -852,7 +852,7 @@ Future<void> _editEntry(
   bool characterFilterExclude = entry.characterFilterExclude;
 
   // Tri-state (Default / On / Off) value helpers for the override toggles.
-  String triLabel(bool? v) => v == null ? 'Default' : (v ? 'On' : 'Off');
+  String triLabel(bool? v) => v == null ? 'Predeterminado' : (v ? 'Activado' : 'Desactivado');
   bool? triNext(bool? v) => v == null
       ? true
       : (v ? false : null); // Default -> On -> Off -> Default
@@ -866,7 +866,7 @@ Future<void> _editEntry(
         final dialogMaxHeight = screenSize.height * 0.88;
         return AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text(isNew ? 'New entry' : 'Edit entry'),
+        title: Text(isNew ? 'Nueva entrada' : 'Editar entrada'),
         content: SizedBox(
           width: dialogWidth,
           child: ConstrainedBox(
@@ -1082,7 +1082,7 @@ Future<void> _editEntry(
               store.updateLorebook(lore);
               Navigator.pop(ctx);
             },
-            child: Text(isNew ? 'Add' : 'Save'),
+            child: Text(isNew ? 'Añadir' : 'Guardar'),
           ),
         ],
       );

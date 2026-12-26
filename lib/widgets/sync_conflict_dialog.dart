@@ -16,21 +16,21 @@ import '../theme.dart';
 String _kindLabel(String kind) {
   switch (kind) {
     case 'character':
-      return 'Character';
+      return 'Personaje';
     case 'persona':
-      return 'Persona';
+      return 'Perfil';
     case 'chat':
       return 'Chat';
     case 'preset':
-      return 'Preset';
+      return 'Preajuste';
     case 'lorebook':
-      return 'Lorebook';
+      return 'Libro de conocimientos';
     case 'regexRule':
-      return 'Regex rule';
+      return 'Regla de expresión regular';
     case 'folder':
-      return 'Folder';
+      return 'Carpeta';
     case 'creatorPreset':
-      return 'Creator preset';
+      return 'Preajuste de creador';
     default:
       return kind;
   }
@@ -58,11 +58,11 @@ Future<bool?> showSyncConflictDialog(
             children: [
               Text(
                 conflicts.length == 1
-                    ? '1 item was changed on both this device and the other '
-                        'device since the last sync. Choose which copy to keep.'
-                    : '${conflicts.length} items were changed on both this '
-                        'device and the other device since the last sync. '
-                        'Choose which copy to keep (applies to all).',
+                    ? 'Se modificó un elemento en ambos dispositivos desde la última sincronización. '
+                        'Elige qué copia conservar.'
+                    : 'Se modificaron ${conflicts.length} elementos en ambos dispositivos desde la última sincronización. '
+                        ''
+                        'Elige qué copia conservar para todos.',
                 style: const TextStyle(fontSize: 13),
               ),
               const SizedBox(height: 12),
@@ -75,15 +75,15 @@ Future<bool?> showSyncConflictDialog(
                     final name = c.remote.name.isNotEmpty
                         ? c.remote.name
                         : (c.local.name.isNotEmpty ? c.local.name : c.id);
-                    final newer = c.newerSideLabel; // "This device"/"Other device"
+                    final newer = c.remoteIsNewer ? 'Otro dispositivo' : 'Este dispositivo'; // "This device"/"Other device"
                     final deletedNote = c.remote.deleted
-                        ? ' · deleted on other device'
-                        : (c.local.deleted ? ' · deleted on this device' : '');
+                        ? ' · eliminado en el otro dispositivo'
+                        : (c.local.deleted ? ' · eliminado en este dispositivo' : '');
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Text(
                         '• ${_kindLabel(c.kind)}: $name  '
-                        '(newer: $newer$deletedNote)',
+                        '(más reciente: $newer$deletedNote)',
                         style: TextStyle(
                           fontSize: 12,
                           color: EmberColors.textMid,

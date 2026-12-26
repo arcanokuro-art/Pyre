@@ -371,7 +371,7 @@ class _CallDetailScreen extends StatelessWidget {
     final color = _featureColor(record.feature);
     return Scaffold(
       appBar: AppBar(
-        title: Text(record.feature.isEmpty ? 'Call' : record.feature),
+        title: Text(record.feature.isEmpty ? 'Llamada' : record.feature),
         actions: [
           IconButton(
             tooltip: 'Copiar todo',

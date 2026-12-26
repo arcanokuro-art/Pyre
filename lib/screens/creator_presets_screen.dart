@@ -405,7 +405,7 @@ Future<void> _editCreatorPreset(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              sectionHeader('Name'),
+              sectionHeader('Nombre'),
               TextField(
                 controller: nameCtl,
                 decoration: const InputDecoration(labelText: 'Nombre'),
@@ -448,7 +448,7 @@ Future<void> _editCreatorPreset(
             }
             Navigator.pop(ctx);
           },
-          child: Text(existing == null ? 'Create' : 'Save'),
+          child: Text(existing == null ? 'Crear' : 'Guardar'),
         ),
       ],
     ),

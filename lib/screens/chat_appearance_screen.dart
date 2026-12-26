@@ -311,9 +311,9 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     spacing: 8,
                     children: [
                       for (final opt in const <(String, String?)>[
-                        ('Default', null),
-                        ('Serif', 'serif'),
-                        ('Mono', 'monospace'),
+                        ('Predeterminada', null),
+                        ('Con remates', 'serif'),
+                        ('Monoespaciada', 'monospace'),
                       ])
                         ChoiceChip(
                           label: Text(opt.$1,

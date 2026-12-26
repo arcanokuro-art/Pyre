@@ -427,7 +427,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     final existing = widget.existing;
     if (existing == null) {
       store.addRegexRule(RegexRule(
-        name: _name.text.trim().isEmpty ? 'Rule' : _name.text.trim(),
+        name: _name.text.trim().isEmpty ? 'Regla' : _name.text.trim(),
         pattern: lit.pattern,
         flags: lit.flags,
         replacement: _replace.text,
@@ -439,7 +439,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
       ));
     } else {
       final edited = existing.clone()
-        ..name = _name.text.trim().isEmpty ? 'Rule' : _name.text.trim()
+        ..name = _name.text.trim().isEmpty ? 'Regla' : _name.text.trim()
         ..pattern = lit.pattern
         ..flags = lit.flags
         ..replacement = _replace.text
@@ -464,7 +464,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.existing == null ? 'New rule' : 'Edit rule'),
+        title: Text(widget.existing == null ? 'Nueva regla' : 'Editar regla'),
         actions: [
           TextButton(
             onPressed: _save,

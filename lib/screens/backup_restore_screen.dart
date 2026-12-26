@@ -322,7 +322,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       title: '¿Restablecer Pyre a los ajustes de fábrica?',
       message:
           'Se eliminarán permanentemente TODOS los datos y se restablecerá la aplicación.',
-      confirmLabel: 'Continue',
+      confirmLabel: 'Continuar',
     );
     if (!ok || !context.mounted) return;
 
@@ -522,7 +522,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       title: '¿Exportar con claves API?',
       message:
           'El respaldo contendrá tus tokens de acceso en texto sin cifrar. Quien obtenga el archivo podría usar tus proveedores.',
-      confirmLabel: 'Export anyway',
+      confirmLabel: 'Exportar de todos modos',
     );
   }
 
@@ -738,8 +738,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
           title: '¿Importar claves API?',
           message:
               'Este respaldo contiene claves API. ¿Añadirlas o sustituir las guardadas? Elige "Conservar las mías" para mantenerlas.',
-          confirmLabel: 'Use backup keys',
-          cancelLabel: 'Keep mine',
+          confirmLabel: 'Usar claves del respaldo',
+          cancelLabel: 'Conservar las mías',
         );
       }
       // Audit 2026-06-04 (Persist H2): import is a destructive WHOLE-category

@@ -153,7 +153,7 @@ class MoreScreen extends StatelessWidget {
               _MoreRow(
                 label: 'Conectar a la red local',
                 trailing:
-                    LanClient.instance.isPaired ? 'Paired' : 'Not paired',
+                    LanClient.instance.isPaired ? 'Vinculado' : 'Sin vincular',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const LanConnectScreen()),
@@ -190,7 +190,7 @@ class MoreScreen extends StatelessWidget {
               _MoreRow(
                 label: 'Red (sincronización local)',
                 trailing:
-                    store.uiPrefs.lanServerEnabled ? 'On' : 'Off',
+                    store.uiPrefs.lanServerEnabled ? 'Activado' : 'Desactivado',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const NetworkSettingsScreen()),

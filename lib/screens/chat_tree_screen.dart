@@ -474,8 +474,8 @@ Future<bool> _confirmJumpToNode(
   final kindLabel = m.kind == MessageKind.ooc
       ? 'OOC'
       : m.kind == MessageKind.scene
-          ? 'Scene'
-          : (isUserSide ? 'User message' : 'Character message');
+          ? 'Escena'
+          : (isUserSide ? 'Mensaje del usuario' : 'Mensaje del personaje');
   final preview = m.text.trim();
   final shortPreview = preview.length > 280
       ? '${preview.substring(0, 280)}…'

@@ -150,7 +150,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       title: '¿Desconectar de la PC?',
       message:
           'Puedes volver a vincularte escaneando un QR nuevo de la PC. El dispositivo permanecerá registrado hasta que lo revoques desde la pantalla Red de la computadora.',
-      confirmLabel: 'Disconnect',
+      confirmLabel: 'Desconectar',
     );
     if (!ok) return;
     await LanClient.instance.disconnect();
@@ -872,25 +872,25 @@ class _SyncCheckDialog extends StatelessWidget {
   static String _label(String key) {
     switch (key) {
       case 'characters':
-        return 'Characters';
+        return 'Personajes';
       case 'personas':
-        return 'Personas';
+        return 'Perfiles';
       case 'chats':
         return 'Chats';
       case 'presets':
-        return 'Presets';
+        return 'Preajustes';
       case 'lorebooks':
-        return 'Lorebooks';
+        return 'Libros de conocimientos';
       case 'regexRules':
-        return 'Regex rules';
+        return 'Reglas de expresión regular';
       case 'folders':
-        return 'Folders';
+        return 'Carpetas';
       case 'creatorPresets':
-        return 'Creator prompts';
+        return 'Instrucciones de creador';
       case 'providers':
-        return 'AI providers';
+        return 'Proveedores de IA';
       case 'settings':
-        return 'Settings';
+        return 'Configuración';
       default:
         return key;
     }
@@ -908,7 +908,7 @@ class _SyncCheckDialog extends StatelessWidget {
             size: 22,
           ),
           const SizedBox(width: 8),
-          Text(allMatch ? 'Everything matches' : 'Some items differ'),
+          Text(allMatch ? 'Todo coincide' : 'Algunos elementos son distintos'),
         ],
       ),
       content: SizedBox(

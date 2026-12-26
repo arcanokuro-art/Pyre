@@ -227,7 +227,7 @@ class _BotbooruProfileScreenState extends State<BotbooruProfileScreen> {
               _editMode ? Icons.check : Icons.edit_outlined,
               size: 16,
             ),
-            label: Text(_editMode ? 'Done' : 'Edit'),
+            label: Text(_editMode ? 'Listo' : 'Editar'),
             style: TextButton.styleFrom(
               foregroundColor: EmberColors.primary,
             ),
@@ -359,7 +359,7 @@ class _ProfileHeader extends StatelessWidget {
     final hasAvatar = avatar != null && avatar!.isNotEmpty;
     final display = username.trim().isNotEmpty
         ? username.trim()
-        : (editMode ? 'Sin nombre de usuario' : 'Anonymous creator');
+        : (editMode ? 'Sin nombre de usuario' : 'Creador anónimo');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -1062,7 +1062,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
               if (editMode)
                 TextButton.icon(
                   icon: const Icon(Icons.swap_horiz, size: 14),
-                  label: Text(character == null ? 'Pick' : 'Change'),
+                  label: Text(character == null ? 'Elegir' : 'Cambiar'),
                   style: TextButton.styleFrom(
                     foregroundColor: EmberColors.primary,
                     padding: const EdgeInsets.symmetric(

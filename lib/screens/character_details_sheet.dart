@@ -281,7 +281,7 @@ class CharacterDetailsSheet extends StatelessWidget {
       gallery: c.gallery,
       lorebookIds: c.lorebookIds,
       showStartChat: true,
-      startChatLabel: chatId == null ? 'Start chat' : 'Volver al chat',
+      startChatLabel: chatId == null ? 'Iniciar chat' : 'Volver al chat',
       onStartChat: () {
         Navigator.of(context).pop();
         if (chatId == null) {
@@ -297,7 +297,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               startNewGroupChat(context, c);
             }
           : null,
-      editLabel: chatId == null ? 'Edit' : 'Editar (este chat)',
+      editLabel: chatId == null ? 'Editar' : 'Editar (este chat)',
       onEdit: () => _onEditPressed(context, c),
       // Per-chat snapshots aren't a great target for repointing the avatar
       // (the edit would be ephemeral) — only offer use-as-avatar on the
@@ -310,20 +310,20 @@ class CharacterDetailsSheet extends StatelessWidget {
               store.updateCharacter(c);
             },
       fields: [
-        _DetailField('Description', c.description),
-        _DetailField('Personality', c.personality),
-        _DetailField('Scenario', c.scenario),
-        _DetailField('First message', c.firstMes),
+        _DetailField('Descripción', c.description),
+        _DetailField('Personalidad', c.personality),
+        _DetailField('Escenario', c.scenario),
+        _DetailField('Primer mensaje', c.firstMes),
         if (c.alternateGreetings.isNotEmpty)
           _DetailField(
             'Alternate greetings',
             c.alternateGreetings.join('\n\n— — —\n\n'),
           ),
-        _DetailField('Example dialogue', c.mesExample),
-        _DetailField('System prompt', c.systemPrompt),
-        _DetailField('Post-history instructions', c.postHistoryInstructions),
+        _DetailField('Diálogo de ejemplo', c.mesExample),
+        _DetailField('Instrucción del sistema', c.systemPrompt),
+        _DetailField('Instrucciones posteriores al historial', c.postHistoryInstructions),
         if (c.tags.isNotEmpty) _DetailField('Tags', c.tags.join(', ')),
-        _DetailField('Creator', c.creator),
+        _DetailField('Creador', c.creator),
         _DetailField('Version', c.characterVersion),
       ],
     );
@@ -468,7 +468,7 @@ class PersonaDetailsSheet extends StatelessWidget {
       showStartChat: false,
       startChatLabel: '',
       onStartChat: null,
-      editLabel: 'Edit',
+      editLabel: 'Editar',
       onEdit: () => _onPersonaEditPressed(context, persona),
       onUseAsAvatar: (i) {
         if (i < 0 || i >= persona.gallery.length) return;
@@ -476,8 +476,8 @@ class PersonaDetailsSheet extends StatelessWidget {
         store.updatePersona(persona);
       },
       fields: [
-        _DetailField('Description', persona.description),
-        _DetailField('Dialogue examples', persona.dialogueExamples),
+        _DetailField('Descripción', persona.description),
+        _DetailField('Ejemplos de diálogo', persona.dialogueExamples),
       ],
     );
   }
