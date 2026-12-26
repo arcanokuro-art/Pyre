@@ -295,22 +295,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   // lorebook AI creation now launches from the library's Lorebooks section
   // (Create → Build with AI), like the persona creator does from Personas.
   static const String _greeting =
-      "Hey — I'm Pyre's Creator. I can build two things with "
-      "you:\n\n"
-      "  • **A character** — one persona for roleplay: name, look, "
-      "voice, personality, and the contradictions that make them feel "
-      "real.\n"
-      "  • **A scenario** — a whole setting with a narrator that voices "
-      "its NPCs, built around the world, the cast, and the opening "
-      "scene.\n\n"
-      "Pick one below — I focus on one at a time, since each path needs "
-      "a different build flow. (Looking for a lorebook? Create one from "
-      "the Lorebooks section of your library — and I can still draft "
-      "lorebook entries for a character while we build them.)\n\n"
-      "**Heads-up on timing:** once you say go, I write the whole card "
-      "over a few automatic passes — usually a few minutes depending on "
-      "your provider. The app isn't frozen, it's working; keep it open or "
-      "minimize it (Pyre keeps generating in the background).";
+      "Hola, soy el creador de Pyre. Podemos crear dos cosas.\n\n  • **Un personaje** · una identidad para juegos de rol con nombre, aspecto, voz y personalidad.\n  • **Un escenario** · un mundo con narrador, personajes secundarios y una escena inicial.\n\nElige una opción. Para crear un libro de conocimientos, abre su sección en la biblioteca. También puedo preparar entradas para un personaje mientras lo creamos.\n\n**Tiempo de creación** · escribir la ficha requiere varias pasadas automáticas y suele tardar unos minutos. Pyre sigue trabajando en segundo plano si minimizas la aplicación.";
 
   /// Wave CY.18.101: the guided greetings (_characterFlowGreeting /
   /// _scenarioFlowGreeting) were removed with the guided flow. Only the
@@ -321,55 +306,19 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   /// architect cascades through all required blocks in one go after
   /// the user signals build readiness.
   static const String _characterFreeformGreeting =
-      "Locked in on a **character**. Here's how it works:\n\n"
-      "First we just talk through who we're making — name, vibe, age, "
-      "looks, the little contradictions that make them feel real. When "
-      "you're ready (or I'll nudge you once there's enough to go on), "
-      "say the word and I'll write the whole card in one go — you "
-      "don't have to confirm anything along the way.\n\n"
-      "**Heads-up on timing:** the write-up runs over a few automatic "
-      "passes and usually takes a few minutes depending on your provider "
-      "— I'm composing the entire card without stopping for input. Pyre "
-      "keeps working in the background, so you can minimise the app or "
-      "screen-off; just don't kill the process.\n\n"
-      "Drop a name, a vibe, an image, a card, or a document — or just "
-      "describe what's in your head and I'll find the angle.";
+      "Crearemos un **personaje**. Primero hablemos de su nombre, edad, aspecto, personalidad y rasgos particulares.\n\nCuando estés listo, indícamelo o escribe /build. Redactaré la ficha completa en varias pasadas automáticas. El proceso suele tardar unos minutos según el proveedor y continúa si minimizas la aplicación.\n\nComparte una idea, una imagen, una tarjeta o un documento para comenzar.";
 
   /// Wave CY.18.27: freeform-mode follow-up for the SCENARIO flow.
   static const String _scenarioFreeformGreeting =
-      "Locked in on a **scenario**. Here's how it works:\n\n"
-      "First we talk through the premise, the tone, and who's in it. "
-      "When you're ready, say the word (any language works) and I'll "
-      "write the whole thing in one go — the world and its rules, the "
-      "cast, the opening scene, and everything the narrator needs to "
-      "run it. Want alternate openings? Just ask.\n\n"
-      "**Heads-up on timing:** the write-up runs over a few automatic "
-      "passes and usually takes a few minutes depending on your provider. "
-      "Pyre keeps working in the background, so you can minimise the app "
-      "safely — just don't kill the process.\n\n"
-      "Drop a premise, a vibe, a reference, or a fragment of a scene "
-      "— I'll pitch a tone, a place, and the first hook, and you tell "
-      "me where to push.";
+      "Crearemos un **escenario**. Hablemos de la premisa, el tono y sus protagonistas. Cuando estés listo, escribe /build para crear el mundo, sus reglas, los personajes secundarios y la escena inicial.\n\nLa generación tarda unos minutos y puede continuar en segundo plano. Si quieres inicios alternativos, indícamelo.";
 
   /// Persona Creator: greeting for a fresh CREATE-a-persona session.
   /// A persona is the user's self-insert — kept light and personal.
   static const String _personaCreateGreeting =
-      "Let's build your **persona** — that's *you* in the story, the "
-      "\"you\" a character talks to. The persona gets a full sheet, "
-      "just like a character: a real look, a voice, a personality, a "
-      "history.\n\n"
-      "Let's shape it together first — start anywhere: a name (or alter "
-      "ego), a vibe, an appearance, how you talk. I'll ask one thing at "
-      "a time. When it's looking right I'll check with you before "
-      "building the sheet — or just say \"you decide\" and I'll run with "
-      "it.";
+      "Crearemos tu **perfil**, la identidad que te representa en la historia. Tendrá aspecto, voz, personalidad e historia.\n\nPodemos definirlo juntos. Comparte un nombre, una apariencia o una forma de hablar. Cuando estés listo, indícamelo para crear la ficha.";
 
   static const String _lorebookFreeformGreeting =
-      "Locked in on a **lorebook**. We'll build it in the Sheet as visible, "
-      "editable entries: trigger keys, reference content, and whether each "
-      "entry is constant. Tell me the world, cast, places, factions, rules, "
-      "or attach reference material. When an entry is ready, type **/entry** "
-      "or **build it** and I'll add it to the Sheet for review before saving.";
+      "Crearemos un **libro de conocimientos**. Prepararemos entradas editables con palabras clave, contenido y una opción de activación constante.\n\nDescribe el mundo, sus personajes, lugares o reglas, o adjunta una referencia. Cuando una entrada esté lista, escribe /entry para añadirla a la ficha y revisarla antes de guardar.";
 
   /// Persona Creator: greeting when EDITING an existing persona with AI.
   // creator-01 (mega audit 2026-06-04): dropped the "tap Apply changes"
@@ -377,11 +326,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   // on this screen. Point at conversational readiness / /build, mirroring
   // the character Edit-with-AI greeting.
   static const String _personaEditGreeting =
-      "I've loaded your persona — every field's in the Sheet. Tell me what "
-      "you want to change (\"make me more sarcastic\", \"add that I'm a "
-      "night-shift nurse\", \"rewrite how I talk\"). When you're ready, just "
-      "say so (or type **/build**) and I'll rebuild the sheet with your "
-      "change applied — everything else stays put.";
+      "Cargué tu perfil completo en la ficha. Indícame qué quieres cambiar. Cuando estés listo, escribe /build para aplicar el cambio y conservar el resto.";
 
   final _scrollCtl = ScrollController();
   final _inputCtl = TextEditingController();
@@ -1293,8 +1238,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (provider == null) {
       _appendBuildStatus(
         store,
-        '⚠ No provider configured. Open "More → API Connections" to add '
-        'one, then ask me to build the sheet again (or type /build).',
+        '⚠ No hay proveedor configurado. Abre Más → Conexiones API, añade uno y vuelve a solicitar la ficha o escribe /build.',
       );
       return;
     }
@@ -1331,8 +1275,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       setState(() => _structuredBuilding = true);
       _appendBuildStatus(
         store,
-        '⏳  Editing the Description in place — every other field and every '
-        'untouched line stays byte-for-byte.',
+        '⏳ Editando la descripción. Los demás campos y líneas se conservan.',
       );
       final cancelToken = BuildCancelToken();
       _buildCancelToken = cancelToken;
@@ -1353,9 +1296,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (accepted == null) {
           _updateBuildStatus(
             store,
-            '⚠ The revised Description came back looking wrong (empty or far '
-            'too short), so the original was kept. Try rephrasing the change, '
-            'or edit the Description by hand in the Sheet tab.',
+            '⚠ La descripción revisada está vacía o es demasiado corta. Se conservó la original. Reformula el cambio o edítala en la ficha.',
           );
           return;
         }
@@ -1366,8 +1307,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         store.flushPersist();
         _updateBuildStatus(
           store,
-          '✓  Description updated in place — every other field untouched. Open '
-          'the Sheet tab to review or Save.',
+          '✓ Descripción actualizada. Los demás campos se conservaron. Abre la ficha para revisar o guardar.',
         );
         if (mounted) setState(() => _showCanvas = true);
       } catch (e) {
@@ -1383,8 +1323,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (myGen == _streamGen) {
           _updateBuildStatus(
             store,
-            '⚠ The Description edit failed ($e). Check your provider in '
-            'More → API Connections, then try again or type /build.',
+            '⚠ Falló la edición de la descripción ($e). Revisa el proveedor en Más → Conexiones API y reintenta o escribe /build.',
           );
         }
       } finally {
@@ -1404,11 +1343,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     _appendBuildStatus(
       store,
       scoped
-          ? '⏳  Updating ${targetKeys.length} '
-              'field${targetKeys.length == 1 ? '' : 's'} — everything else '
-              'stays untouched.'
-          : '⏳  Building the sheet… this runs in a few passes and can take a '
-              'couple of minutes. Keep the app open.',
+          ? '⏳ Actualizando ${targetKeys.length} campo${targetKeys.length == 1 ? '' : 's'}. Los demás se conservan.'
+          : '⏳ Creando la ficha en varias pasadas. Puede tardar unos minutos. Mantén abierta la aplicación.',
     );
 
     var batchIndex = 0;
@@ -1461,7 +1397,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             if (myGen == _streamGen) {
               _updateBuildStatus(
                 store,
-                '⏳  Filling the sheet… pass $batchIndex of ${batches.length}.',
+                '⏳ Completando la ficha · pasada $batchIndex de ${batches.length}.',
               );
             }
           }
@@ -1646,10 +1582,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       // keys, so checking the raw result would flag everything untargeted.
       final missing = missingRequired(buildFields, mode);
       var doneMsg = missing.isEmpty
-          ? '✓  Card\'s ready. Open the Sheet tab to review, tweak, or Save.'
-          : '✓  Card built. A few fields came back empty '
-                '(${missing.join(', ')}) — you can re-run the build or fill them '
-                'by hand in the Sheet tab.';
+          ? '✓ La tarjeta está lista. Abre la ficha para revisar, ajustar o guardar.'
+          : '✓ Tarjeta creada. Algunos campos quedaron vacíos (${missing.join(', ')}). Puedes volver a generar o completarlos en la ficha.';
       if (surgicalRejected) {
         doneMsg += '\n\n⚠ The revised Description came back looking wrong '
             '(empty or drastically shortened), so the original text was '
@@ -1747,7 +1681,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     }
 
     setState(() => _structuredBuilding = true);
-    _appendBuildStatus(store, 'Building lorebook entries...');
+    _appendBuildStatus(store, 'Creando entradas del libro de conocimientos…');
     await _keepAliveStart();
     var jsonModeUnsupported = false;
     try {
@@ -1810,8 +1744,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (entries == null || entries.isEmpty) {
         _updateBuildStatus(
           store,
-          'I could not get valid lorebook entries from the model. Try again '
-          'or switch the creator provider.',
+          'No se obtuvieron entradas válidas. Reintenta o cambia el proveedor del creador.',
         );
         return;
       }
@@ -1822,12 +1755,12 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       _updateBuildStatus(
         store,
         entries.length == 1
-            ? 'Lorebook entry added to the Sheet. Review or edit it before saving.'
-            : '${entries.length} lorebook entries added to the Sheet. Review or edit them before saving.',
+            ? 'Entrada añadida a la ficha. Revísala o edítala antes de guardar.'
+            : '${entries.length} entradas añadidas a la ficha. Revísalas o edítalas antes de guardar.',
       );
     } catch (e) {
       if (!mounted) return;
-      _updateBuildStatus(store, '⚠ Lorebook build hit a problem: $e');
+      _updateBuildStatus(store, '⚠ Error al crear el libro de conocimientos: $e');
     } finally {
       _keepAliveStop();
       if (mounted) setState(() => _structuredBuilding = false);
@@ -2556,7 +2489,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               final markerOnlyLorebookBuild =
                   isLorebookMode && markerPresent && text.trim().isEmpty;
               reply.content = markerOnlyLorebookBuild
-                  ? 'Building lorebook entries...'
+                  ? 'Creando entradas del libro de conocimientos…'
                   : text.trim().isEmpty
                   ? (startLorebook
                         ? 'Starting the embedded lorebook.'
@@ -4676,8 +4609,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          'Saved ${name.isEmpty ? 'persona' : name} '
-          'to your personas.',
+          '${name.isEmpty ? 'Perfil' : name} guardado en tus perfiles.',
         ),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),

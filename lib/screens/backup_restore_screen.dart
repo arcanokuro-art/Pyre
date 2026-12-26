@@ -754,9 +754,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
           context,
           title: '¿Reemplazar tus datos?',
           message:
-              'Se REEMPLAZARÁN tus datos actuales de:\n\n${replaceSummary.join("\n")}'\n')}\n\n'
-              'Records you added since this backup will be lost. Continue?',
-          confirmLabel: 'Replace',
+              'Se REEMPLAZARÁN tus datos actuales de:\n\n${replaceSummary.join("\n")}\n\nLos registros añadidos después de este respaldo se perderán. ¿Continuar?',
+          confirmLabel: 'Reemplazar',
         );
         if (!ok) {
           if (!context.mounted) return;

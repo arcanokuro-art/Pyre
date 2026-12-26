@@ -660,8 +660,7 @@ class _PairModalState extends State<_PairModal> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Abre Pyre en tu teléfono → Más → Conectar a la red local → Escanear QR. El token caduca en ${minutes.toString().padLeft(2, "0")}:${seconds.toString().padLeft(2, "0")}.'0')}:'
-                  '${seconds.toString().padLeft(2, '0')}.',
+                  "Abre Pyre en tu teléfono → Más → Conectar a la red local → Escanear QR. El token caduca en ${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}.",
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,

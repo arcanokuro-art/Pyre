@@ -323,7 +323,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
             const SizedBox(width: 5),
             Expanded(
               child: Text(
-                'Libros activos: $fired de $total'entry' : 'entries'}',
+                'Libros activos: $fired de $total',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11,
