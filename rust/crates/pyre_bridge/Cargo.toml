@@ -1,0 +1,15 @@
+[package]
+name = "pyre_bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.11.1"
+pyre_domain.workspace = true
+pyre_simulation.workspace = true
+pyre_storage = { path = "../pyre_storage" }
+serde_json.workspace = true

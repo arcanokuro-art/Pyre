@@ -75,6 +75,21 @@ set_target_properties(${BINARY_NAME}
 include(flutter/generated_plugins.cmake)
 
 
+# Núcleo Rust incluido en el paquete Linux.
+find_program(CARGO_EXECUTABLE cargo)
+if(NOT CARGO_EXECUTABLE)
+  message(FATAL_ERROR "Se requiere Cargo para compilar el núcleo de Pyre.")
+endif()
+set(PYRE_RUST_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../rust")
+set(PYRE_RUST_TARGET "${CMAKE_BINARY_DIR}/pyre-rust-target")
+add_custom_target(pyre_native ALL
+  COMMAND ${CMAKE_COMMAND} -E env "CARGO_TARGET_DIR=${PYRE_RUST_TARGET}"
+    ${CARGO_EXECUTABLE} build --manifest-path "${PYRE_RUST_ROOT}/Cargo.toml" --release -p pyre_bridge
+  WORKING_DIRECTORY "${PYRE_RUST_ROOT}"
+  VERBATIM
+)
+add_dependencies(${BINARY_NAME} pyre_native)
+
 # === Installation ===
 # By default, "installing" just makes a relocatable bundle in the build
 # directory.
@@ -96,6 +111,9 @@ install(TARGETS ${BINARY_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}"
 
 install(FILES "${FLUTTER_ICU_DATA_FILE}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   COMPONENT Runtime)
+
+install(FILES "${PYRE_RUST_TARGET}/release/libpyre_bridge.so"
+  DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)
 
 install(FILES "${FLUTTER_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)

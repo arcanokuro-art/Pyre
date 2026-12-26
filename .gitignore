@@ -86,3 +86,7 @@ docs/live-test-findings-2026-05-31.md
 docs/RELEASE_NOTES_1.1.0-DRAFT.md
 docs/company/
 tool/environment_base/
+
+# Núcleo Rust y bibliotecas Android generadas
+/rust/target/
+/android/app/src/main/jniLibs/

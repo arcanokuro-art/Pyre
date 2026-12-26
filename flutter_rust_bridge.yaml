@@ -1,0 +1,4 @@
+rust_input: crate::api
+rust_root: rust/crates/pyre_bridge/
+rust_output: rust/crates/pyre_bridge/src/frb_generated.rs
+dart_output: lib/core/bridge

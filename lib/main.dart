@@ -10,6 +10,7 @@ import 'package:tray_manager/tray_manager.dart' as tray;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 
+import 'core/native/pyre_native.dart';
 import 'services/attachment_store.dart';
 import 'services/card_import.dart';
 import 'services/desktop_shortcuts.dart';
@@ -75,6 +76,18 @@ const double _kPhoneContentMaxWidth = 480;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb && (Platform.isLinux || Platform.isAndroid)) {
+    try {
+      await PyreNative.initialize();
+    } catch (_) {
+      runApp(const MaterialApp(
+        home: Scaffold(body: Center(
+          child: Text('No se pudo iniciar el núcleo nativo de Pyre. Reinstala la aplicación.'),
+        )),
+      ));
+      return;
+    }
+  }
 
   // BATCH P2-ui (J): bound Flutter's global decoded-image cache. The
   // framework default is 1000 images / 100 MB of DECODED bitmaps — and
@@ -1242,3 +1255,4 @@ class _SystemTray extends WindowListener with tray.TrayListener {
 // Wave CY.18.58: _CommandPaletteDialog moved to widgets/command_palette.dart
 // so the More screen can also open it without dragging a `_private` class
 // out of main.dart.
+

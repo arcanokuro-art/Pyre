@@ -1,0 +1,11 @@
+[package]
+name = "pyre_storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pyre_domain.workspace = true
+pyre_simulation.workspace = true
+serde_json.workspace = true
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }

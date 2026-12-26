@@ -114,3 +114,12 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// La biblioteca se compila antes de empaquetar las bibliotecas JNI.
+val buildPyreNative = tasks.register<Exec>("buildPyreNative") {
+    workingDir(rootProject.projectDir.parentFile)
+    commandLine("bash", "tool/build_pyre_android.sh")
+}
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(buildPyreNative)
+}

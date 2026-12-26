@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/pyre_domain", "crates/pyre_simulation", "crates/pyre_storage", "crates/pyre_bridge"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pyre_domain = { path = "crates/pyre_domain" }
+pyre_simulation = { path = "crates/pyre_simulation" }
