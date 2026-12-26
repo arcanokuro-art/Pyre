@@ -1732,14 +1732,14 @@ class _OrgControlRow extends StatelessWidget {
   String _sortLabel(String key) {
     switch (key) {
       case 'created':
-        return 'Recently added';
+        return 'Añadidos recientemente';
       case 'alpha':
         return 'A → Z';
       case 'chatted':
-        return 'Most chatted';
+        return 'Más conversados';
       case 'recent':
       default:
-        return 'Recently used';
+        return 'Usados recientemente';
     }
   }
 
@@ -2110,12 +2110,12 @@ class _PersonaList extends StatelessWidget {
   String _sortLabel(String key) {
     switch (key) {
       case 'created':
-        return 'Recently added';
+        return 'Añadidos recientemente';
       case 'alpha':
         return 'A → Z';
       case 'recent':
       default:
-        return 'Recently used';
+        return 'Usados recientemente';
     }
   }
 

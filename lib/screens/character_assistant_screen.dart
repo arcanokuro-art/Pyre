@@ -789,7 +789,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (raw is String && raw.trim().isNotEmpty) return raw.trim();
     final title = context.read<AppStore>().activeCreatorSession?.title;
     if (title != null && title.trim().isNotEmpty) return title.trim();
-    return 'New lorebook';
+    return 'Nuevo libro de conocimientos';
   }
 
   void _setCanvasLorebookEntries(AppStore store, List<LoreEntry> entries) {
@@ -3671,33 +3671,33 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   static String _humanLabel(String key) {
     switch (key) {
       case 'name':
-        return 'name';
+        return 'nombre';
       case 'description':
-        return 'description';
+        return 'descripción';
       case 'personality':
-        return 'personality';
+        return 'personalidad';
       case 'scenario':
-        return 'scenario';
+        return 'escenario';
       case 'first_mes':
-        return 'first message';
+        return 'primer mensaje';
       case 'mes_example':
-        return 'message examples';
+        return 'ejemplos de mensajes';
       case 'creator_notes':
-        return 'creator notes';
+        return 'notas del creador';
       case 'system_prompt':
-        return 'system prompt';
+        return 'instrucción del sistema';
       case 'post_history_instructions':
-        return 'post-history instructions';
+        return 'instrucciones posteriores al historial';
       case 'alternate_greetings':
-        return 'alternate greetings';
+        return 'saludos alternativos';
       case 'tags':
-        return 'tags';
+        return 'etiquetas';
       case 'creator':
-        return 'creator';
+        return 'creador';
       case 'character_version':
-        return 'version';
+        return 'versión';
       case 'extensions':
-        return 'extensions';
+        return 'extensiones';
       default:
         return key;
     }
@@ -5798,11 +5798,11 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
     final diff = DateTime.now().difference(
       DateTime.fromMillisecondsSinceEpoch(millis),
     );
-    if (diff.inMinutes < 1) return 'just now';
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return '${diff.inHours}h ago';
-    if (diff.inDays < 30) return '${diff.inDays}d ago';
-    return '${(diff.inDays / 30).floor()}mo ago';
+    if (diff.inMinutes < 1) return 'ahora mismo';
+    if (diff.inMinutes < 60) return '${diff.inMinutes} min antes';
+    if (diff.inHours < 24) return '${diff.inHours} h antes';
+    if (diff.inDays < 30) return '${diff.inDays} días antes';
+    return '${(diff.inDays / 30).floor()} meses antes';
   }
 }
 
@@ -6285,13 +6285,13 @@ class _LorebookEntryCanvasCard extends StatelessWidget {
   String _logicLabel(LoreSelectiveLogic logic) {
     switch (logic) {
       case LoreSelectiveLogic.andAny:
-        return 'any secondary';
+        return 'cualquiera de las secundarias';
       case LoreSelectiveLogic.andAll:
-        return 'all secondary';
+        return 'todas las secundarias';
       case LoreSelectiveLogic.notAny:
-        return 'no secondary';
+        return 'ninguna secundaria';
       case LoreSelectiveLogic.notAll:
-        return 'not all secondary';
+        return 'no todas las secundarias';
     }
   }
 

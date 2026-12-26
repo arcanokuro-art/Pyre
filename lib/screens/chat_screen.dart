@@ -3801,7 +3801,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messenger.showSnackBar(
               SnackBar(
                   content: Text(
-                      '${isGuided ? "Guide" : "Impersonate"} failed: $e')),
+                      '${isGuided ? "Guía" : "Suplantación"} falló: $e')),
             );
           }
         },
@@ -3861,7 +3861,7 @@ class _ChatScreenState extends State<ChatScreen> {
       messenger.showSnackBar(
         SnackBar(
             content:
-                Text('${isGuided ? "Guide" : "Impersonate"} failed: $e')),
+                Text('${isGuided ? "Guía" : "Suplantación"} falló: $e')),
       );
     }
   }
@@ -3874,7 +3874,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<String?> _promptGuideLine({
     required String title,
     required String hint,
-    String confirmLabel = 'Apply',
+    String confirmLabel = 'Aplicar',
   }) async {
     final ctl = TextEditingController();
     final result = await showDialog<String>(
@@ -5500,7 +5500,7 @@ String partySceneHeaderNames(List<Character> members) {
     for (final c in members)
       if (c.name.trim().isNotEmpty) c.name.trim(),
   ];
-  if (names.isEmpty) return 'Scene';
+  if (names.isEmpty) return 'Escena';
   if (names.length <= 4) return names.join(', ');
   return '${names.take(3).join(', ')} +${names.length - 3}';
 }

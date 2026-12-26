@@ -364,9 +364,9 @@ String _relative(int ms) {
   final now = DateTime.now();
   final d = DateTime.fromMillisecondsSinceEpoch(ms);
   final diff = now.difference(d);
-  if (diff.inMinutes < 1) return 'just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-  if (diff.inHours < 24) return '${diff.inHours}h ago';
-  if (diff.inDays < 30) return '${diff.inDays}d ago';
+  if (diff.inMinutes < 1) return 'ahora mismo';
+  if (diff.inMinutes < 60) return '${diff.inMinutes} min antes';
+  if (diff.inHours < 24) return '${diff.inHours} h antes';
+  if (diff.inDays < 30) return '${diff.inDays} días antes';
   return '${d.day}/${d.month}/${d.year}';
 }

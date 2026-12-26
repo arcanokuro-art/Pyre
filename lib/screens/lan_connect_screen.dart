@@ -520,13 +520,13 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     String label(SyncConflictMode m) {
       switch (m) {
         case SyncConflictMode.newestWins:
-          return 'Newest wins (default)';
+          return 'Conservar el más reciente (predeterminado)';
         case SyncConflictMode.preferThisDevice:
-          return 'Always keep this device';
+          return 'Conservar siempre este dispositivo';
         case SyncConflictMode.preferOtherDevice:
-          return 'Always take the other device';
+          return 'Usar siempre el otro dispositivo';
         case SyncConflictMode.ask:
-          return 'Ask me each time';
+          return 'Preguntar cada vez';
       }
     }
 

@@ -143,34 +143,34 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
   static String _label(ChatBackgroundSource? s) {
     switch (s) {
       case null:
-        return 'Use app default';
+        return 'Usar valor de la aplicación';
       case ChatBackgroundSource.characterAvatar:
-        return 'Character avatar';
+        return 'Avatar del personaje';
       case ChatBackgroundSource.personaAvatar:
-        return 'Persona avatar';
+        return 'Avatar del perfil';
       case ChatBackgroundSource.custom:
-        return 'Custom image';
+        return 'Imagen personalizada';
       case ChatBackgroundSource.none:
-        return 'None — plain dark theme';
+        return 'Ninguno, tema oscuro';
       case ChatBackgroundSource.dynamic:
-        return 'Scene-aware (dynamic)';
+        return 'Según la escena (dinámico)';
     }
   }
 
   static String _subtitle(ChatBackgroundSource? s) {
     switch (s) {
       case null:
-        return 'Follow the global Chat Settings.';
+        return 'Usa la configuración global del chat.';
       case ChatBackgroundSource.characterAvatar:
-        return 'This character\'s portrait sits behind the chat.';
+        return 'El retrato del personaje aparece detrás del chat.';
       case ChatBackgroundSource.personaAvatar:
-        return 'Your persona\'s avatar (falls back to the character).';
+        return 'Usa el avatar de tu perfil o el del personaje si no hay perfil.';
       case ChatBackgroundSource.custom:
-        return 'Upload an image just for this chat.';
+        return 'Sube una imagen para este chat.';
       case ChatBackgroundSource.none:
-        return 'No backdrop for this chat.';
+        return 'Este chat no tendrá fondo.';
       case ChatBackgroundSource.dynamic:
-        return 'Background follows the scene as the story moves (uses your model).';
+        return 'El fondo sigue la escena conforme avanza la historia usando tu modelo.';
     }
   }
 
@@ -667,20 +667,20 @@ class _PerChatFitPicker extends StatelessWidget {
   static String _label(ChatBackgroundFit f) {
     switch (f) {
       case ChatBackgroundFit.cover:
-        return 'Cover';
+        return 'Cubrir';
       case ChatBackgroundFit.contain:
-        return 'Contain';
+        return 'Ajustar';
       case ChatBackgroundFit.fitWidth:
-        return 'Fit width';
+        return 'Ajustar al ancho';
       case ChatBackgroundFit.fill:
-        return 'Stretch';
+        return 'Estirar';
     }
   }
 
   @override
   Widget build(BuildContext context) {
     // "null" option label shows the app default value in parens.
-    final defaultLabel = 'App default (${_label(globalFit).toLowerCase()})';
+    final defaultLabel = 'Predeterminado (${_label(globalFit).toLowerCase()})';
     return Wrap(
       spacing: 8,
       runSpacing: 4,

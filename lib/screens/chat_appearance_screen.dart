@@ -73,15 +73,15 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   String _bgLabel(ChatBackgroundSource s) {
     switch (s) {
       case ChatBackgroundSource.characterAvatar:
-        return 'Character avatar';
+        return 'Avatar del personaje';
       case ChatBackgroundSource.personaAvatar:
-        return 'Persona avatar';
+        return 'Avatar del perfil';
       case ChatBackgroundSource.custom:
-        return 'Custom image';
+        return 'Imagen personalizada';
       case ChatBackgroundSource.none:
-        return 'None — plain dark theme';
+        return 'Ninguno, tema oscuro';
       case ChatBackgroundSource.dynamic:
-        return 'Scene-aware (dynamic)';
+        return 'Según la escena (dinámico)';
     }
   }
 
@@ -89,15 +89,15 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   String _bgSubtitle(ChatBackgroundSource s) {
     switch (s) {
       case ChatBackgroundSource.characterAvatar:
-        return 'Default — the primary character\'s portrait sits behind the chat.';
+        return 'El retrato del personaje principal aparece detrás del chat.';
       case ChatBackgroundSource.personaAvatar:
-        return 'Your active persona\'s avatar instead. Falls back to character if no persona is set.';
+        return 'Usa el avatar de tu perfil activo o el del personaje si no hay perfil.';
       case ChatBackgroundSource.custom:
-        return 'Upload your own image (saved with the app data).';
+        return 'Sube tu propia imagen. Se guardará con los datos de la aplicación.';
       case ChatBackgroundSource.none:
-        return 'No backdrop — bubbles float over the app background.';
+        return 'Sin imagen de fondo. Las burbujas aparecen sobre el fondo de la aplicación.';
       case ChatBackgroundSource.dynamic:
-        return 'Background follows the scene automatically as the story moves (uses your model).';
+        return 'El fondo sigue automáticamente la escena conforme avanza la historia usando tu modelo.';
     }
   }
 
@@ -568,13 +568,13 @@ class _BgFitPicker extends StatelessWidget {
   static String _label(ChatBackgroundFit f) {
     switch (f) {
       case ChatBackgroundFit.cover:
-        return 'Cover';
+        return 'Cubrir';
       case ChatBackgroundFit.contain:
-        return 'Contain';
+        return 'Ajustar';
       case ChatBackgroundFit.fitWidth:
-        return 'Fit width';
+        return 'Ajustar al ancho';
       case ChatBackgroundFit.fill:
-        return 'Stretch';
+        return 'Estirar';
     }
   }
 

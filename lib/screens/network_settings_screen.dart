@@ -539,14 +539,14 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
     if (ms == 0) return 'never';
     final delta =
         DateTime.now().millisecondsSinceEpoch - ms;
-    if (delta < 60 * 1000) return 'just now';
+    if (delta < 60 * 1000) return 'ahora mismo';
     if (delta < 60 * 60 * 1000) {
-      return '${(delta / (60 * 1000)).floor()}m ago';
+      return '${(delta / (60 * 1000)).floor()} min antes';
     }
     if (delta < 24 * 60 * 60 * 1000) {
-      return '${(delta / (60 * 60 * 1000)).floor()}h ago';
+      return '${(delta / (60 * 60 * 1000)).floor()} h antes';
     }
-    return '${(delta / (24 * 60 * 60 * 1000)).floor()}d ago';
+    return '${(delta / (24 * 60 * 60 * 1000)).floor()} días antes';
   }
 }
 
