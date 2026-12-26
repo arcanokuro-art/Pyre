@@ -1,8 +1,27 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../services/attachment_store.dart';
 import '../../services/image_pick.dart';
 import 'creator_schema.dart';
+
+class CreatorImagePreview extends StatelessWidget {
+  final String reference;
+  const CreatorImagePreview({super.key, required this.reference});
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List?>(
+    future: resolveAvatarBytes(reference),
+    builder: (context, snapshot) {
+      final bytes = snapshot.data;
+      if (bytes == null || bytes.isEmpty) return const Icon(Icons.image_outlined);
+      return ClipRRect(borderRadius: BorderRadius.circular(8),
+        child: Image.memory(bytes, width: 48, height: 48, fit: BoxFit.cover,
+          cacheWidth: 96, cacheHeight: 96));
+    },
+  );
+}
 
 class ResourcePicker extends StatefulWidget {
   final String label;
@@ -34,6 +53,7 @@ class _ResourcePickerState extends State<ResourcePicker> {
 
   @override
   Widget build(BuildContext context) => ListTile(
+    leading: (widget.reference ?? '').isEmpty ? null : CreatorImagePreview(reference: widget.reference!),
     title: Text(widget.label),
     subtitle: Text(_error ?? ((widget.reference ?? '').isEmpty ? 'Sin imagen seleccionada' : 'Imagen seleccionada')),
     trailing: TextButton(onPressed: _busy ? null : _pick, child: const Text('Seleccionar imagen')),

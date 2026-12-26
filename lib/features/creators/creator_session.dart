@@ -117,8 +117,15 @@ class _CreatorSessionState extends State<CreatorSession> {
       const Align(alignment: Alignment.centerLeft, child: Text('Galería')),
       for (var i = 0; i < gallery.length; i++)
         ListTile(title: Text('Imagen ${i + 1}'),
-          leading: const Icon(Icons.image_outlined),
+          leading: CreatorImagePreview(reference: gallery[i]),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            if (i > 0) IconButton(tooltip: 'Mover antes', icon: const Icon(Icons.arrow_upward),
+              onPressed: () {
+                final next = [...gallery];
+                final item = next.removeAt(i);
+                next.insert(i - 1, item);
+                _set('galeria', next);
+              }),
             IconButton(tooltip: 'Usar como avatar', icon: const Icon(Icons.person_outline),
               onPressed: () => _set('avatar', gallery[i])),
             IconButton(tooltip: 'Quitar', icon: const Icon(Icons.close), onPressed: () {

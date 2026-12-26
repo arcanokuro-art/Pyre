@@ -17,3 +17,5 @@ pyre_memory = { path = "../pyre_memory" }
 pyre_lore = { path = "../pyre_lore" }
 pyre_prompt = { path = "../pyre_prompt" }
 pyre_api = { path = "../pyre_api" }
+pyre_transfer = { path = "../pyre_transfer" }
+base64 = "0.22"

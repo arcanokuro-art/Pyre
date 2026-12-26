@@ -481,3 +481,118 @@ mod planner_tests {
         );
     }
 }
+
+/// Regla explícita del mundo. Su texto y sus condiciones proceden del perfil
+/// autorizado. El planificador no infiere decisiones para la persona del usuario.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ScheduleRule {
+    pub id: String,
+    pub actor_id: String,
+    pub participants: Vec<String>,
+    pub first_tick: u64,
+    pub interval: Option<u64>,
+    pub required_evidence: Vec<String>,
+    pub trigger: Option<String>,
+    pub description: String,
+    pub activity: Option<String>,
+    pub priority: i32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ScheduleRequest {
+    pub scope: StoryScope,
+    pub base_revision: u64,
+    pub mode: Mode,
+    pub authorized: bool,
+    pub trigger: Option<String>,
+    pub through_tick: u64,
+    pub max_events: usize,
+    pub rules: Vec<ScheduleRule>,
+}
+
+/// Ejecuta una sola iteración solicitada. No crea tareas de fondo. Cada regla
+/// aporta como máximo un evento por iteración y puede repetirse si lo declara.
+pub fn schedule(snapshot: &Snapshot, request: &ScheduleRequest) -> Result<Advance, DomainError> {
+    let invalid = || DomainError::new("regla_invalida", "La regla de simulación es inválida.");
+    if request.through_tick < snapshot.narrative_tick || request.rules.len() > 256 {
+        return Err(invalid());
+    }
+    let mut ids = BTreeSet::new();
+    let mut candidates = Vec::new();
+    for rule in &request.rules {
+        if rule.id.is_empty() || rule.id.len() > 80
+            || !rule.id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+            || !ids.insert(rule.id.clone()) || rule.interval == Some(0)
+            || rule.description.trim().is_empty() {
+            return Err(invalid());
+        }
+        let Some(actor) = snapshot.actors.get(&rule.actor_id) else { continue; };
+        if !actor.kind.is_character()
+            || rule.required_evidence.iter().any(|e| !actor.known_evidence.contains(e)) {
+            continue;
+        }
+        let mut tick = rule.first_tick;
+        // El intervalo avanza mediante aritmética acotada, sin recorrer el tiempo.
+        if tick < snapshot.narrative_tick {
+            let Some(interval) = rule.interval else { continue; };
+            let delta = snapshot.narrative_tick - tick;
+            let steps = delta / interval + u64::from(delta % interval != 0);
+            let Some(next) = interval.checked_mul(steps).and_then(|n| tick.checked_add(n)) else { continue; };
+            tick = next;
+        }
+        let event_id = |t| format!("schedule:{}:{t}", rule.id);
+        if snapshot.events.contains_key(&event_id(tick)) {
+            let Some(interval) = rule.interval else { continue; };
+            let Some(next) = tick.checked_add(interval) else { continue; };
+            tick = next;
+        }
+        if tick > request.through_tick { continue; }
+        candidates.push(Candidate {
+            event: Event { id: event_id(tick), actor_id: rule.actor_id.clone(),
+                participants: rule.participants.clone(), narrative_tick: tick,
+                description: rule.description.clone(), evidence_ids: rule.required_evidence.clone(),
+                activity: rule.activity.clone() },
+            priority: rule.priority, trigger: rule.trigger.clone(),
+        });
+    }
+    plan(snapshot, &PlanningRequest {
+        scope: request.scope.clone(), base_revision: request.base_revision, mode: request.mode,
+        authorized: request.authorized, trigger: request.trigger.clone(),
+        max_events: request.max_events, candidates,
+    })
+}
+
+#[cfg(test)]
+mod schedule_tests {
+    use super::*;
+
+    #[test]
+    fn schedules_explicit_rules_without_controlling_the_user() {
+        let scope = StoryScope { story_id: "s".into(), branch_id: "b".into() };
+        let snapshot = Snapshot { scope: scope.clone(), revision: 0, narrative_tick: 0, paused: false,
+            actors: BTreeMap::from([
+                ("c".into(), Actor { kind: ProfileKind::CharHombre, activity: None, known_evidence: BTreeSet::new() }),
+                ("u".into(), Actor { kind: ProfileKind::UserHombre, activity: None, known_evidence: BTreeSet::new() }),
+            ]), events: BTreeMap::new() };
+        let rule = ScheduleRule { id: "leer".into(), actor_id: "c".into(), participants: vec!["u".into()],
+            first_tick: 2, interval: Some(3), required_evidence: vec![], trigger: Some("carta".into()),
+            description: "Lee la carta".into(), activity: Some("leer".into()), priority: 1 };
+        let mut user_rule = rule.clone();
+        user_rule.id = "usuario".into();
+        user_rule.actor_id = "u".into();
+        let mut request = ScheduleRequest { scope, base_revision: 0, mode: Mode::Dynamic,
+            authorized: true, trigger: Some("carta".into()), through_tick: 2, max_events: 2,
+            rules: vec![rule, user_rule] };
+        let proposal = schedule(&snapshot, &request).unwrap();
+        assert_eq!(proposal.events.len(), 1);
+        let next = advance(&snapshot, &proposal).unwrap();
+        request.base_revision = next.revision;
+        request.through_tick = 5;
+        let later = schedule(&next, &request).unwrap();
+        assert_eq!(later.events[0].narrative_tick, 5);
+        request.authorized = false;
+        assert!(schedule(&next, &request).is_err());
+    }
+}
