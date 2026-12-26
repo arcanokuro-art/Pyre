@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
 // Wave CY.18.71: web/PWA pair-first splash.
 //
 // Shown ONLY on web before any AppStore exists. The web build is a
@@ -31,6 +32,9 @@ class WebPairFirstApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+            locale: const Locale('es', 'MX'),
+            supportedLocales: const [Locale('es', 'MX')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
       title: 'Pyre',
       theme: emberTheme(),
       darkTheme: emberTheme(),
@@ -211,7 +215,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Connect this browser to your PC',
+                  'Vincular este navegador con tu PC',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 14,
@@ -238,8 +242,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'Waiting for approval — open Pyre on your PC and '
-                            'tap "Allow".',
+                            'Esperando aprobación. Abre Pyre en tu PC y pulsa "Permitir".',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 13),
                           ),
@@ -251,12 +254,11 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   ElevatedButton.icon(
                     onPressed: _busy ? null : _requestConfirm,
                     icon: const Icon(Icons.computer),
-                    label: const Text('Pair with this PC'),
+                    label: const Text('Vincular con esta PC'),
                   ),
                 const SizedBox(height: 6),
                 Text(
-                  'Open Pyre on your PC first. When you tap the button, the PC '
-                  'will ask you to allow it.',
+                  'Abre primero Pyre en tu PC. Al pulsar el botón, la PC solicitará tu autorización.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: EmberColors.textDim, fontSize: 11),
                 ),
@@ -265,7 +267,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   Expanded(child: Divider(color: EmberColors.stroke)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: Text('or use a token',
+                    child: Text('o usar un token',
                         style: TextStyle(
                             color: EmberColors.textDim, fontSize: 11)),
                   ),
@@ -283,19 +285,17 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '1. On your PC, open Pyre',
+                        '1. Abre Pyre en tu PC',
                         style: TextStyle(fontSize: 13),
                       ),
                       SizedBox(height: 6),
                       Text(
-                        '2. More → Network → turn the server ON, then '
-                        'tap "Pair new"',
+                        '2. Más → Red → activa el servidor y pulsa "Vincular nuevo"',
                         style: TextStyle(fontSize: 13),
                       ),
                       SizedBox(height: 6),
                       Text(
-                        '3. Copy the Token shown in the modal and paste '
-                        'it below',
+                        '3. Copia el token del cuadro de diálogo y pégalo abajo',
                         style: TextStyle(fontSize: 13),
                       ),
                     ],
@@ -310,7 +310,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: 2, bottom: 6),
                   child: Text(
-                    'Connecting to: $_host:$_port',
+                    'Conectando a $_host:$_port',
                     style: TextStyle(
                       color: EmberColors.textDim,
                       fontSize: 11,
@@ -322,8 +322,8 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   controller: _token,
                   autofocus: true,
                   decoration: const InputDecoration(
-                    labelText: 'Token (from PC)',
-                    hintText: 'paste the long random string',
+                    labelText: 'Token (de la PC)',
+                    hintText: 'Pega la cadena larga y aleatoria',
                   ),
                   style: const TextStyle(
                       fontFamily: 'monospace', fontSize: 12),
@@ -357,12 +357,11 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Connect'),
+                      : const Text('Conectar'),
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Pyre runs on your own LAN. Your data never goes to a '
-                  'cloud — your PC and this browser tab talk directly.',
+                  'Pyre funciona en tu red local. Tu PC y esta pestaña se comunican directamente.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: EmberColors.textDim,

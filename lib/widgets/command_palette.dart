@@ -36,19 +36,19 @@ class CommandPaletteDialog extends StatelessWidget {
 
     final entries = <_PaletteEntry>[
       _PaletteEntry(
-        label: 'Open Settings',
+        label: 'Abrir ajustes',
         shortcut: shortcutFor(ShortcutAction.openSettings),
         icon: Icons.settings_outlined,
         run: () => store.setActiveTab('more'),
       ),
       _PaletteEntry(
-        label: 'New chat — pick a character',
+        label: 'Nuevo chat · elegir personaje',
         shortcut: shortcutFor(ShortcutAction.newChat),
         icon: Icons.chat_bubble_outline,
         run: () => store.setActiveTab('characters'),
       ),
       _PaletteEntry(
-        label: 'Search characters',
+        label: 'Buscar personajes',
         shortcut: shortcutFor(ShortcutAction.searchCharacters),
         icon: Icons.search,
         run: () {
@@ -59,31 +59,31 @@ class CommandPaletteDialog extends StatelessWidget {
         },
       ),
       _PaletteEntry(
-        label: 'Open chats list',
+        label: 'Abrir lista de chats',
         shortcut: null,
         icon: Icons.forum_outlined,
         run: () => store.setActiveTab('chats'),
       ),
       _PaletteEntry(
-        label: 'Discover (BotBooru)',
+        label: 'Explorar (BotBooru)',
         shortcut: null,
         icon: Icons.explore_outlined,
         run: () => store.setActiveTab('discover'),
       ),
       _PaletteEntry(
-        label: 'Show this palette',
+        label: 'Mostrar esta paleta',
         shortcut: shortcutFor(ShortcutAction.commandPalette),
         icon: Icons.search,
         run: null, // already open
       ),
       _PaletteEntry(
-        label: 'Send message (in chat input)',
+        label: 'Enviar mensaje (entrada del chat)',
         shortcut: 'Enter',
         icon: Icons.send_outlined,
         run: null,
       ),
       _PaletteEntry(
-        label: 'New line (in chat input)',
+        label: 'Salto de línea (entrada del chat)',
         shortcut: 'Shift + Enter',
         icon: Icons.subdirectory_arrow_left,
         run: null,
@@ -105,7 +105,7 @@ class CommandPaletteDialog extends StatelessWidget {
                   const Icon(Icons.search, size: 18),
                   const SizedBox(width: 8),
                   Text(
-                    'Pyre — commands',
+                    'Pyre · comandos',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const Spacer(),
@@ -113,7 +113,7 @@ class CommandPaletteDialog extends StatelessWidget {
                     icon: const Icon(Icons.close),
                     iconSize: 18,
                     onPressed: () => Navigator.of(context).pop(),
-                    tooltip: 'Close',
+                    tooltip: 'Cerrar',
                   ),
                 ],
               ),

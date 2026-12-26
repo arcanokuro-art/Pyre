@@ -64,7 +64,7 @@ class CustomizeChatSheet extends StatelessWidget {
               ),
             ),
             const Text(
-              'Chat background',
+              'Fondo del chat',
               style: TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w600),
             ),
@@ -199,7 +199,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
     if (recentText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:
-            Text('Nothing to read yet — send a message or two first.'),
+            Text('Aún no hay nada que leer. Envía uno o dos mensajes primero.'),
       ));
       return;
     }
@@ -225,7 +225,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('No active provider — set one in API Connections first.'),
+        content: Text('No hay proveedor activo. Configúralo en Conexiones API.'),
       ));
       return;
     }
@@ -415,7 +415,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            'Background',
+            'Antecedentes',
             style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: EmberColors.textMid,
@@ -488,7 +488,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                 TextButton.icon(
                   icon: Icon(Icons.delete_outline,
                       size: 16, color: EmberColors.danger),
-                  label: Text('Clear',
+                  label: Text('Quitar',
                       style: TextStyle(color: EmberColors.danger)),
                   onPressed: () {
                     chat.customBackgroundDataUrl = null;
@@ -503,7 +503,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
         if (effectiveSource == ChatBackgroundSource.dynamic) ...[
           const SizedBox(height: 8),
           const Text(
-            'Current location',
+            'Ubicación actual',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 6),
@@ -516,12 +516,10 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
             onSubmitted: (_) => _commitLocation(),
             decoration: InputDecoration(
               isDense: true,
-              hintText: 'e.g. the Serpent’s Fang guild hall',
+              hintText: 'Por ejemplo, la sede del gremio',
               helperMaxLines: 3,
               helperText:
-                  'Pyre keeps this updated as the scene moves. Type a place '
-                  '(e.g. "the guild") to correct the background — it reads the '
-                  'recent chat to place it in the right world.',
+                  'Pyre actualiza el fondo conforme avanza la escena. Escribe un lugar para corregirlo usando el chat reciente.',
               helperStyle:
                   TextStyle(color: EmberColors.textMid, fontSize: 11),
               border: OutlineInputBorder(),
@@ -529,9 +527,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           ),
           const SizedBox(height: 10),
           Text(
-            'The background follows the scene automatically as you chat. '
-            'You can also let Pyre read the recent chat and figure out the '
-            'location + background right now:',
+            'El fondo sigue la escena automáticamente. También puedes pedir a Pyre que detecte la ubicación a partir del chat.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 11),
           ),
           const SizedBox(height: 8),
@@ -556,7 +552,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Current: ${chat.sceneBgFile}',
+                'Actual: ${chat.sceneBgFile}',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 10),
               ),
@@ -567,7 +563,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           Row(
             children: [
               const Expanded(
-                child: Text('Opacity', style: TextStyle(fontSize: 13)),
+                child: Text('Opacidad', style: TextStyle(fontSize: 13)),
               ),
               Text(
                 '${(effectiveOpacity * 100).round()}%'
@@ -582,7 +578,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                     chat.backgroundOpacity = null;
                     store.touchChat(chat); // F1: opacity reset syncs
                   },
-                  child: const Text('Reset'),
+                  child: const Text('Restablecer'),
                 ),
             ],
           ),
@@ -611,7 +607,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           Row(
             children: [
               const Expanded(
-                child: Text('Background fit', style: TextStyle(fontSize: 13)),
+                child: Text('Ajuste del fondo', style: TextStyle(fontSize: 13)),
               ),
               if (chat.backgroundFit != null)
                 TextButton(
@@ -619,12 +615,12 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                     chat.backgroundFit = null;
                     store.touchChat(chat); // F1: fit reset syncs
                   },
-                  child: const Text('Reset'),
+                  child: const Text('Restablecer'),
                 ),
             ],
           ),
           Text(
-            'Contain shows the whole image — most useful on wide windows. "App default" follows Chat Settings.',
+            'Contener muestra toda la imagen. "Valor de la aplicación" sigue los ajustes del chat.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 11),
           ),
           const SizedBox(height: 8),

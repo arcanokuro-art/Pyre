@@ -205,12 +205,12 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
                 const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _changeAvatar,
-                  child: const Text('Change avatar'),
+                  child: const Text('Cambiar avatar'),
                 ),
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: hasAvatar ? _recrop : null,
-                  child: const Text('Recrop'),
+                  child: const Text('Recortar de nuevo'),
                 ),
               ],
             ),
@@ -218,7 +218,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             TextField(
               controller: _name,
               decoration: InputDecoration(
-                labelText: 'Name',
+                labelText: 'Nombre',
                 errorText: _nameError,
               ),
               onChanged: (_) => setState(() {
@@ -232,8 +232,8 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             TextField(
               controller: _tagline,
               decoration: const InputDecoration(
-                labelText: 'Tagline',
-                hintText: 'A short tagline shown in lists (one line)',
+                labelText: 'Frase breve',
+                hintText: 'Frase breve para las listas (una línea)',
               ),
             ),
             const SizedBox(height: 12),
@@ -242,9 +242,9 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               maxLines: 10,
               minLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Description',
+                labelText: 'Descripción',
                 hintText:
-                    'How the user appears in chats. Personality, looks, anything the model should know.',
+                    'Cómo aparece el usuario en los chats. Personalidad, aspecto y todo lo que el modelo deba saber.',
               ),
             ),
             const SizedBox(height: 12),
@@ -257,9 +257,9 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               maxLines: 12,
               minLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Dialogue examples',
+                labelText: 'Ejemplos de diálogo',
                 hintText:
-                    'Optional. First-person dialogue / action samples in the user\'s voice. `<START>` separator between exchanges, same shape as a chara_card_v2 mes_example.',
+                    'Opcional. Ejemplos de diálogo y acciones en primera persona. Separa los intercambios con <START>.',
               ),
             ),
             const SizedBox(height: 16),
@@ -293,7 +293,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             ),
             const SizedBox(height: 8),
             CheckboxListTile(
-              title: const Text('Set as default persona'),
+              title: const Text('Establecer como perfil predeterminado'),
               value: _isDefault,
               activeColor: EmberColors.primary,
               contentPadding: EdgeInsets.zero,
@@ -306,12 +306,12 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: const Text('Cancelar'),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
                   onPressed: _save,
-                  child: const Text('Save'),
+                  child: const Text('Guardar'),
                 ),
               ],
             ),

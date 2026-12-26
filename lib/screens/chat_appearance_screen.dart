@@ -104,60 +104,40 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Customize Chat')),
+      appBar: AppBar(title: const Text('Personalizar chat')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How customizing the chat works',
-            subtitle: 'Bubbles, background, and the scene-aware mode.',
+            title: 'Cómo funciona la personalización del chat',
+            subtitle: 'Burbujas, fondo y modo adaptado a la escena.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'These are the **looks** of every chat — how the message '
-                    'bubbles are styled, what sits behind them, and whether a '
-                    'reasoning model\'s thinking is shown. They\'re global '
-                    'defaults; a single chat can override its background from '
-                    'its own menu.'),
+                    'Estos ajustes controlan el **aspecto** de los chats, incluidas las burbujas, el fondo y el modo de escena.'),
               ]),
-              HowItWorksSection('Bubbles', [
+              HowItWorksSection('Burbujas', [
                 HowItWorksBlock.bullet(
-                    '**Bubble opacity** — how visible the message background '
-                    'is over the chat backdrop.'),
+                    '**Opacidad** · qué tan visible es el fondo del mensaje sobre el fondo del chat.'),
                 HowItWorksBlock.bullet(
-                    '**Message bubbles** — separate colors for your and the '
-                    'character\'s bubbles, plus corner radius, border, text '
-                    'size, and a frosted-glass **background blur**. Leave it '
-                    'all as-is for the default style.'),
+                    '**Burbujas de mensajes** · colores independientes para ti y el personaje, radio, borde y tamaño del texto.'),
               ]),
-              HowItWorksSection('Background', [
+              HowItWorksSection('Fondo', [
                 HowItWorksBlock.bullet(
-                    'Pick what sits behind the bubbles: the **character '
-                    'avatar** (default), your **persona avatar**, a **custom '
-                    'image** you upload, or **none**. Background opacity and '
-                    'fit tune how it\'s drawn.'),
+                    'Elige qué aparece detrás de las burbujas, como el **avatar del personaje**, tu **avatar de perfil** o una imagen.'),
                 HowItWorksBlock.bullet(
-                    '**Scene-aware (dynamic)** — the background follows the '
-                    'story automatically. As the scene moves, Pyre runs a '
-                    'small model pass to classify the new location and swap '
-                    'the backdrop to match. It uses your configured model, '
-                    'so it adds a little latency on a scene change.'),
+                    '**Escena dinámica** · el fondo sigue la historia automáticamente conforme cambia la escena.'),
                 // Customization audit 2026-07-15: the chat-menu item this
                 // pointed at is labeled "Chat background" — the old
                 // "Customize chat" name no longer exists there (written-paths
                 // debt, the design-study class).
                 HowItWorksBlock.paragraph(
-                    'To trigger a scene-aware update by hand — or to correct '
-                    'the location — open a chat\'s ⋮ menu → **Chat '
-                    'background** and use **Detect location from chat**.'),
+                    'Para actualizar la escena manualmente o corregir la ubicación, abre el menú del chat → **Fondo del chat**.'),
               ]),
-              HowItWorksSection('Reasoning', [
+              HowItWorksSection('Razonamiento', [
                 HowItWorksBlock.bullet(
-                    '**Hide model reasoning** — hides a reasoning model\'s '
-                    '<think>…</think> blocks (DeepSeek-R1 and similar) from '
-                    'the chat. It\'s display-only and never changes what the '
-                    'model generates.'),
+                    '**Ocultar razonamiento** · oculta los bloques <think>…</think> de modelos como DeepSeek-R1 sin afectar la generación.'),
               ]),
             ],
           ),
@@ -175,12 +155,12 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Bubble opacity',
+                            const Text('Opacidad de las burbujas',
                                 style: TextStyle(
                                     fontWeight: FontWeight.w600)),
                             const SizedBox(height: 2),
                             Text(
-                              'How visible the message background is over the character art.',
+                              'Qué tan visible es el fondo de los mensajes sobre la ilustración.',
                               style: TextStyle(
                                   color: EmberColors.textMid, fontSize: 12),
                             ),
@@ -228,17 +208,17 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Message bubbles',
+                  const Text('Burbujas de mensajes',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'Tune the look of your bubbles. Leave everything as-is for the default style.',
+                    'Ajusta el aspecto de las burbujas. Deja todo igual para usar el estilo predeterminado.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
                   const SizedBox(height: 16),
                   // User bubble color
-                  const Text('Your bubble color',
+                  const Text('Color de tu burbuja',
                       style: TextStyle(fontSize: 13)),
                   const SizedBox(height: 6),
                   BubbleColorRow(
@@ -251,7 +231,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ),
                   const SizedBox(height: 16),
                   // AI bubble color
-                  const Text('Character bubble color',
+                  const Text('Color de la burbuja del personaje',
                       style: TextStyle(fontSize: 13)),
                   const SizedBox(height: 6),
                   BubbleColorRow(
@@ -265,7 +245,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   const SizedBox(height: 16),
                   // Corner radius
                   _SliderRow(
-                    label: 'Corner radius',
+                    label: 'Radio de las esquinas',
                     value: _draft.bubbleCornerRadius,
                     min: 0,
                     max: 24,
@@ -278,7 +258,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ),
                   // Border width
                   _SliderRow(
-                    label: 'Border width',
+                    label: 'Grosor del borde',
                     value: _draft.bubbleBorderWidth,
                     min: 0,
                     max: 3,
@@ -292,7 +272,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   // Border color — only meaningful when a border is drawn.
                   if (_draft.bubbleBorderWidth > 0) ...[
                     const SizedBox(height: 4),
-                    const Text('Border color',
+                    const Text('Color del borde',
                         style: TextStyle(fontSize: 13)),
                     const SizedBox(height: 6),
                     BubbleColorRow(
@@ -307,7 +287,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ],
                   // Bubble text size
                   _SliderRow(
-                    label: 'Bubble text size',
+                    label: 'Tamaño del texto',
                     value: _draft.bubbleTextScale,
                     min: 0.8,
                     max: 1.4,
@@ -323,7 +303,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   // assets, no new deps. Chip labels render IN their family
                   // so the row previews itself.
                   const SizedBox(height: 8),
-                  Text('Bubble font',
+                  Text('Fuente de la burbuja',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 13)),
                   const SizedBox(height: 6),
@@ -351,7 +331,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   const SizedBox(height: 8),
                   // Background blur (frosted glass behind the bubble)
                   _SliderRow(
-                    label: 'Background blur',
+                    label: 'Desenfoque del fondo',
                     value: _draft.bubbleBlurSigma,
                     min: 0,
                     max: 12,
@@ -378,11 +358,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Chat background',
+                  const Text('Fondo del chat',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'What image (if any) sits behind the message bubbles.',
+                    'Imagen que aparece detrás de las burbujas, si la hay.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -477,7 +457,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                           TextButton.icon(
                             icon: Icon(Icons.delete_outline,
                                 size: 16, color: EmberColors.danger),
-                            label: Text('Clear',
+                            label: Text('Quitar',
                                 style: TextStyle(
                                     color: EmberColors.danger)),
                             onPressed: () {
@@ -496,7 +476,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     Row(
                       children: [
                         const Expanded(
-                          child: Text('Background opacity',
+                          child: Text('Opacidad del fondo',
                               style: TextStyle(fontSize: 13)),
                         ),
                         Text(
@@ -529,11 +509,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     ),
                     // Wave CY.18.203: background fit picker.
                     const SizedBox(height: 16),
-                    const Text('Background fit',
+                    const Text('Ajuste del fondo',
                         style: TextStyle(fontSize: 13)),
                     const SizedBox(height: 2),
                     Text(
-                      'Contain shows the whole image — most useful on wide windows with a portrait image.',
+                      'La opción Contener muestra toda la imagen y resulta útil en ventanas anchas con imágenes verticales.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 11),
                     ),
@@ -557,11 +537,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
               title: const Text(
-                'Hide model reasoning',
+                'Ocultar razonamiento del modelo',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                'Hide <think>…</think> blocks from reasoning models (DeepSeek-R1 etc.) without affecting generation.',
+                'Oculta los bloques <think>…</think> de modelos de razonamiento sin afectar la generación.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: _draft.hideReasoning,

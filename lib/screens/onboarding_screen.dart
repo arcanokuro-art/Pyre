@@ -59,14 +59,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 18),
               const Text(
-                'Welcome to Pyre',
+                'Te damos la bienvenida a Pyre',
                 style:
                     TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Text(
-                'A powerful, private roleplay frontend. You bring the AI — '
-                'Pyre is the interface.',
+                'Una interfaz privada para juegos de rol. Tú eliges el servicio de IA.',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 14,
@@ -135,15 +134,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Get started',
+                        : const Text('Comenzar',
                             style: TextStyle(fontSize: 15)),
                   ),
                 ),
               ),
               const SizedBox(height: 10),
               Text(
-                'By continuing, you accept the Terms of Use and Privacy '
-                'Policy.',
+                'Al continuar, aceptas los términos de uso y la política de privacidad.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: EmberColors.textMid,

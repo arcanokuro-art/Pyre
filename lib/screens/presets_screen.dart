@@ -30,16 +30,16 @@ class PresetsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Presets'),
+        title: const Text('Preajustes'),
         actions: [
           IconButton(
             icon: const Icon(Icons.file_upload_outlined),
-            tooltip: 'Import SillyTavern preset',
+            tooltip: 'Importar preajuste de SillyTavern',
             onPressed: () => _importSillyTavern(context),
           ),
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New preset',
+            tooltip: 'Nuevo preajuste',
             onPressed: () => _editPreset(context, null),
           ),
         ],
@@ -67,51 +67,34 @@ class PresetsScreen extends StatelessWidget {
       // Shared explainer card (collapsed by default), matching the
       // Long-term Memory / Live Sheet / Script screens.
       const HowItWorksCard(
-        title: 'How presets work',
-        subtitle: 'What a preset is, and how to switch.',
+        title: 'Cómo funcionan los preajustes',
+        subtitle: 'Qué es un preajuste y cómo cambiarlo.',
         sections: [
-          HowItWorksSection('What it is', [
+          HowItWorksSection('Qué es', [
             HowItWorksBlock.paragraph(
-                'A **preset** bundles the prompt structure Pyre sends '
-                'to the model — the main system prompt, an optional '
-                'post-history reminder (the jailbreak / prefill slot), '
-                'and the impersonate & continue nudges — together with '
-                'optional **sampling overrides** (temperature, top-p, '
-                'top-k, penalties).'),
+                'Un **preajuste** reúne las instrucciones del sistema y los parámetros de generación que Pyre envía al modelo.'),
             HowItWorksBlock.paragraph(
-                'A sampling field left blank falls back to your global '
-                '**Default generation** values (the card below). Only '
-                'the fields you fill override the default.'),
+                'Los campos de muestreo vacíos usan los valores globales de generación.'),
           ]),
-          HowItWorksSection('The default preset', [
+          HowItWorksSection('Preajuste predeterminado', [
             HowItWorksBlock.bullet(
-                'The built-in **Pyre Default** is locked — it can\'t be '
-                'edited or deleted, so there\'s always a known-good '
-                'fallback.'),
+                'El preajuste integrado **Pyre Default** está protegido contra cambios y eliminación.'),
             HowItWorksBlock.bullet(
-                'To change it, open its menu and pick **Copy '
-                '(editable)** to fork it into a preset you can modify '
-                'freely.'),
+                'Para modificarlo, abre su menú y elige **Copiar (editable)**.'),
           ]),
-          HowItWorksSection('Building & importing', [
+          HowItWorksSection('Crear e importar', [
             HowItWorksBlock.bullet(
-                'Tap **+** to author a preset from scratch, or fork the '
-                'default with Copy.'),
+                'Pulsa **+** para crear un preajuste o copia el predeterminado.'),
             HowItWorksBlock.bullet(
-                '**Import a SillyTavern preset** with the upload button '
-                '— its prompts are merged and its post-history block is '
-                'captured.'),
+                '**Importa un preajuste de SillyTavern** con el botón de carga. Se combinarán sus instrucciones.'),
             HowItWorksBlock.bullet(
-                'Each preset can also **View details** or **Export '
-                'JSON** from its menu.'),
+                'Desde el menú de cada preajuste puedes ver detalles o exportar JSON.'),
           ]),
-          HowItWorksSection('Switching', [
+          HowItWorksSection('Cambiar de preajuste', [
             HowItWorksBlock.bullet(
-                'Tap a preset to make it **active** — the active one is '
-                'used for every chat.'),
+                'Pulsa un preajuste para activarlo en todos los chats.'),
             HowItWorksBlock.bullet(
-                'You can also **quick-switch** the active preset from '
-                'the in-chat kebab menu without leaving the chat.'),
+                'También puedes cambiarlo desde el menú del chat.'),
           ]),
         ],
       ),
@@ -172,17 +155,17 @@ class _PresetCard extends StatelessWidget {
             ),
             if (active) ...[
               const SizedBox(width: 6),
-              _Pill(label: 'ACTIVE'),
+              _Pill(label: 'ACTIVO'),
             ],
             if (p.locked) ...[
               const SizedBox(width: 6),
-              _Pill(label: 'DEFAULT'),
+              _Pill(label: 'PREDETERMINADO'),
             ],
           ],
         ),
         subtitle: Text(
           p.locked
-              ? 'Built-in preset · tuned for creative roleplay'
+              ? 'Preajuste integrado · para juegos de rol creativos'
               : _previewLine(p),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -190,7 +173,7 @@ class _PresetCard extends StatelessWidget {
         ),
         trailing: IconButton(
           icon: Icon(Icons.more_vert, color: EmberColors.textMid),
-          tooltip: 'Preset actions',
+          tooltip: 'Acciones del preajuste',
           onPressed: () => _openPresetKebab(context, p),
         ),
         onTap: () => store.setActivePreset(p.id),
@@ -272,8 +255,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         Padding(
           padding: EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Text(
-            'Defaults used when a preset leaves a field blank. '
-            'Edit a preset to override per-preset.',
+            'Los campos vacíos de un preajuste usan los valores globales de generación.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -312,9 +294,9 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
             ),
           ),
         SliderCard(
-          label: 'Max Response Tokens',
+          label: 'Máximo de tokens de respuesta',
           subtitle:
-              'Maximum tokens in a response; too small may cause truncation.',
+              'Máximo de tokens por respuesta. Un valor bajo puede truncarla.',
           value: dispMaxTokens,
           min: 64,
           max: 4096,
@@ -335,8 +317,8 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
               : null,
         ),
         SliderCard(
-          label: 'Temperature',
-          subtitle: 'Script-adherent  ~  Wildly imaginative',
+          label: 'Temperatura',
+          subtitle: 'Sigue el guion ~ Muy imaginativo',
           value: dispTemp,
           min: 0,
           max: 2,
@@ -356,7 +338,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         ),
         SliderCard(
           label: 'Top-P',
-          subtitle: 'Personality Single-faceted  ~  Multi-faceted',
+          subtitle: 'Personalidad: una faceta ~ Varias facetas',
           value: dispTopP,
           min: 0,
           max: 1,
@@ -376,7 +358,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         ),
         SliderCard(
           label: 'Top-K',
-          subtitle: 'Dialogue Style Fixed  ~  Variable  (0 = disabled)',
+          subtitle: 'Estilo de diálogo fijo ~ Variable (0 = desactivado)',
           value: dispTopK,
           min: 0,
           max: 100,
@@ -467,18 +449,18 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           ListTile(
             leading: Icon(Icons.check_circle_outline,
                 color: EmberColors.primary),
-            title: const Text('Select (activate now)'),
+            title: const Text('Seleccionar y activar'),
             onTap: () {
               Navigator.pop(sheet);
               store.setActivePreset(p.id);
               messenger.showSnackBar(
-                SnackBar(content: Text('"${p.name}" is now active.')),
+                SnackBar(content: Text('"${p.name}" está activo.')),
               );
             },
           ),
           ListTile(
             leading: const Icon(Icons.vertical_align_top),
-            title: const Text('Move to top'),
+            title: const Text('Mover al inicio'),
             onTap: () {
               Navigator.pop(sheet);
               final all = [...store.presets]..removeWhere((x) => x.id == p.id);
@@ -497,7 +479,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           // so the original default stays intact as a reference point.
           ListTile(
             leading: const Icon(Icons.visibility_outlined),
-            title: const Text('View details'),
+            title: const Text('Ver detalles'),
             onTap: () {
               Navigator.pop(sheet);
               _showPresetDetails(context, p);
@@ -505,7 +487,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: const Text('Copy (editable)'),
+            title: const Text('Copiar (editable)'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = Preset(
@@ -547,7 +529,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               );
               store.addPreset(clone);
               messenger.showSnackBar(
-                const SnackBar(content: Text('Copied as editable preset.')),
+                const SnackBar(content: Text('Copiado como preajuste editable.')),
               );
             },
           ),
@@ -557,7 +539,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           if (!p.locked)
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit'),
+              title: const Text('Editar'),
               onTap: () {
                 Navigator.pop(sheet);
                 _editPreset(context, p);
@@ -566,14 +548,14 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           _menuSectionLabel('Export'),
           ListTile(
             leading: const Icon(Icons.file_download_outlined),
-            title: const Text('Export JSON'),
+            title: const Text('Exportar JSON'),
             onTap: () async {
               Navigator.pop(sheet);
               final json = const JsonEncoder.withIndent('  ')
                   .convert(p.toJson());
               await Clipboard.setData(ClipboardData(text: json));
               messenger.showSnackBar(
-                const SnackBar(content: Text('Preset JSON copied.')),
+                const SnackBar(content: Text('JSON del preajuste copiado.')),
               );
             },
           ),
@@ -582,15 +564,15 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
             ListTile(
               leading: Icon(Icons.delete_outline,
                   color: EmberColors.danger),
-              title: Text('Delete',
+              title: Text('Eliminar',
                   style: TextStyle(color: EmberColors.danger)),
               onTap: () async {
                 Navigator.pop(sheet);
                 final ok = await confirmDelete(
                   context,
-                  title: 'Delete "${p.name}"?',
+                  title: '¿Eliminar "${p.name}"?',
                   message:
-                      'The preset will be removed. Chats using it will fall back to the default preset.',
+                      'El preajuste se eliminará. Los chats que lo usen volverán al predeterminado.',
                 );
                 if (!ok) return;
                 store.removePreset(p.id);
@@ -701,7 +683,7 @@ class _PresetDetailsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'PROMPT BLOCKS',
+            'BLOQUES DE INSTRUCCIONES',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -775,7 +757,7 @@ class _PresetDetailsScreen extends StatelessWidget {
     final live = _live(store);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Preset details'),
+        title: const Text('Detalles del preajuste'),
         actions: [
           if (live.locked)
             Padding(
@@ -788,7 +770,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
-                      'READ-ONLY',
+                      'SOLO LECTURA',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 10,
@@ -823,7 +805,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'DEFAULT',
+                    'PREDETERMINADO',
                     style: TextStyle(
                       color: EmberColors.primary,
                       fontSize: 10,
@@ -837,10 +819,7 @@ class _PresetDetailsScreen extends StatelessWidget {
           if (live.locked) ...[
             const SizedBox(height: 6),
             Text(
-              'The built-in default — sealed against edits and deletion '
-              'so it stays as a known-good fallback. Use "Copy '
-              '(editable)" from the kebab to fork it into a custom '
-              'preset you can modify freely.',
+              'El preajuste integrado está protegido contra cambios y eliminación. Usa "Copiar (editable)" para crear una copia.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -879,7 +858,7 @@ Future<void> _importSillyTavern(BuildContext context) async {
     final bytes = result.files.single.bytes;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read file bytes.')),
+        const SnackBar(content: Text('No se pudo leer el archivo.')),
       );
       return;
     }
@@ -907,7 +886,7 @@ Future<void> _importSillyTavern(BuildContext context) async {
       ),
     ));
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Import failed: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Error al importar: $e')));
   }
 }
 
@@ -1029,7 +1008,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               sectionHeader('Identity'),
               TextField(
                 controller: nameCtl,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: const InputDecoration(labelText: 'Nombre'),
               ),
               // MODULAR preset → show the toggleable "Prompt blocks" list in
               // place of the flat Main/Post text fields. FLAT preset → keep the
@@ -1038,7 +1017,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 _PromptBlocksSection(blocks: blocks, setLocal: setLocal)
               else ...[
                 sectionHeader('Prompts'),
-                hint('Main prompt — sent BEFORE the chat history.'),
+                hint('Instrucción principal enviada ANTES del historial.'),
                 TextField(
                   controller: mainCtl,
                   maxLines: 8,
@@ -1050,7 +1029,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 ),
                 const SizedBox(height: 12),
                 hint(
-                    'Post-history — appended AFTER the chat as a final reminder (jailbreak / prefill).'),
+                    'Instrucción posterior al historial, añadida como recordatorio final.'),
                 TextField(
                   controller: postCtl,
                   maxLines: 5,
@@ -1062,19 +1041,19 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ],
               const SizedBox(height: 12),
               hint(
-                  'Impersonate prompt — used by the "Impersonate me" action to draft the next user message.'),
+                  'Instrucción para redactar el siguiente mensaje con la acción Responder por mí.'),
               TextField(
                 controller: impCtl,
                 maxLines: 3,
                 minLines: 2,
                 decoration: const InputDecoration(
                   hintText:
-                      'Optional. Supports {{user}}, {{char}}. Default: write next message as the persona.',
+                      'Opcional. Admite {{user}} y {{char}}. De forma predeterminada, redacta el siguiente mensaje como el perfil.',
                 ),
               ),
               const SizedBox(height: 12),
               hint(
-                  'Continue nudge — used by Continue to extend a truncated reply.'),
+                  'Instrucción para continuar una respuesta truncada.'),
               TextField(
                 controller: cntCtl,
                 maxLines: 3,
@@ -1086,7 +1065,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ),
               const SizedBox(height: 12),
               hint(
-                  'Start reply with — forces every reply to BEGIN with this '
+                  'Iniciar respuesta con · fuerza el inicio de cada respuesta con este texto.'
                   'text. Great for locking format or cutting refusals '
                   '(native on Anthropic; most local backends honor it too).'),
               TextField(
@@ -1094,17 +1073,16 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 maxLines: 2,
                 minLines: 1,
                 decoration: const InputDecoration(
-                  hintText: 'Optional. Supports {{char}}, {{user}} — e.g. '
-                      '"{{char}}:"',
+                  hintText: 'Opcional. Admite {{char}} y {{user}}, por ejemplo, "{{char}}:"',
                 ),
               ),
               sectionHeader('Sampling overrides'),
               hint(
-                  'Each field overrides your global default (set in Default generation above) only when filled. Leave blank to use the global default.'),
+                  'Cada campo sustituye el valor global solo cuando tiene contenido.'),
               Row(children: [
                 Expanded(
                     child: numField(tempCtl,
-                        label: 'Temperature', hint: '0.0 – 2.0')),
+                        label: 'Temperatura', hint: '0.0 – 2.0')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(topPCtl,
@@ -1114,21 +1092,21 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               Row(children: [
                 Expanded(
                     child: numField(topKCtl,
-                        label: 'Top-K', hint: 'int, 0 = off')),
+                        label: 'Top-K', hint: 'entero, 0 = desactivado')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(tokensCtl,
-                        label: 'Max tokens', hint: 'int')),
+                        label: 'Máximo de tokens', hint: 'entero')),
               ]),
               const SizedBox(height: 12),
               Row(children: [
                 Expanded(
                     child: numField(freqCtl,
-                        label: 'Frequency penalty', hint: '−2.0 – 2.0')),
+                        label: 'Penalización de frecuencia', hint: '−2.0 – 2.0')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(presCtl,
-                        label: 'Presence penalty', hint: '−2.0 – 2.0')),
+                        label: 'Penalización de presencia', hint: '−2.0 – 2.0')),
               ]),
               const SizedBox(height: 12),
               Row(children: [
@@ -1142,37 +1120,37 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ]),
               const SizedBox(height: 12),
               numField(repCtl,
-                  label: 'Repetition penalty', hint: '1.0 – 1.5 typical'),
+                  label: 'Penalización de repetición', hint: '1.0–1.5 habitual'),
               sectionHeader('Anti-repetition (DRY) & banned words'),
               hint(
                   'For local/self-hosted backends (llama.cpp, KoboldCpp, '
                   'TabbyAPI, vLLM) and some OpenRouter routes — hosted '
                   'providers that don\'t support these simply ignore them. '
-                  'DRY punishes the model for repeating its own phrasing '
+                  'DRY penaliza al modelo por repetir sus propias frases.'
                   '(the "same sentence every message" fix).'),
               Row(children: [
                 Expanded(
                     child: numField(dryMultCtl,
-                        label: 'DRY multiplier', hint: '0.8 typical, 0 = off')),
+                        label: 'Multiplicador DRY', hint: '0.8 habitual, 0 = desactivado')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(dryBaseCtl,
-                        label: 'DRY base', hint: '1.75 typical')),
+                        label: 'Base DRY', hint: '1.75 habitual')),
               ]),
               const SizedBox(height: 12),
               numField(dryLenCtl,
-                  label: 'DRY allowed length', hint: 'int, 2 typical'),
+                  label: 'Longitud permitida DRY', hint: 'entero, 2 habitual'),
               const SizedBox(height: 12),
               hint(
-                  'Banned words — the model is blocked from producing these '
-                  '(unlike Regex, which cleans text after the fact).'),
+                  'Palabras prohibidas · se impide que el modelo las produzca.'
+                  'A diferencia de las expresiones regulares, que limpian el texto después.'),
               TextField(
                 controller: bannedCtl,
                 maxLines: 3,
                 minLines: 1,
                 decoration: const InputDecoration(
                   hintText:
-                      'Comma-separated, e.g. ministrations, shivers down her spine',
+                      'Separadas por comas, por ejemplo, caricias, escalofríos',
                 ),
               ),
             ],
@@ -1183,7 +1161,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         ElevatedButton(
           onPressed: () {
@@ -1308,7 +1286,7 @@ class _PromptBlocksSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 18, bottom: 6),
           child: Text(
-            'PROMPT BLOCKS',
+            'BLOQUES DE INSTRUCCIONES',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -1320,8 +1298,7 @@ class _PromptBlocksSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 2, bottom: 8),
           child: Text(
-            'Toggle which modules are active. Drag to reorder; tap a block to '
-            'edit its text. Enabled blocks are assembled in this order.',
+            'Activa los módulos. Arrastra para reordenar y pulsa un bloque para editarlo. Los bloques activos se ensamblan en este orden.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 12),
           ),
         ),
@@ -1329,7 +1306,7 @@ class _PromptBlocksSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              'No blocks yet. Add one below.',
+              'Aún no hay bloques. Añade uno abajo.',
               style: TextStyle(color: EmberColors.textDim, fontSize: 12),
             ),
           )
@@ -1380,7 +1357,7 @@ class _PromptBlocksSection extends StatelessWidget {
               ));
             }),
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Add block'),
+            label: const Text('Añadir bloque'),
           ),
         ),
       ],
@@ -1456,14 +1433,14 @@ class _BlockRow extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit_outlined, size: 18),
             color: EmberColors.textMid,
-            tooltip: 'Edit block',
+            tooltip: 'Editar bloque',
             visualDensity: VisualDensity.compact,
             onPressed: onEdit,
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, size: 18),
             color: EmberColors.danger,
-            tooltip: 'Delete block',
+            tooltip: 'Eliminar bloque',
             visualDensity: VisualDensity.compact,
             onPressed: onDelete,
           ),
@@ -1548,7 +1525,7 @@ Future<void> _showBlockEditor(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Edit block'),
+      title: const Text('Editar bloque'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -1559,7 +1536,7 @@ Future<void> _showBlockEditor(
               children: [
                 TextField(
                   controller: nameCtl,
-                  decoration: const InputDecoration(labelText: 'Block name'),
+                  decoration: const InputDecoration(labelText: 'Nombre del bloque'),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -1567,16 +1544,15 @@ Future<void> _showBlockEditor(
                   maxLines: 10,
                   minLines: 5,
                   decoration: const InputDecoration(
-                    labelText: 'Content',
+                    labelText: 'Contenido',
                     hintText:
-                        'The text this module contributes. Same template '
-                        'tokens as a main prompt.',
+                        'Texto que aporta este módulo. Admite los mismos marcadores que la instrucción principal.',
                     alignLabelWithHint: true,
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'ROLE',
+                  'ROL',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1587,9 +1563,9 @@ Future<void> _showBlockEditor(
                 const SizedBox(height: 8),
                 SegmentedButton<String>(
                   segments: const [
-                    ButtonSegment(value: 'system', label: Text('System')),
-                    ButtonSegment(value: 'user', label: Text('User')),
-                    ButtonSegment(value: 'assistant', label: Text('Assistant')),
+                    ButtonSegment(value: 'system', label: Text('Sistema')),
+                    ButtonSegment(value: 'user', label: Text('Usuario')),
+                    ButtonSegment(value: 'assistant', label: Text('Asistente')),
                   ],
                   selected: {role},
                   onSelectionChanged: (s) => setDialog(() => role = s.first),
@@ -1598,14 +1574,14 @@ Future<void> _showBlockEditor(
                 const SizedBox(height: 6),
                 Text(
                   role == 'system'
-                      ? 'Joins the system prompt as plain instructions.'
-                      : 'Sent as a real "$role" chat turn (SillyTavern-style).',
+                      ? 'Se une a las instrucciones del sistema como texto.'
+                      : 'Se envía como un turno real del chat con el rol indicado.',
                   style: TextStyle(
                       color: EmberColors.textDim, fontSize: 11),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'PLACEMENT',
+                  'UBICACIÓN',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1617,9 +1593,9 @@ Future<void> _showBlockEditor(
                 SegmentedButton<String>(
                   segments: const [
                     ButtonSegment(
-                        value: 'before', label: Text('Before history')),
-                    ButtonSegment(value: 'after', label: Text('After history')),
-                    ButtonSegment(value: 'depth', label: Text('At depth')),
+                        value: 'before', label: Text('Antes del historial')),
+                    ButtonSegment(value: 'after', label: Text('Después del historial')),
+                    ButtonSegment(value: 'depth', label: Text('En profundidad')),
                   ],
                   selected: {placement},
                   onSelectionChanged: (s) =>
@@ -1630,7 +1606,7 @@ Future<void> _showBlockEditor(
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Text('Depth from end:',
+                      Text('Profundidad desde el final',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12)),
                       const SizedBox(width: 10),
@@ -1650,8 +1626,7 @@ Future<void> _showBlockEditor(
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '0 = after the last message · 1 = before the last · higher '
-                    '= further back in the chat.',
+                    '0 = después del último mensaje · 1 = antes del último · valores mayores retroceden en el chat.',
                     style:
                         TextStyle(color: EmberColors.textDim, fontSize: 11),
                   ),
@@ -1664,7 +1639,7 @@ Future<void> _showBlockEditor(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         ElevatedButton(
           onPressed: () {
@@ -1687,7 +1662,7 @@ Future<void> _showBlockEditor(
             });
             Navigator.pop(ctx);
           },
-          child: const Text('Save'),
+          child: const Text('Guardar'),
         ),
       ],
     ),

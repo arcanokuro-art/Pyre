@@ -65,12 +65,12 @@ class ThemeSettingsScreen extends StatelessWidget {
       // 2026-07-03: "Display" + "Theme" merged into one "Appearance" screen —
       // theme palette, accent color, app text size, and layout are all the
       // same concept (how the app looks) and now sync as one unit.
-      appBar: AppBar(title: const Text('Appearance')),
+      appBar: AppBar(title: const Text('Apariencia')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
         children: [
           // ── Section: Theme ───────────────────────────────────────────────
-          _SectionLabel(label: 'Theme'),
+          _SectionLabel(label: 'Tema'),
           const SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
@@ -96,11 +96,10 @@ class ThemeSettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           // ── Section: Accent color ─────────────────────────────────────────
-          _SectionLabel(label: 'Accent color'),
+          _SectionLabel(label: 'Color de acento'),
           const SizedBox(height: 4),
           Text(
-            'Replaces the primary color across the active theme. '
-            '"Match theme" restores the theme\'s built-in accent.',
+            'Sustituye el color principal del tema activo. "Coincidir con el tema" restaura el color original.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 12, height: 1.4),
           ),
           const SizedBox(height: 10),
@@ -117,13 +116,13 @@ class ThemeSettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           // ── Section: Text size (was the "Display" screen) ────────────────
-          _SectionLabel(label: 'Text size'),
+          _SectionLabel(label: 'Tamaño del texto'),
           const SizedBox(height: 8),
           const AppTextSizeCard(),
           // ── Section: Layout (desktop + web only) ─────────────────────────
           if (isDesktopLikePlatform) ...[
             const SizedBox(height: 20),
-            _SectionLabel(label: 'Layout'),
+            _SectionLabel(label: 'Diseño'),
             const SizedBox(height: 8),
             const WideLayoutCard(),
           ],
@@ -289,7 +288,7 @@ class _AccentRow extends StatelessWidget {
           if (argb == null)
             // "Match theme" chip
             ChoiceChip(
-              label: const Text('Match theme'),
+              label: const Text('Coincidir con el tema'),
               selected: selectedArgb == null,
               selectedColor: EmberColors.primary.withValues(alpha: 0.22),
               onSelected: (_) => onPick(null),

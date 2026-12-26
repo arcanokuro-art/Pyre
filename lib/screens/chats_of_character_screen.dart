@@ -32,7 +32,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New chat',
+            tooltip: 'Nuevo chat',
             onPressed: character == null
                 ? null
                 : () => startNewChatWithPersonaPrompt(
@@ -46,8 +46,8 @@ class ChatsOfCharacterScreen extends StatelessWidget {
       body: chats.isEmpty
           ? const EmptyState(
               icon: Icons.chat_bubble_outline,
-              title: 'No chats with this character',
-              subtitle: 'Tap + to start one.',
+              title: 'No hay chats con este personaje',
+              subtitle: 'Pulsa + para iniciar uno.',
             )
           : Column(
               children: [
@@ -56,7 +56,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        'Chats with ${character?.name ?? "this character"}',
+                        'Chats con ${character?.name ?? "este personaje"}',
                         style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 12,
@@ -227,7 +227,7 @@ class _ChatRow extends StatelessWidget {
             ),
             IconButton(
               icon: Icon(Icons.more_vert, color: EmberColors.textDim),
-              tooltip: 'Chat actions',
+              tooltip: 'Acciones del chat',
               onPressed: () => _showRowKebab(context, store, chat),
             ),
           ],
@@ -283,7 +283,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
         children: [
           ListTile(
             leading: const Icon(Icons.open_in_new),
-            title: const Text('Open chat'),
+            title: const Text('Abrir chat'),
             onTap: () {
               Navigator.pop(sheet);
               Navigator.of(context).push(MaterialPageRoute(
@@ -293,7 +293,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
           ),
           ListTile(
             leading: const Icon(Icons.drive_file_rename_outline),
-            title: const Text('Rename chat'),
+            title: const Text('Renombrar chat'),
             onTap: () {
               Navigator.pop(sheet);
               renameChatPrompt(context, store, chat);
@@ -302,15 +302,15 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
           ListTile(
             leading: Icon(Icons.delete_outline,
                 color: EmberColors.danger),
-            title: Text('Delete chat',
+            title: Text('Eliminar chat',
                 style: TextStyle(color: EmberColors.danger)),
             onTap: () async {
               Navigator.pop(sheet);
               final ok = await confirmDelete(
                 context,
-                title: 'Delete chat?',
+                title: '¿Eliminar el chat?',
                 message:
-                    'This conversation and all its messages will be lost forever.',
+                    'Esta conversación y todos sus mensajes se perderán para siempre.',
               );
               if (!ok) return;
               store.removeChat(chat.id);
@@ -333,24 +333,24 @@ Future<void> renameChatPrompt(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Rename chat'),
+      title: const Text('Renombrar chat'),
       content: TextField(
         controller: ctl,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'Chat title'),
+        decoration: const InputDecoration(hintText: 'Título del chat'),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, null),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, ''),
-          child: const Text('Reset'),
+          child: const Text('Restablecer'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-          child: const Text('Save'),
+          child: const Text('Guardar'),
         ),
       ],
     ),

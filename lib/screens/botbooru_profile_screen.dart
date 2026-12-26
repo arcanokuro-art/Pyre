@@ -220,7 +220,7 @@ class _BotbooruProfileScreenState extends State<BotbooruProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: const Text('Perfil'),
         actions: [
           TextButton.icon(
             icon: Icon(
@@ -359,7 +359,7 @@ class _ProfileHeader extends StatelessWidget {
     final hasAvatar = avatar != null && avatar!.isNotEmpty;
     final display = username.trim().isNotEmpty
         ? username.trim()
-        : (editMode ? 'No username set' : 'Anonymous creator');
+        : (editMode ? 'Sin nombre de usuario' : 'Anonymous creator');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -384,23 +384,23 @@ class _ProfileHeader extends StatelessWidget {
               if (!hasAvatar)
                 _MiniAction(
                   icon: Icons.add_a_photo_outlined,
-                  label: 'Add profile picture',
+                  label: 'Añadir foto de perfil',
                   onTap: onTapAvatarPicker,
                 ),
               if (hasAvatar) ...[
                 _MiniAction(
                   icon: Icons.swap_horiz,
-                  label: 'Change',
+                  label: 'Cambiar',
                   onTap: onTapAvatarPicker,
                 ),
                 _MiniAction(
                   icon: Icons.crop,
-                  label: 'Recrop',
+                  label: 'Recortar de nuevo',
                   onTap: onRecrop,
                 ),
                 _MiniAction(
                   icon: Icons.delete_outline,
-                  label: 'Remove',
+                  label: 'Quitar',
                   onTap: onRemove,
                   danger: true,
                 ),
@@ -586,7 +586,7 @@ class _IdentityEditCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'IDENTITY',
+            'IDENTIDAD',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -596,7 +596,7 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Username',
+            'Nombre de usuario',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -615,15 +615,13 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Optional. Shown as the creator on cards you build in the '
-            'Character Creator — this is not a BotBooru account, nothing to '
-            'sign into. Case-sensitive on botbooru.com.',
+            'Opcional. Aparece como creador en las tarjetas que haces en el creador de personajes. Esta opción no crea una cuenta de BotBooru.',
             style: TextStyle(
                 color: EmberColors.textDim, fontSize: 11, height: 1.4),
           ),
           const SizedBox(height: 14),
           Text(
-            'Title',
+            'Título',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -636,7 +634,7 @@ class _IdentityEditCard extends StatelessWidget {
             onChanged: onTitleChanged,
             maxLength: 60,
             decoration: _dec(
-                    'e.g. "Slow-burn enthusiast", "Just here for the chaos"')
+                    'Por ejemplo, "Afición a historias pausadas"')
                 .copyWith(counterText: ''),
             style: TextStyle(
               color: EmberColors.textHigh,
@@ -645,13 +643,13 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Short subtitle that sits under your name. Empty hides it.',
+            'Subtítulo breve bajo tu nombre. Déjalo vacío para ocultarlo.',
             style: TextStyle(
                 color: EmberColors.textDim, fontSize: 11, height: 1.4),
           ),
           const SizedBox(height: 14),
           Text(
-            'Pronouns (optional)',
+            'Pronombres (opcional)',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -727,7 +725,7 @@ class _AboutMeSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'ABOUT ME',
+              'ACERCA DE MÍ',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -737,8 +735,7 @@ class _AboutMeSection extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'A short bio for your profile. Whatever you want — '
-              'tropes you love, favorite genres, what you\'re into.',
+              'Una breve biografía para tu perfil. Puedes incluir géneros y temas favoritos.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -753,9 +750,7 @@ class _AboutMeSection extends StatelessWidget {
               maxLines: 10,
               decoration: InputDecoration(
                 hintText:
-                    'e.g. "Slice-of-life teacher cards with soft '
-                    'NSFW. I like flawed-but-warm characters and '
-                    'slow-burn pacing."',
+                    'Por ejemplo, "Me gustan los personajes con defectos y las historias de ritmo pausado".',
                 filled: true,
                 fillColor: EmberColors.bgDeep,
                 isDense: true,
@@ -800,7 +795,7 @@ class _AboutMeSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ABOUT',
+            'ACERCA DE',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -849,14 +844,14 @@ class _StatsCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: _Stat(value: cardsCreated, label: 'cards built')),
+          Expanded(child: _Stat(value: cardsCreated, label: 'tarjetas creadas')),
           _Divider(),
           Expanded(
-              child: _Stat(value: libraryTotal, label: 'in library')),
+              child: _Stat(value: libraryTotal, label: 'en biblioteca')),
           _Divider(),
           Expanded(child: _Stat(value: chatsStarted, label: 'chats')),
           _Divider(),
-          Expanded(child: _Stat(value: days, label: 'days')),
+          Expanded(child: _Stat(value: days, label: 'días')),
         ],
       ),
     );
@@ -952,7 +947,7 @@ class _UsageStatsCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: 2, bottom: 6),
             child: Text(
-              'Usage',
+              'Uso',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 10,
@@ -965,17 +960,17 @@ class _UsageStatsCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _Stat(
-                    value: userMessages, label: 'messages sent'),
+                    value: userMessages, label: 'mensajes enviados'),
               ),
               _Divider(),
               Expanded(
                 child: _Stat(
-                    value: assistantReplies, label: 'replies'),
+                    value: assistantReplies, label: 'respuestas'),
               ),
               _Divider(),
               Expanded(
                 child: _Stat(
-                    value: cardsImported, label: 'imported'),
+                    value: cardsImported, label: 'importados'),
               ),
               _Divider(),
               // Tokens use a custom label widget so we can render
@@ -1055,7 +1050,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'FEATURED CHARACTER',
+                  'PERSONAJE DESTACADO',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1224,7 +1219,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Pick a featured character',
+                      'Elegir personaje destacado',
                       style: TextStyle(
                         color: EmberColors.textHigh,
                         fontWeight: FontWeight.w600,
@@ -1243,8 +1238,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(20, 16, 20, 24),
                 child: Text(
-                  'No characters in your library yet. Build or import '
-                  'a card first, then come back to pin it here.',
+                  'Aún no hay personajes en tu biblioteca. Crea o importa una tarjeta y vuelve para destacarla.',
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontSize: 13,
@@ -1263,9 +1257,9 @@ class _FeaturedPickerSheet extends StatelessWidget {
                       return ListTile(
                         leading: Icon(Icons.star_outline,
                             color: EmberColors.textMid),
-                        title: const Text('Remove featured'),
+                        title: const Text('Quitar destacado'),
                         subtitle: const Text(
-                          'Hide the featured card from your profile.',
+                          'Oculta la tarjeta destacada de tu perfil.',
                           style: TextStyle(fontSize: 11),
                         ),
                         // Pass empty string sentinel — caller treats

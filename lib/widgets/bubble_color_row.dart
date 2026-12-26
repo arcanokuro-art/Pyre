@@ -47,7 +47,7 @@ class BubbleColorRow extends StatelessWidget {
         for (final argb in palette)
           if (argb == null)
             ChoiceChip(
-              label: const Text('Default'),
+              label: const Text('Predeterminado'),
               selected: selected == null,
               selectedColor: EmberColors.primary.withValues(alpha: 0.25),
               onSelected: (_) => onPick(null),

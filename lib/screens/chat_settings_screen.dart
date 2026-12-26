@@ -37,7 +37,7 @@ class ChatSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Chat Settings')),
+      appBar: AppBar(title: const Text('Ajustes del chat')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -49,14 +49,14 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.palette_outlined,
-              title: 'Customize Chat',
-              subtitle: 'Bubbles, background, and reasoning display.',
+              title: 'Personalizar chat',
+              subtitle: 'Burbujas, fondo y visualización del razonamiento.',
               builder: (_) => const ChatAppearanceScreen(),
             ),
             _HubRow(
               icon: Icons.tune,
-              title: 'Behaviors',
-              subtitle: 'Delete, new-chat persona, and streaming.',
+              title: 'Comportamiento',
+              subtitle: 'Eliminación, perfil para chats nuevos y transmisión.',
               builder: (_) => const ChatBehaviorsScreen(),
             ),
           ]),
@@ -65,14 +65,14 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.settings_suggest_outlined,
-              title: 'Presets',
-              subtitle: 'Sampling defaults and prompt presets.',
+              title: 'Preajustes',
+              subtitle: 'Valores de muestreo y preajustes de instrucciones.',
               builder: (_) => const PresetsScreen(),
             ),
             _HubRow(
               icon: Icons.find_replace,
-              title: 'Regex (find/replace)',
-              subtitle: 'Rewrite chat text on the fly (non-destructive).',
+              title: 'Expresiones regulares (buscar / reemplazar)',
+              subtitle: 'Reescribe el texto del chat al instante sin modificar el original.',
               builder: (_) => const RegexRulesScreen(),
             ),
           ]),
@@ -81,20 +81,20 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.psychology,
-              title: 'Checkpoints',
-              subtitle: 'Auto-summarise older messages into a recap.',
+              title: 'Puntos de control',
+              subtitle: 'Resume automáticamente mensajes anteriores.',
               builder: (_) => const LongTermMemoryScreen(),
             ),
             _HubRow(
               icon: Icons.checklist_rtl,
-              title: 'Live Sheet',
-              subtitle: 'Track each character\'s current state.',
+              title: 'Ficha dinámica',
+              subtitle: 'Sigue el estado actual de cada personaje.',
               builder: (_) => const LiveSheetSettingsScreen(),
             ),
             _HubRow(
               icon: Icons.map_outlined,
-              title: 'Script',
-              subtitle: 'Plant plot beats the story builds toward.',
+              title: 'Guion',
+              subtitle: 'Define los hitos de la historia.',
               builder: (_) => const ScriptSettingsScreen(),
             ),
           ]),
@@ -103,16 +103,16 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.explore_outlined,
-              title: 'Guide',
+              title: 'Guía',
               subtitle:
-                  'Steer the next reply, or draft your own message from an outline.',
+                  'Orienta la siguiente respuesta o redacta tu mensaje desde un esquema.',
               builder: (_) => const GuideSettingsScreen(),
             ),
             _HubRow(
               icon: Icons.smart_toy_outlined,
-              title: 'System note',
+              title: 'Nota del sistema',
               subtitle:
-                  'Show the one-off /sys system-note action in the chat menu (off by default).',
+                  'Muestra la acción /sys de nota del sistema en el menú del chat. Está desactivada de forma predeterminada.',
               builder: (_) => const SystemNoteSettingsScreen(),
             ),
           ]),

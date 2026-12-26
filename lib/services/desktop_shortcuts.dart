@@ -170,10 +170,10 @@ final Map<String, ShortcutBinding> kDefaultShortcutBindings = {
 /// Human labels for the Desktop Shortcuts screen + command palette.
 /// Keys MUST match [ShortcutAction.all].
 const Map<String, String> kShortcutActionLabels = {
-  ShortcutAction.openSettings: 'Open Settings',
-  ShortcutAction.newChat: 'New chat — pick a character',
-  ShortcutAction.searchCharacters: 'Search characters',
-  ShortcutAction.commandPalette: 'Show the command palette',
+  ShortcutAction.openSettings: 'Abrir ajustes',
+  ShortcutAction.newChat: 'Nuevo chat · elegir personaje',
+  ShortcutAction.searchCharacters: 'Buscar personajes',
+  ShortcutAction.commandPalette: 'Mostrar la paleta de comandos',
 };
 
 /// Resolve the effective binding for an action: persisted value if

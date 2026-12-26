@@ -28,18 +28,18 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    final activeProviderName = store.activeProvider?.name ?? 'Not set';
+    final activeProviderName = store.activeProvider?.name ?? 'Sin configurar';
     final botbooruHandle =
-        store.botbooruUsername.isEmpty ? 'Not set' : store.botbooruUsername;
+        store.botbooruUsername.isEmpty ? 'Sin configurar' : store.botbooruUsername;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('More')),
+      appBar: AppBar(title: const Text('Más')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           _MoreCard(rows: [
             _MoreRow(
-              label: 'API Connections',
+              label: 'Conexiones API',
               trailing: activeProviderName,
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -52,7 +52,7 @@ class MoreScreen extends StatelessWidget {
             // Wave CY.18.31: relabelled to "Profile" — the BotBooru
             // framing was niche, the screen itself explains usage.
             _MoreRow(
-              label: 'Profile',
+              label: 'Perfil',
               trailing: botbooruHandle,
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -72,7 +72,7 @@ class MoreScreen extends StatelessWidget {
           // now also sync together as one unit.
           _MoreCard(rows: [
             _MoreRow(
-              label: 'Appearance',
+              label: 'Apariencia',
               trailing: _themeName(store.uiPrefs.activeThemeId),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -97,14 +97,14 @@ class MoreScreen extends StatelessWidget {
             // old read-only base-prompt viewers). One creator-config
             // entry now, not two.
             _MoreRow(
-              label: 'Creator settings',
+              label: 'Ajustes del creador',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                     builder: (_) => const CharacterCreatorScreen()),
               ),
             ),
             _MoreRow(
-              label: 'Chat Settings',
+              label: 'Ajustes del chat',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                     builder: (_) => const ChatSettingsScreen()),
@@ -114,13 +114,13 @@ class MoreScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _MoreCard(rows: [
             _MoreRow(
-              label: 'Storage',
+              label: 'Almacenamiento',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const StorageScreen()),
               ),
             ),
             _MoreRow(
-              label: 'Backup and Restore',
+              label: 'Respaldo y restauración',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                     builder: (_) => const BackupRestoreScreen()),
@@ -134,7 +134,7 @@ class MoreScreen extends StatelessWidget {
             // for "what does this app do with my data" would expect to
             // find in one place.
             _MoreRow(
-              label: 'About Pyre',
+              label: 'Acerca de Pyre',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const AboutPyreScreen()),
               ),
@@ -151,7 +151,7 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Connect to LAN',
+                label: 'Conectar a la red local',
                 trailing:
                     LanClient.instance.isPaired ? 'Paired' : 'Not paired',
                 onTap: () => Navigator.of(context).push(
@@ -178,7 +178,7 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Desktop Shortcuts',
+                label: 'Atajos de escritorio',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const DesktopShortcutsScreen()),
@@ -188,7 +188,7 @@ class MoreScreen extends StatelessWidget {
               // since the server can't run inside a browser tab or on
               // mobile (which is a client, not a server, in this app).
               _MoreRow(
-                label: 'Network (LAN sync)',
+                label: 'Red (sincronización local)',
                 trailing:
                     store.uiPrefs.lanServerEnabled ? 'On' : 'Off',
                 onTap: () => Navigator.of(context).push(
@@ -297,7 +297,7 @@ class _VersionFooterState extends State<_VersionFooter> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Update available — Pyre ${update.latestVersion}',
+                                'Actualización disponible · Pyre ${update.latestVersion}',
                                 style: TextStyle(
                                     color: EmberColors.primary,
                                     fontWeight: FontWeight.w600,
@@ -319,7 +319,7 @@ class _VersionFooterState extends State<_VersionFooter> {
                                 Padding(
                                   padding: EdgeInsets.only(top: 2),
                                   child: Text(
-                                    'Tap to download the latest release.',
+                                    'Pulsa para descargar la versión más reciente.',
                                     style: TextStyle(
                                         color: EmberColors.textMid,
                                         fontSize: 11),
@@ -338,7 +338,7 @@ class _VersionFooterState extends State<_VersionFooter> {
                           icon: const Icon(Icons.close, size: 18),
                           color: EmberColors.textDim,
                           visualDensity: VisualDensity.compact,
-                          tooltip: 'Dismiss',
+                          tooltip: 'Descartar',
                           onPressed: () => context
                               .read<AppStore>()
                               .dismissUpdate(update.latestVersion),

@@ -24,34 +24,24 @@ class SystemNoteSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = context.watch<AppStore>().chatSettings.systemNoteEnabled;
     return Scaffold(
-      appBar: AppBar(title: const Text('System note')),
+      appBar: AppBar(title: const Text('Nota del sistema')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How the system note works',
-            subtitle: 'A one-off instruction to the model, mid-chat.',
+            title: 'Cómo funciona la nota del sistema',
+            subtitle: 'Una instrucción puntual para el modelo durante el chat.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'A **system note** drops a one-off, system-role instruction '
-                    'into the conversation — exactly what the `/sys` command '
-                    'does. Use it to steer the model directly ("describe the '
-                    'room in more detail", "raise the stakes", "keep it in past '
-                    'tense") without speaking as your character.'),
+                    'Una **nota del sistema** añade una instrucción puntual con el rol del sistema al chat, igual que el comando `/sys`. Úsala para orientar al modelo sin hablar como tu personaje.'),
                 HowItWorksBlock.paragraph(
-                    'Unlike a **Guide** (ephemeral, never saved), a system note '
-                    'is a REAL message in the transcript — it stays in history '
-                    'and is re-sent every turn until you delete it. It\'s close '
-                    'to an **OOC** message, but it carries the system role '
-                    'instead of an out-of-character aside.'),
+                    'Una nota del sistema, a diferencia de una **guía** temporal, es un mensaje **real**. Permanece en el historial y se envía en cada turno hasta que la elimines. Se parece a una nota **fuera de personaje**, pero usa el rol del sistema.'),
               ]),
-              HowItWorksSection('Why it\'s off by default', [
+              HowItWorksSection('Por qué está desactivada de forma predeterminada', [
                 HowItWorksBlock.paragraph(
-                    'Most people never need it, so to keep the chat input menu '
-                    'tidy it stays hidden until you turn it on here. The `/sys` '
-                    'slash command keeps working either way.'),
+                    'La acción permanece oculta para mantener limpio el menú hasta que la actives aquí. El comando `/sys` funciona en ambos casos.'),
               ]),
             ],
           ),
@@ -60,11 +50,10 @@ class SystemNoteSettingsScreen extends StatelessWidget {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Show "Add system note"',
+              title: const Text('Mostrar "Añadir nota del sistema"',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Adds a "system note" action to the chat input\'s ⋮ menu, next '
-                'to Impersonate and Add OOC. The /sys command works regardless.',
+                'Añade la acción "Nota del sistema" al menú ⋮ de entrada, junto a Responder por mí y Añadir nota fuera de personaje. El comando /sys siempre funciona.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: enabled,

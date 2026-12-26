@@ -190,7 +190,7 @@ Future<void> startNewChatWithPersonaPrompt(
   final picks = await navigator.push<List<String>>(
     MaterialPageRoute(
       builder: (_) => PersonaPartyPickerScreen(
-        title: 'Personas for the chat with ${primary.name}',
+        title: 'Perfiles para el chat con ${primary.name}',
       ),
     ),
   );
@@ -224,16 +224,16 @@ Future<void> startNewChatFlow(BuildContext context) async {
             leading: Icon(Icons.person_outline, color: EmberColors.primary),
             title: const Text('Chat'),
             subtitle: Text(
-              'Pick one character to talk to.',
+              'Elige un personaje para conversar.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             onTap: () => Navigator.pop(sheet, 'solo'),
           ),
           ListTile(
             leading: Icon(Icons.groups_outlined, color: EmberColors.primary),
-            title: const Text('Group chat'),
+            title: const Text('Chat grupal'),
             subtitle: Text(
-              'Pick the whole cast up front — everyone joins the scene.',
+              'Elige el elenco completo. Todos se unirán a la escena.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             onTap: () => Navigator.pop(sheet, 'group'),
@@ -250,8 +250,8 @@ Future<void> startNewChatFlow(BuildContext context) async {
   final picked = await navigator.push<String>(
     MaterialPageRoute(
       builder: (_) => const CharacterPickerScreen(
-        title: 'New chat',
-        subtitle: 'Pick who to chat with.',
+        title: 'Nuevo chat',
+        subtitle: 'Elige con quién conversar.',
       ),
     ),
   );
@@ -302,7 +302,7 @@ Future<void> startNewGroupChat(
     personaPicks = await navigator.push<List<String>>(
       MaterialPageRoute(
         builder: (_) => const PersonaPartyPickerScreen(
-          title: 'Personas for the new group chat',
+          title: 'Perfiles para el nuevo chat grupal',
         ),
       ),
     );
@@ -442,8 +442,7 @@ class _OrganizedCharacterPickerBodyState
       rows.add(() => Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Text(
-              'Everyone else lives inside a folder — open one above, or '
-              'search to look across all of them.',
+              'Los demás personajes están en carpetas. Abre una o usa la búsqueda para encontrarlos.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 12, height: 1.4),
             ),
@@ -461,9 +460,9 @@ class _OrganizedCharacterPickerBodyState
               ? 'No characters yet'
               : q.isNotEmpty
                   ? 'No matches'
-                  : 'Every character is already in this chat',
+                  : 'Todos los personajes ya están en este chat.',
           subtitle: liveCount == 0
-              ? 'Import or create one from the Library tab.'
+              ? 'Importa o crea uno desde Biblioteca.'
               : q.isNotEmpty
                   ? 'Try a different search term.'
                   : 'They\'re all members already.',
@@ -494,7 +493,7 @@ class _OrganizedCharacterPickerBodyState
           child: TextField(
             decoration: const InputDecoration(
               prefixIcon: Icon(Icons.search, size: 18),
-              hintText: 'Search characters…',
+              hintText: 'Buscar personajes…',
               isDense: true,
             ),
             onChanged: (v) => setState(() => _query = v),
@@ -508,7 +507,7 @@ class _OrganizedCharacterPickerBodyState
                 TextButton.icon(
                   onPressed: () => setState(() => _folderId = null),
                   icon: const Icon(Icons.arrow_back, size: 16),
-                  label: const Text('All characters'),
+                  label: const Text('Todos los personajes'),
                 ),
                 const SizedBox(width: 4),
                 Icon(Icons.folder_outlined,
@@ -568,7 +567,7 @@ class _GroupCharacterPickerScreenState
     final primaryId =
         widget.primary?.id ?? (_selected.isEmpty ? null : _selected.first);
     return Scaffold(
-      appBar: AppBar(title: const Text('New group chat')),
+      appBar: AppBar(title: const Text('Nuevo chat grupal')),
       body: Column(
         children: [
           Expanded(
@@ -594,7 +593,7 @@ class _GroupCharacterPickerScreenState
                   ),
                   title: Text(c.name),
                   subtitle: isPrimary
-                      ? Text('Opens the chat',
+                      ? Text('Abre el chat',
                           style: TextStyle(
                               color: EmberColors.primary, fontSize: 12))
                       : (c.tagline != null && c.tagline!.isNotEmpty
@@ -638,10 +637,10 @@ class _GroupCharacterPickerScreenState
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 16),
                     activeThumbColor: EmberColors.primary,
-                    title: const Text('Party mode',
+                    title: const Text('Modo grupal',
                         style: TextStyle(fontSize: 14)),
                     subtitle: Text(
-                      'Everyone replies together in one scene.',
+                      'Todos responden juntos en una escena.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -657,7 +656,7 @@ class _GroupCharacterPickerScreenState
                           n == 0
                               ? 'Pick at least one member'
                               : n == 1
-                                  ? 'Just 1 member — a regular 1:1 chat'
+                                  ? 'Un miembro · chat individual'
                                   : '$n members',
                           style: TextStyle(
                             color: n > 1
@@ -680,7 +679,7 @@ class _GroupCharacterPickerScreenState
                                   memberIds: List<String>.from(_selected),
                                   partyMode: _partyMode && n > 1,
                                 )),
-                        child: const Text('Create chat'),
+                        child: const Text('Crear chat'),
                       ),
                     ],
                   ),
@@ -758,7 +757,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search personas…',
+                hintText: 'Buscar perfiles…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -776,9 +775,9 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                 final noPersonaTile = ListTile(
                   leading: Icon(Icons.person_off_outlined,
                       color: EmberColors.textDim),
-                  title: const Text('No persona'),
+                  title: const Text('Sin perfil'),
                   subtitle: Text(
-                    'Send messages without a {{user}} identity.',
+                    'Enviar mensajes sin una identidad {{user}}.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -798,9 +797,9 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.face_outlined,
-                      title: 'No personas yet',
+                      title: 'Aún no hay perfiles',
                       subtitle:
-                          'Create one from the Personas tab to play as a specific identity.',
+                          'Crea uno desde la pestaña de perfiles para jugar con una identidad concreta.',
                     ),
                   );
                 } else if (filtered.isEmpty) {
@@ -808,8 +807,8 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.search_off,
-                      title: 'No matches',
-                      subtitle: 'Nothing matches your search.',
+                      title: 'Sin coincidencias',
+                      subtitle: 'Nada coincide con tu búsqueda.',
                     ),
                   );
                 }
@@ -912,7 +911,7 @@ class PersonaPartyPickerScreen extends StatefulWidget {
   const PersonaPartyPickerScreen({
     super.key,
     this.initialSelected = const [],
-    this.title = 'Persona for this chat',
+    this.title = 'Perfil para este chat',
   });
 
   @override
@@ -973,7 +972,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
       rows.add(() => Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
             child: Text(
-              'FAVORITES',
+              'FAVORITOS',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 11,
@@ -998,8 +997,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Pick one to play solo, or several for a persona party. '
-              'Uncheck everything for no persona. Only affects this chat.',
+              'Elige un perfil para jugar a solas o varios para un grupo. Desmarca todos para no usar un perfil. Solo afecta a este chat.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -1012,7 +1010,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search personas…',
+                hintText: 'Buscar perfiles…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -1032,7 +1030,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                       subtitle: store.personas
                               .where((p) => !p.deleted)
                               .isEmpty
-                          ? 'Create one from the Personas tab to play as a specific identity.'
+                          ? 'Crea uno desde la pestaña de perfiles para jugar con una identidad concreta.'
                           : 'Nothing matches your search.',
                     ),
                   )
@@ -1067,7 +1065,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                     ),
                     onPressed: () =>
                         Navigator.pop(context, List<String>.from(_selected)),
-                    child: const Text('Done'),
+                    child: const Text('Listo'),
                   ),
                 ],
               ),
@@ -1126,15 +1124,13 @@ class _LorebookAttachPickerScreenState
       return l.name.toLowerCase().contains(q);
     }).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Attach lorebooks to this chat')),
+      appBar: AppBar(title: const Text('Vincular libros de conocimientos a este chat')),
       body: Column(
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Books toggled here are injected ONLY in this chat. '
-              'Books bound to a character or persona aren\'t listed '
-              'here — manage those from the previous screen.',
+              'Los libros activados aquí se insertan SOLO en este chat. Los vinculados a personajes o perfiles se administran en sus editores.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -1147,7 +1143,7 @@ class _LorebookAttachPickerScreenState
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search lorebooks…',
+                hintText: 'Buscar libros de conocimientos…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -1159,10 +1155,9 @@ class _LorebookAttachPickerScreenState
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.menu_book_outlined,
-                      title: 'No lorebooks available',
+                      title: 'No hay libros disponibles',
                       subtitle:
-                          'Create or import lorebooks from the Lorebooks '
-                          'section of the Library tab.',
+                          'Crea o importa libros desde la sección correspondiente de Biblioteca.',
                     ),
                   )
                 : ListView.separated(

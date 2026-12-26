@@ -38,7 +38,7 @@ void showExportSnack(
       content: Text(banner),
       action: onShare == null
           ? null
-          : SnackBarAction(label: 'Share', onPressed: () => onShare()),
+          : SnackBarAction(label: 'Compartir', onPressed: () => onShare()),
       duration: visible,
     ),
   );
@@ -91,7 +91,7 @@ Future<void> deliverExport(
     try {
       await Share.shareXFiles(files, subject: shareSubject, text: shareText);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Share failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al compartir: $e')));
     }
   }
 
@@ -101,20 +101,20 @@ Future<void> deliverExport(
       String? savedPath;
       try {
         savedPath = await FilePicker.platform.saveFile(
-          dialogTitle: 'Save $saveFileName',
+          dialogTitle: 'Guardar $saveFileName',
           fileName: saveFileName,
           bytes: saveBytes, // required on Android/iOS — writes via SAF
           type: saveExtensions == null ? FileType.any : FileType.custom,
           allowedExtensions: saveExtensions,
         );
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+        messenger.showSnackBar(SnackBar(content: Text('Error al guardar: $e')));
       }
       // Saved → confirm + offer Share; cancelled → still offer Share so the
       // flow is never a dead end. Both bars are guaranteed to dismiss.
       showExportSnack(
         messenger,
-        savedPath != null ? 'Saved to your device' : 'Not saved — share it?',
+        savedPath != null ? 'Guardado en tu dispositivo' : 'No se guardó. ¿Compartirlo?',
         share,
       );
       return;

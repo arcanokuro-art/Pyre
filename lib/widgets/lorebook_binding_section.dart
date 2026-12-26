@@ -37,21 +37,18 @@ Future<bool?> askEmbeddedChoice(BuildContext context) {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Keep this lorebook…'),
+      title: const Text('Conservar este libro…'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: const [
           Text(
-            'Embedded (card-only): lives with this card, hidden from the '
-            'Lorebooks list. Travels inside the card on export.',
+            'Integrado (solo tarjeta) · se guarda con esta tarjeta y queda oculto en la lista de libros. Se incluye al exportar.',
             style: TextStyle(fontSize: 13),
           ),
           SizedBox(height: 12),
           Text(
-            'Shared: visible in the library\'s Lorebooks section and '
-            'reusable across multiple cards. Also travels on export when '
-            'bound.',
+            'Compartido · visible en la sección de libros de la biblioteca y reutilizable en varias tarjetas. Se incluye al exportar.',
             style: TextStyle(fontSize: 13),
           ),
         ],
@@ -59,15 +56,15 @@ Future<bool?> askEmbeddedChoice(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Shared'),
+          child: const Text('Compartido'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Embedded'),
+          child: const Text('Integrado'),
         ),
       ],
     ),
@@ -147,7 +144,7 @@ class LorebookBindingSection extends StatelessWidget {
         const SizedBox(height: 8),
         if (boundBooks.isEmpty && readOnly)
           Text(
-            'No linked lorebooks.',
+            'No hay libros vinculados.',
             style:
                 TextStyle(color: EmberColors.textDim, fontStyle: FontStyle.italic),
           )
@@ -193,7 +190,7 @@ class LorebookBindingSection extends StatelessWidget {
                   avatar: Icon(Icons.add,
                       size: 14, color: EmberColors.textMid),
                   label: Text(
-                    'Add lorebook',
+                    'Añadir libro',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -219,7 +216,7 @@ class LorebookBindingSection extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content: Text(
-                'You don\'t have any lorebooks yet. Make one in the Lorebooks section of the Library tab, then come back to bind it.')),
+                'Aún no tienes libros. Crea uno en la sección de libros de la biblioteca.')),
       );
       return;
     }
@@ -243,7 +240,7 @@ class LorebookBindingSection extends StatelessWidget {
                         color: EmberColors.primary),
                     const SizedBox(width: 10),
                     const Text(
-                      'Pick a lorebook',
+                      'Elegir libro',
                       style: TextStyle(
                           fontWeight: FontWeight.w700, fontSize: 16),
                     ),
@@ -285,7 +282,7 @@ class LorebookBindingSection extends StatelessWidget {
                           ),
                         ),
                         subtitle: Text(
-                          '${b.entries.length} entries'
+                          '${b.entries.length} entradas'
                           '${b.hidden ? "  ·  embedded" : ""}'
                           '${b.description.isNotEmpty ? "  ·  ${b.description}" : ""}',
                           maxLines: 1,
@@ -351,7 +348,7 @@ class LorebookUsedBySection extends StatelessWidget {
             Icon(Icons.link, size: 16, color: EmberColors.textMid),
             const SizedBox(width: 6),
             Text(
-              'USED BY',
+              'USADO POR',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 11,
@@ -381,8 +378,8 @@ class LorebookUsedBySection extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'To bind or unbind, edit the character or persona. Per-chat '
-          'attachments are managed from the chat\'s Customize panel.',
+          'Para vincular o desvincular, edita el personaje o perfil. Los vínculos de cada chat se administran desde Personalizar chat. '
+          '',
           style: TextStyle(
             color: EmberColors.textDim,
             fontSize: 11,
@@ -392,14 +389,14 @@ class LorebookUsedBySection extends StatelessWidget {
         const SizedBox(height: 8),
         if (chars.isEmpty && personas.isEmpty && perChatRefs == 0)
           Text(
-            'Not bound to any character, persona, or chat.',
+            'Sin vínculos a personajes, perfiles ni chats.',
             style: TextStyle(
                 color: EmberColors.textDim, fontStyle: FontStyle.italic),
           )
         else ...[
           if (chars.isNotEmpty) ...[
             Text(
-              'Characters',
+              'Personajes',
               style: TextStyle(
                   color: EmberColors.textDim, fontSize: 11, height: 1.6),
             ),
@@ -423,7 +420,7 @@ class LorebookUsedBySection extends StatelessWidget {
           if (personas.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Personas',
+              'Perfiles',
               style: TextStyle(
                   color: EmberColors.textDim, fontSize: 11, height: 1.6),
             ),
@@ -447,8 +444,7 @@ class LorebookUsedBySection extends StatelessWidget {
           if (perChatRefs > 0) ...[
             const SizedBox(height: 8),
             Text(
-              'Plus $perChatRefs per-chat attachment'
-              '${perChatRefs == 1 ? "" : "s"}.',
+              'Más $perChatRefs vínculos por chat.',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 11,

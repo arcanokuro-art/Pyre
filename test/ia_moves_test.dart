@@ -61,7 +61,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // The relocated control's label + its slider are present on this screen.
-      expect(find.text('App text size'), findsOneWidget);
+      expect(find.text('Tamaño del texto'), findsOneWidget);
       expect(find.byType(Slider), findsOneWidget);
 
       await store.flushPersist();
@@ -107,7 +107,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // The ST import entry is reachable from Backup & Restore (label present).
-      expect(find.text('Import from SillyTavern'), findsOneWidget);
+      expect(find.text('Importar desde SillyTavern'), findsOneWidget);
 
       await store.flushPersist();
     });

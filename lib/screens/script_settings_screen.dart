@@ -48,7 +48,7 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Script')),
+      appBar: AppBar(title: const Text('Guion')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -58,72 +58,50 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
           // story_roadmap.dart — beats are injected as SOFT direction with
           // anti-rush framing; "done" beats drop out of injection.
           const HowItWorksCard(
-            title: 'How the Script works',
-            subtitle: 'What it is, how it paces, controls.',
+            title: 'Cómo funciona el guion',
+            subtitle: 'Qué es, cómo regula el ritmo y cómo controlarlo.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'The Script lets you **plant future plot beats** — '
-                    'things you want to happen later in the story. Pyre '
-                    'then nudges the roleplay toward them **gradually** '
-                    'instead of rushing there in the next reply.'),
+                    'El **guion** permite proponer hitos futuros. Pyre orienta la historia hacia ellos de manera gradual.'),
                 HowItWorksBlock.paragraph(
-                    'Write it and forget it: you set the destination, the '
-                    'AI builds toward it over time.'),
+                    'Define el destino y la IA avanza hacia él con el tiempo.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cómo funciona', [
                 HowItWorksBlock.bullet(
-                    '**Add beats** in the Script editor (a chat\'s menu → '
-                    'Script). Keep each one a short, concrete idea.'),
+                    '**Añade hitos** desde el menú del chat → Guion. Escribe una idea breve y concreta para cada uno.'),
                 HowItWorksBlock.bullet(
-                    '**Active beats are injected as SOFT direction**, not '
-                    'commands. The framing tells the model to foreshadow '
-                    'and set up, advance a small step at a time, and only '
-                    'when the story organically reaches it — never to fire '
-                    'a beat early or resolve it all in one reply.'),
+                    'Los hitos activos sirven como orientación suave. El modelo los anticipa poco a poco conforme avanza la historia.'),
                 HowItWorksBlock.bullet(
-                    '**Mark a beat done** once it\'s been fulfilled (the '
-                    'editor also moves a beat aside when it\'s clearly '
-                    'happened). Done beats stop being injected, freeing '
-                    'room for new ones.'),
+                    '**Marca un hito como completado** cuando ocurra. El editor también puede apartar hitos cumplidos.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Ajustes', [
                 HowItWorksBlock.bullet(
-                    '**Inject at most N directions** — cap how many active '
-                    'beats are sent to the model at once. Useful when you '
-                    'have many queued and want to keep the context '
-                    'footprint low. Set it to 0 to send all active '
-                    'beats.'),
+                    '**Insertar como máximo N indicaciones** · limita los hitos activos enviados al modelo. Usa 0 para enviarlos todos.'),
               ]),
-              HowItWorksSection('Controls (per chat)', [
+              HowItWorksSection('Controles por chat', [
                 HowItWorksBlock.bullet(
-                    '**Add** a new beat.'),
+                    '**Añadir** un hito nuevo.'),
                 HowItWorksBlock.bullet(
-                    '**Edit** a beat\'s wording inline.'),
+                    '**Editar** el texto de un hito.'),
                 HowItWorksBlock.bullet(
-                    '**Mark done** when it\'s been fulfilled.'),
+                    '**Marcar como completado** cuando se cumpla.'),
                 HowItWorksBlock.bullet(
-                    '**Reactivate** a done beat to bring it back into '
-                    'play.'),
+                    '**Reactivar** un hito completado para volver a usarlo.'),
               ]),
-              HowItWorksSection('When to use it', [
+              HowItWorksSection('Cuándo usarlo', [
                 HowItWorksBlock.paragraph(
-                    'When you have a destination or a twist in mind but '
-                    'want organic pacing — building toward it naturally '
-                    'rather than the AI rushing straight there.'),
+                    'Cuando tengas un giro o destino en mente y quieras que la historia llegue a él de forma natural.'),
               ]),
-              HowItWorksSection('Honest note', [
+              HowItWorksSection('Nota', [
                 HowItWorksBlock.paragraph(
-                    'Beats are **soft guidance**, not a script the model '
-                    'must follow line by line. The model paces them, so '
-                    'exact timing varies. Keep each beat concise — a clear '
-                    'one-line idea steers better than a paragraph.'),
+                    'Los hitos son una orientación flexible. El modelo ajusta el ritmo y el momento exacto puede variar. Las ideas breves suelen funcionar mejor.'),
               ]),
             ],
           ),
           // ── Beats cap ─────────────────────────────────────────────────
           SliderCard(
-            label: 'Inject at most N directions',
+            label: 'Insertar como máximo N indicaciones',
             subtitle: _beatsCap <= 0
                 ? 'All active directions are sent to the model each turn.'
                 : 'Only the first $_beatsCap active direction${_beatsCap == 1 ? "" : "s"} '

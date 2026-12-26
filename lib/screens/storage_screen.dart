@@ -52,7 +52,7 @@ class _StorageScreenState extends State<StorageScreen> {
     final secureKeyErrors = List<String>.from(SecureKeys.lastErrors);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Storage')),
+      appBar: AppBar(title: const Text('Almacenamiento')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -86,10 +86,10 @@ class _StorageScreenState extends State<StorageScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Local data',
+                  const Text('Datos locales',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text('$used used (main + rotated backups)',
+                  Text('$used usados (principal y respaldos rotativos)',
                       style:
                           TextStyle(color: EmberColors.textMid)),
                 ],
@@ -99,12 +99,12 @@ class _StorageScreenState extends State<StorageScreen> {
           const SizedBox(height: 8),
           _StatTile(
             icon: Icons.person_outline,
-            label: 'Characters',
+            label: 'Personajes',
             value: store.characters.length.toString(),
           ),
           _StatTile(
             icon: Icons.face_outlined,
-            label: 'Personas',
+            label: 'Perfiles',
             value: store.personas.length.toString(),
           ),
           _StatTile(
@@ -114,17 +114,17 @@ class _StorageScreenState extends State<StorageScreen> {
           ),
           _StatTile(
             icon: Icons.menu_book_outlined,
-            label: 'Lorebooks',
+            label: 'Libros de conocimientos',
             value: store.lorebooks.length.toString(),
           ),
           _StatTile(
             icon: Icons.layers_outlined,
-            label: 'Presets (visible)',
+            label: 'Preajustes (visibles)',
             value: store.visiblePresets.length.toString(),
           ),
           _StatTile(
             icon: Icons.api,
-            label: 'Providers',
+            label: 'Proveedores',
             value: store.providers.length.toString(),
           ),
           const SizedBox(height: 16),
@@ -138,7 +138,7 @@ class _StorageScreenState extends State<StorageScreen> {
             icon: Icon(Icons.save_outlined,
                 color: EmberColors.primary),
             label: Text(
-              'Save snapshot now',
+              'Guardar instantánea ahora',
               style: TextStyle(color: EmberColors.primary),
             ),
             style: OutlinedButton.styleFrom(
@@ -159,13 +159,11 @@ class _StorageScreenState extends State<StorageScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Diagnostics',
+                  const Text('Diagnóstico',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(
-                    'Crashes and uncaught exceptions are logged to a '
-                    'file on this device only. Nothing leaves your '
-                    'phone unless you tap one of the buttons below.',
+                    'Los cierres inesperados y las excepciones se registran solo en este dispositivo. Nada sale del teléfono salvo que pulses uno de los botones.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -181,7 +179,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.copy_outlined,
                             color: EmberColors.primary, size: 18),
                         label: Text(
-                          'Copy error log',
+                          'Copiar registro de errores',
                           style:
                               TextStyle(color: EmberColors.primary),
                         ),
@@ -195,7 +193,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.ios_share,
                             color: EmberColors.primary, size: 18),
                         label: Text(
-                          'Share error log',
+                          'Compartir registro de errores',
                           style:
                               TextStyle(color: EmberColors.primary),
                         ),
@@ -209,7 +207,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.delete_sweep_outlined,
                             color: EmberColors.textMid, size: 18),
                         label: Text(
-                          'Clear log',
+                          'Borrar registro',
                           style: TextStyle(color: EmberColors.textMid),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -249,17 +247,12 @@ class _StorageScreenState extends State<StorageScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Clear library',
+                    'Vaciar biblioteca',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Removes every character, chat, persona, preset, lorebook '
-                    'and API connection stored on this device. '
-                    'Your settings (temperature, chat behaviour, etc.) are kept. '
-                    'There is no undo.\n\n'
-                    'For a full factory reset that also wipes settings, '
-                    'use Backup & Restore → Advanced → Reset to factory settings.',
+                    'Elimina todos los personajes, chats, perfiles, preajustes, libros y conexiones API guardados en este dispositivo. Se conservan los ajustes.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -271,7 +264,7 @@ class _StorageScreenState extends State<StorageScreen> {
                     icon: Icon(Icons.delete_outline,
                         color: EmberColors.danger),
                     label: Text(
-                      'Clear library',
+                      'Vaciar biblioteca',
                       style: TextStyle(color: EmberColors.danger),
                     ),
                     style: OutlinedButton.styleFrom(
@@ -304,7 +297,7 @@ class _StorageScreenState extends State<StorageScreen> {
     messenger.showSnackBar(
       const SnackBar(
         content: Text(
-            'Snapshot saved. Previous state rotated into bak.0.'),
+            'Instantánea guardada. El estado anterior pasó a bak.0.'),
         duration: Duration(seconds: 2),
       ),
     );
@@ -346,7 +339,7 @@ class _StorageScreenState extends State<StorageScreen> {
         messenger.showSnackBar(
           const SnackBar(
             content:
-                Text('Error log is empty — no crashes recorded.'),
+                Text('El registro está vacío. No hay cierres inesperados registrados.'),
           ),
         );
         return;
@@ -358,7 +351,7 @@ class _StorageScreenState extends State<StorageScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not share log: $e')),
+        SnackBar(content: Text('No se pudo compartir el registro: $e')),
       );
     }
   }
@@ -372,7 +365,7 @@ class _StorageScreenState extends State<StorageScreen> {
     await ErrorLog.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('Error log cleared.')),
+      const SnackBar(content: Text('Registro borrado.')),
     );
   }
 
@@ -386,25 +379,21 @@ class _StorageScreenState extends State<StorageScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Clear library?'),
+        title: const Text('¿Vaciar biblioteca?'),
         content: const Text(
-          'This permanently deletes all characters, chats, personas, presets, '
-          'lorebooks and API connections. Your settings are kept. '
-          'There is no undo.\n\n'
-          'To also wipe settings, use Backup & Restore → Advanced → '
-          'Reset to factory settings.',
+          'Esto elimina permanentemente personajes, chats, perfiles, preajustes, libros y conexiones API. Se conservan los ajustes. No se puede deshacer.\n\n',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: EmberColors.danger,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Quitar'),
           ),
         ],
       ),
@@ -428,7 +417,7 @@ class _StorageScreenState extends State<StorageScreen> {
     if (!mounted) return;
     _refresh();
     messenger.showSnackBar(
-      const SnackBar(content: Text('Library cleared.')),
+      const SnackBar(content: Text('Biblioteca vaciada.')),
     );
   }
 }
@@ -462,8 +451,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
         messenger.showSnackBar(
           const SnackBar(
             content: Text(
-                'No LLM diagnostics logged yet — turn the switch on, then '
-                'reproduce the issue.'),
+                'Aún no hay diagnósticos de IA. Activa el registro y reproduce el problema.'),
           ),
         );
         return;
@@ -475,7 +463,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not export diagnostics: $e')),
+        SnackBar(content: Text('No se pudieron exportar los diagnósticos: $e')),
       );
     }
   }
@@ -499,7 +487,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     await LlmDebugLog.instance.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('LLM diagnostics log cleared.')),
+      const SnackBar(content: Text('Registro de diagnósticos de IA borrado.')),
     );
   }
 
@@ -511,12 +499,11 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Developer',
+            const Text('Desarrollador',
                 style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
             Text(
-              'Stored locally on this device; contains your chat text; '
-              'never your API key. For debugging.',
+              'Se guarda localmente y contiene el texto del chat. Nunca incluye la clave API. Se usa para depuración.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -528,10 +515,9 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
               contentPadding: EdgeInsets.zero,
               dense: true,
               activeThumbColor: EmberColors.primary,
-              title: const Text('Log raw LLM calls (debug)'),
+              title: const Text('Registrar llamadas de IA sin procesar (depuración)'),
               subtitle: const Text(
-                'Records every request + response, tagged per feature, '
-                'to a JSONL file you can export.',
+                'Registra cada solicitud y respuesta por función en un archivo JSONL que puedes exportar.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _enabled,
@@ -544,7 +530,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
               children: [
                 FilledButton.icon(
                   icon: const Icon(Icons.visibility_outlined, size: 18),
-                  label: const Text('View log'),
+                  label: const Text('Ver registro'),
                   style: FilledButton.styleFrom(
                     backgroundColor: EmberColors.primary,
                     foregroundColor: Colors.white,
@@ -559,7 +545,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.ios_share,
                       color: EmberColors.primary, size: 18),
                   label: Text(
-                    'Export logs',
+                    'Exportar registros',
                     style: TextStyle(color: EmberColors.primary),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -571,7 +557,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.copy_outlined,
                       color: EmberColors.primary, size: 18),
                   label: Text(
-                    'Copy logs',
+                    'Copiar registros',
                     style: TextStyle(color: EmberColors.primary),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -583,7 +569,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.delete_sweep_outlined,
                       color: EmberColors.textMid, size: 18),
                   label: Text(
-                    'Clear logs',
+                    'Borrar registros',
                     style: TextStyle(color: EmberColors.textMid),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -664,7 +650,7 @@ class _LoadStatusBanner extends StatelessWidget {
           if (errors.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'Per-collection issues:',
+              'Problemas por colección:',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12,
@@ -762,7 +748,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'API key storage errors',
+                  'Errores al guardar claves API',
                   style: TextStyle(
                     color: color,
                     fontWeight: FontWeight.w700,
@@ -779,7 +765,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: Text(
-                  'Dismiss',
+                  'Descartar',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -790,9 +776,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'One or more API keys failed to read/write from OS-secure '
-            'storage. If a provider is missing its key, re-paste it '
-            'in API Connections.',
+            'No se pudieron leer o guardar algunas claves API en el almacén seguro del sistema. Si falta una clave, vuelve a introducirla en Conexiones API.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -801,7 +785,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Recent failures:',
+            'Fallos recientes:',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12,
@@ -825,7 +809,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 6, top: 4),
               child: Text(
-                '…and ${errors.length - 8} more',
+                '…y ${errors.length - 8} más',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11.5,

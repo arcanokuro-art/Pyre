@@ -195,7 +195,7 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
         return;
       }
       if (type == 'pyre-bbx-card-error') {
-        _showHint('BotBooru "Download PNG" failed — try again or use "Open externally".');
+        _showHint('Falló la descarga PNG de BotBooru. Reintenta o abre externamente.');
         return;
       }
     } catch (_) {
@@ -238,12 +238,12 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
     final href = _latestBbxHref;
     final origin = _bbxOriginLocal;
     if (href == null || origin == null) {
-      _showHint('Navigate to a character or lorebook page on BotBooru first.');
+      _showHint('Ve primero a una página de personaje o libro en BotBooru.');
       return;
     }
     final botbooruUrl = bbxOriginUrlToBotbooru(href, origin);
     if (botbooruUrl == null) {
-      _showHint('Open a character or lorebook page on BotBooru first.');
+      _showHint('Abre primero una página de personaje o libro en BotBooru.');
       return;
     }
     widget.onImport?.call(botbooruUrl, origin);
@@ -290,13 +290,13 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
               size: 48, color: EmberColors.textMid.withAlpha(128)),
           const SizedBox(height: 16),
           Text(
-            'BotBooru embed requires the Pyre desktop app.',
+            'El navegador integrado de BotBooru requiere Pyre para escritorio.',
             style: TextStyle(color: EmberColors.textMid),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(Icons.open_in_new, size: 14),
-            label: const Text('Open BotBooru externally'),
+            label: const Text('Abrir BotBooru externamente'),
             onPressed: () {
               try {
                 web.window.open('https://botbooru.com/', '_blank');
@@ -338,14 +338,14 @@ class _Toolbar extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.home_outlined, size: 18),
-            tooltip: 'Home',
+            tooltip: 'Inicio',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: onHome,
           ),
           IconButton(
             icon: const Icon(Icons.arrow_back, size: 18),
-            tooltip: 'Back',
+            tooltip: 'Atrás',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: onBack,
@@ -353,7 +353,7 @@ class _Toolbar extends StatelessWidget {
           const Spacer(),
           OutlinedButton.icon(
             icon: const Icon(Icons.download, size: 14),
-            label: const Text('Import this card'),
+            label: const Text('Importar esta tarjeta'),
             onPressed: onImport,
             style: OutlinedButton.styleFrom(
               padding:
@@ -366,7 +366,7 @@ class _Toolbar extends StatelessWidget {
           const SizedBox(width: 8),
           OutlinedButton.icon(
             icon: const Icon(Icons.open_in_new, size: 14),
-            label: const Text('Open externally'),
+            label: const Text('Abrir externamente'),
             onPressed: () {
               try {
                 web.window.open('https://botbooru.com/', '_blank');

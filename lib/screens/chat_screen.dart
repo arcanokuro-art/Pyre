@@ -818,7 +818,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       const Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 2),
                         child: Text(
-                          'Preset',
+                          'Preajuste',
                           style: TextStyle(
                               fontSize: 17, fontWeight: FontWeight.w600),
                         ),
@@ -826,8 +826,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
                         child: Text(
-                          'The system prompt + sampling bundle for this chat. '
-                          'Takes effect on your next message.',
+                          'Instrucción del sistema y parámetros de muestreo de este chat. Los cambios se aplican al próximo mensaje.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         ),
@@ -845,7 +844,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           final name = liveStore.activePreset?.name ?? '';
                           Navigator.pop(sheet);
                           messenger.showSnackBar(
-                            SnackBar(content: Text('Switched to $name')),
+                            SnackBar(content: Text('Cambiado a $name')),
                           );
                         },
                         child: Column(
@@ -867,7 +866,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     ),
                                     if (p.locked) ...[
                                       const SizedBox(width: 6),
-                                      _PresetTag(label: 'DEFAULT'),
+                                      _PresetTag(label: 'PREDETERMINADO'),
                                     ],
                                   ],
                                 ),
@@ -875,7 +874,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 // prompt text. Others get a one-line preview.
                                 subtitle: Text(
                                   p.locked
-                                      ? 'Built-in preset · tuned for creative roleplay'
+                                      ? 'Preajuste integrado · para juegos de rol creativos'
                                       : _presetPreviewLine(p),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -890,7 +889,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   Navigator.pop(sheet);
                                   messenger.showSnackBar(
                                     SnackBar(
-                                        content: Text('Switched to $name')),
+                                        content: Text('Cambiado a $name')),
                                   );
                                 },
                               ),
@@ -912,14 +911,14 @@ class _ChatScreenState extends State<ChatScreen> {
                           leading: Icon(Icons.edit_note,
                               color: EmberColors.textMid),
                           title: Text(
-                            'Quick edit system prompt',
+                            'Editar rápidamente la instrucción del sistema',
                             style: TextStyle(
                                 fontSize: 13,
                                 color: EmberColors.textHigh,
                                 fontWeight: FontWeight.w500),
                           ),
                           subtitle: Text(
-                            'Edit "${active.name}" main prompt',
+                            'Editar instrucción principal de "${active.name}"',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 11),
                           ),
@@ -951,8 +950,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   style: const TextStyle(fontSize: 13),
                                   decoration: const InputDecoration(
                                     isDense: true,
-                                    hintText: 'Main prompt sent before the '
-                                        'chat history.',
+                                    hintText: 'Instrucción principal enviada antes del historial del chat.',
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -978,7 +976,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       messenger.showSnackBar(
                                         SnackBar(
                                           content: Text(
-                                              'Saved "${target.name}".'),
+                                              'Guardado "${target.name}".'),
                                         ),
                                       );
                                     },
@@ -1000,15 +998,14 @@ class _ChatScreenState extends State<ChatScreen> {
                           leading: Icon(Icons.view_module_outlined,
                               color: EmberColors.textMid),
                           title: Text(
-                            'Modular preset',
+                            'Preajuste modular',
                             style: TextStyle(
                                 fontSize: 13,
                                 color: EmberColors.textHigh,
                                 fontWeight: FontWeight.w500),
                           ),
                           subtitle: Text(
-                            'Built from prompt blocks — edit it in the '
-                            'Presets screen below.',
+                            'Se compone de bloques. Edítala en la pantalla de preajustes.',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 11),
                           ),
@@ -1107,7 +1104,7 @@ class _ChatScreenState extends State<ChatScreen> {
               final name = liveStore.chatPrimaryProvider(chat)?.name ?? 'None';
               Navigator.pop(sheet);
               messenger.showSnackBar(
-                SnackBar(content: Text('This chat now uses $name')),
+                SnackBar(content: Text('Este chat ahora usa $name')),
               );
             }
 
@@ -1140,7 +1137,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       const Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 2),
                         child: Text(
-                          'Provider',
+                          'Proveedor',
                           style: TextStyle(
                               fontSize: 17, fontWeight: FontWeight.w600),
                         ),
@@ -1148,8 +1145,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
                         child: Text(
-                          'The AI backend for THIS chat only — other chats keep '
-                          'the global default. Takes effect on your next message.',
+                          'Proveedor de IA exclusivo de ESTE chat. Los demás conservan el valor global. El cambio se aplica al próximo mensaje.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         ),
@@ -1158,8 +1154,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                           child: Text(
-                            'Add providers in Settings → API connections '
-                            'to pick one here.',
+                            'Añade proveedores en Ajustes → Conexiones API para elegir uno aquí.',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 12),
                           ),
@@ -1181,7 +1176,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   activeColor: EmberColors.primary,
                                 ),
                                 title: const Text(
-                                  'Use global default',
+                                  'Usar valor global predeterminado',
                                   style: TextStyle(
                                       fontWeight: FontWeight.w600),
                                 ),
@@ -1372,7 +1367,7 @@ class _ChatScreenState extends State<ChatScreen> {
       content: const Text('Conecta un proveedor de IA para enviar este mensaje.'),
       duration: const Duration(seconds: 8),
       action: SnackBarAction(
-        label: 'Set up provider',
+        label: 'Configurar proveedor',
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute(
               builder: (_) => const ApiConnectionsScreen()),
@@ -1473,7 +1468,7 @@ class _ChatScreenState extends State<ChatScreen> {
         : store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'No hay proveedor configurado. Abre Más → Conexiones API.');
       return;
     }
 
@@ -2025,12 +2020,11 @@ class _ChatScreenState extends State<ChatScreen> {
               // the snackbar doesn't read "checkpoint failed — … failed: …".
               ? ltm.MemoryErrors.log.first
                   .replaceFirst(RegExp(r'^generateCheckpoint failed: '), '')
-              : 'the model returned no usable text';
+              : 'el modelo no devolvió texto utilizable';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Memory checkpoint failed — $reason. '
-                'Auto-summary will keep retrying as you chat.',
+                'Falló el punto de control de memoria · $reason. El resumen automático seguirá intentándolo durante el chat.',
                 style: const TextStyle(fontSize: 13),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
@@ -2100,7 +2094,7 @@ class _ChatScreenState extends State<ChatScreen> {
               .replaceFirst(RegExp(r'^generateLiveSheetUpdate failed: '), '');
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-              'Live Sheet update failed — $reason. It will keep retrying as you chat.',
+              'Falló la actualización de la ficha dinámica · $reason. Se seguirá intentando durante el chat.',
               style: const TextStyle(fontSize: 13),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
@@ -2241,7 +2235,7 @@ class _ChatScreenState extends State<ChatScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-                'Scene background couldn\'t update — $reason. It will keep trying as you chat.',
+                'No se pudo actualizar el fondo · $reason. Se seguirá intentando durante el chat.',
                 style: const TextStyle(fontSize: 13),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
@@ -2442,7 +2436,7 @@ class _ChatScreenState extends State<ChatScreen> {
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 8),
         action: SnackBarAction(
-          label: 'Retry',
+          label: 'Reintentar',
           textColor: EmberColors.primary,
           onPressed: () {
             // Wave CY.18.154: route through _retryGeneration — handles both a
@@ -2473,7 +2467,7 @@ class _ChatScreenState extends State<ChatScreen> {
         lower.contains('connection abort') ||
         raw.contains('SocketException')) {
       return 'The connection dropped mid-reply — often because the app was '
-          'sent to the background. Tap Retry to continue.';
+          'enviado a segundo plano. Pulsa Reintentar para continuar.';
     }
     final apiMatch =
         RegExp(r'ChatApiError\((\d+)\):\s*(.*)$', dotAll: true)
@@ -2849,7 +2843,7 @@ class _ChatScreenState extends State<ChatScreen> {
               leading: const Icon(Icons.edit_note),
               title: const Text('Completar manualmente'),
               subtitle: Text(
-                'Scenario change or your own opening message.',
+                'Cambio de escenario o mensaje inicial propio.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -2892,16 +2886,16 @@ class _ChatScreenState extends State<ChatScreen> {
                     subtitle: Builder(builder: (_) {
                       if (!chat.memoryEnabled) {
                         return Text(
-                          'Off — auto-summariser disabled for this chat.',
+                          'Desactivado · resumen automático deshabilitado para este chat.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         );
                       }
                       final valid = ltm.findValidCheckpoints(chat);
                       final label = valid.isEmpty
-                          ? 'On — no checkpoints yet.'
+                          ? 'Activado · aún no hay puntos de control.'
                           : 'On — ${valid.length} checkpoint${valid.length == 1 ? "" : "s"} '
-                              'on this branch.';
+                              'en esta rama';
                       return Text(
                         label,
                         style: TextStyle(
@@ -2921,7 +2915,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     subtitle: Text(
                       chat.liveSheetEnabled
                           ? 'On — tracking entity state.'
-                          : 'Off — state tracking disabled for this chat.',
+                          : 'Desactivado · seguimiento del estado deshabilitado para este chat.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -2980,7 +2974,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.tune),
                     title: const Text('Fondo del chat'),
                     subtitle: Text(
-                      'Background & scene.',
+                      'Fondo y escena.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -2993,7 +2987,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.groups_outlined),
                     title: const Text('Chat grupal y lorebooks'),
                     subtitle: Text(
-                      'Members + attached lorebooks.',
+                      'Miembros y libros vinculados.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3024,7 +3018,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.layers_outlined),
                     title: const Text('Preajuste'),
                     subtitle: Text(
-                      'Preset · ${store.activePreset?.name ?? "None"}',
+                      'Preajuste · ${store.activePreset?.name ?? "Ninguno"}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3042,7 +3036,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.dns_outlined),
                     title: const Text('Proveedor'),
                     subtitle: Text(
-                      'Provider · ${store.chatPrimaryProvider(chat)?.name ?? "None"}',
+                      'Proveedor · ${store.chatPrimaryProvider(chat)?.name ?? "Ninguno"}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3068,7 +3062,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.toll),
                     title: const Text('Desglose de tokens'),
                     subtitle: Text(
-                      'See where your context budget is going.',
+                      'Consulta cómo se distribuye el presupuesto de contexto.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3081,7 +3075,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.download_outlined),
                     title: const Text('Exportar chat'),
                     subtitle: Text(
-                      'Save as SillyTavern JSONL or full-fidelity Pyre JSON.',
+                      'Guardar como JSONL de SillyTavern o JSON completo de Pyre.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3100,9 +3094,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       Navigator.pop(sheet);
                       final ok = await confirmDelete(
                         context,
-                        title: 'Delete chat?',
+                        title: '¿Eliminar el chat?',
                         message:
-                            'This conversation and all its messages will be lost forever.',
+                            'Esta conversación y todos sus mensajes se perderán para siempre.',
                       );
                       if (!ok || !mounted) return;
                       store.removeChat(chat.id);
@@ -3144,7 +3138,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Export chat',
+                  'Exportar chat',
                   style: TextStyle(
                       fontSize: 17, fontWeight: FontWeight.w600),
                 ),
@@ -3155,9 +3149,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   color: EmberColors.primary),
               title: const Text('SillyTavern JSONL'),
               subtitle: Text(
-                'Portable — opens in SillyTavern, chub.ai, and most '
-                'Tavern-compatible clients. Lossy on variants and '
-                'branches.',
+                'Formato portátil para SillyTavern, chub.ai y otros clientes compatibles. Puede perder variantes y ramas.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -3171,8 +3163,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   color: EmberColors.primary),
               title: const Text('JSON de Pyre (completo)'),
               subtitle: Text(
-                'Full backup — keeps every variant, branch, and '
-                "snapshot. Other clients won't recognise it.",
+                'Respaldo completo con todas las variantes, ramas e instantáneas. Otros clientes no lo reconocerán.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -3219,7 +3210,7 @@ class _ChatScreenState extends State<ChatScreen> {
         downloadBytesToBrowser(
             Uint8List.fromList(utf8.encode(content)), filename, mime);
         messenger.showSnackBar(
-            SnackBar(content: Text('Exported — $filename')));
+            SnackBar(content: Text('Exportado · $filename')));
         return;
       }
 
@@ -3258,7 +3249,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-          SnackBar(content: Text('Export failed: $e')));
+          SnackBar(content: Text('Error al exportar: $e')));
     }
   }
 
@@ -3367,12 +3358,12 @@ class _ChatScreenState extends State<ChatScreen> {
                 leading: Icon(Icons.delete_outline,
                     color: EmberColors.danger),
                 title: Text(
-                  cascade ? 'Delete this and after' : 'Delete just this',
+                  cascade ? 'Eliminar este y posteriores' : 'Eliminar solo este',
                   style: TextStyle(color: EmberColors.danger),
                 ),
                 subtitle: cascade
                     ? Text(
-                        'Chat Settings → Delete behavior is on "This and after".',
+                        'Ajustes del chat → La eliminación está configurada como "Este y posteriores".',
                         style: TextStyle(
                             color: EmberColors.textMid, fontSize: 11),
                       )
@@ -3392,13 +3383,13 @@ class _ChatScreenState extends State<ChatScreen> {
                     final ok = await confirmDelete(
                       context,
                       title: multiVariant
-                          ? 'Delete this version and its replies?'
-                          : 'Delete this and all messages after?',
+                          ? '¿Eliminar esta versión y sus respuestas?'
+                          : '¿Eliminar este mensaje y todos los posteriores?',
                       message: multiVariant
                           ? 'This message has alternate versions — only the '
                               'current one and the replies under it are '
                               'removed. The other versions are kept.'
-                          : 'You\'ll lose this message and every reply that '
+                          : 'Perderás este mensaje y todas las respuestas posteriores.'
                               'came after it.',
                     );
                     if (!ok) return;
@@ -3452,7 +3443,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'No hay proveedor configurado. Abre Más → Conexiones API.');
       return;
     }
     final turns = _buildTurns(store, chat);
@@ -3688,7 +3679,7 @@ class _ChatScreenState extends State<ChatScreen> {
       // here means no provider is configured at all.)
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('No provider configured. Open "More → API Connections".'),
+          content: Text('No hay proveedor configurado. Abre "Más → Conexiones API".'),
         ),
       );
       return;
@@ -3837,8 +3828,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messenger.showSnackBar(
               const SnackBar(
                 content: Text(
-                    'The model replied with only reasoning — nothing to '
-                    'insert. Try again, or lower its reasoning effort.'),
+                    'El modelo solo devolvió razonamiento y no hay texto para insertar. Inténtalo de nuevo o reduce el esfuerzo de razonamiento.'),
               ),
             );
           }
@@ -3933,8 +3923,8 @@ class _ChatScreenState extends State<ChatScreen> {
   /// dismissible chip above the input bar; consumed (and cleared) by `_send`.
   Future<void> _armGuideForReply() async {
     final guide = await _promptGuideLine(
-      title: 'Guide the reply',
-      hint: 'How should the next reply go?',
+      title: 'Guiar la respuesta',
+      hint: '¿Cómo debe continuar la respuesta?',
       confirmLabel: 'Arm guide',
     );
     if (guide == null || !mounted) return;
@@ -3946,8 +3936,8 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _regenerateWithGuide(Chat chat, Message m) async {
     if (_generating) return;
     final guide = await _promptGuideLine(
-      title: 'Regenerate with a guide',
-      hint: 'Steer this re-roll (e.g. "make her more reluctant")',
+      title: 'Regenerar con una guía',
+      hint: 'Orienta esta variante (por ejemplo, "hacerla más reacia")',
       confirmLabel: 'Regenerate',
     );
     if (guide == null || !mounted) return;
@@ -3985,7 +3975,7 @@ class _ChatScreenState extends State<ChatScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Guide my message',
+                  'Guiar mi mensaje',
                   style: TextStyle(
                     color: EmberColors.textHigh,
                     fontSize: 16,
@@ -3994,10 +3984,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Jot a rough outline and the model expands it into a full '
-                  'message in your voice — or leave it blank to have it draft '
-                  'one for you. It lands in the input box to review before you '
-                  'send.',
+                  'Escribe un esquema breve y el modelo lo ampliará con tu voz. Déjalo vacío para que redacte una propuesta.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
@@ -4015,7 +4002,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Perspective',
+                  'Perspectiva',
                   style: TextStyle(
                       color: EmberColors.textMid, fontSize: 12),
                 ),
@@ -4091,7 +4078,7 @@ class _ChatScreenState extends State<ChatScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text('Add $title'),
+        title: Text('Añadir $title'),
         content: TextField(
           controller: ctl,
           autofocus: true,
@@ -4197,7 +4184,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(height: 12),
                 if (tab == 0) ...[
                   Text(
-                    'The model writes a new opening message contextualised to your scenario. It becomes a new variant of the first message — swipe between greetings.',
+                    'El modelo escribe un inicio adaptado al escenario. Se añade como variante del primer mensaje.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -4209,12 +4196,12 @@ class _ChatScreenState extends State<ChatScreen> {
                     textCapitalization: TextCapitalization.sentences,
                     decoration: const InputDecoration(
                       hintText:
-                          'e.g. "Late evening, the tavern is closing. {{char}} is the last patron…"',
+                          'Por ejemplo, "Anochece, la taberna está cerrando. {{char}} es el último cliente…"',
                     ),
                   ),
                 ] else ...[
                   Text(
-                    'Your text becomes a new first-message variant. Use the arrows on the opening message to switch.',
+                    'Tu texto se convierte en una variante del primer mensaje. Usa las flechas para cambiar de variante.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -4226,7 +4213,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     textCapitalization: TextCapitalization.sentences,
                     decoration: const InputDecoration(
                       hintText:
-                          'Type the opening exactly as the character would say it…',
+                          'Escribe el inicio tal como lo diría el personaje…',
                     ),
                   ),
                 ],
@@ -4754,9 +4741,9 @@ class _ChatScreenState extends State<ChatScreen> {
         () async {
           final ok = await confirmDelete(
             context,
-            title: 'Clear all messages?',
+            title: '¿Borrar todos los mensajes?',
             message:
-                'Every message in this chat will be erased. The chat itself stays.',
+                'Se borrarán todos los mensajes de este chat. El chat se conservará.',
             confirmLabel: 'Clear',
           );
           if (!ok) return;
@@ -4782,12 +4769,12 @@ class _ChatScreenState extends State<ChatScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _SlashRow(cmd: '/direction <text>', desc: 'Add a future beat to the story roadmap (no bubble).'),
-            _SlashRow(cmd: '/ooc <text>', desc: 'Add an out-of-character aside.'),
+            _SlashRow(cmd: '/direction <text>', desc: 'Añadir un hito futuro al guion'),
+            _SlashRow(cmd: '/ooc <text>', desc: 'Añadir una nota fuera de personaje.'),
             _SlashRow(cmd: '/scene <text>', desc: 'Insert a scene-change narration.'),
             _SlashRow(cmd: '/sys <text>', desc: 'System-role insert (one-off instruction).'),
-            _SlashRow(cmd: '/clear', desc: 'Remove every message in this chat.'),
-            _SlashRow(cmd: '/help', desc: 'Show this list.'),
+            _SlashRow(cmd: '/clear', desc: 'Eliminar todos los mensajes de este chat.'),
+            _SlashRow(cmd: '/help', desc: 'Mostrar esta lista.'),
           ],
         ),
         actions: [
@@ -4859,7 +4846,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'No hay proveedor configurado. Abre Más → Conexiones API.');
       return;
     }
     final turns = _buildTurns(store, chat, guide: guide);
@@ -5164,7 +5151,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Text(
-                        'Say something to start the conversation.',
+                        'Escribe algo para iniciar la conversación.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: EmberColors.textMid),
                       ),
@@ -6176,7 +6163,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                                   // notifier value instead.
                                   if (liveText.isEmpty) {
                                     return Text(
-                                      'Generating…',
+                                      'Generando…',
                                       style: TextStyle(
                                         color: EmberColors.textDim,
                                         fontStyle: FontStyle.italic,
@@ -7312,7 +7299,7 @@ class _ArmedGuideChip extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Guiding next reply: $guide',
+              'Orientando la siguiente respuesta: $guide',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -7375,7 +7362,7 @@ class _CheckpointDivider extends StatelessWidget {
                   size: 14, color: EmberColors.primary),
               const SizedBox(width: 6),
               Text(
-                'Checkpoint',
+                'Punto de control',
                 style: TextStyle(
                   color: EmberColors.primary,
                   fontSize: 11,

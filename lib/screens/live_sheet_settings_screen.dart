@@ -53,7 +53,7 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Live Sheet')),
+      appBar: AppBar(title: const Text('Ficha dinámica')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -64,75 +64,48 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
           // clothing, conditions, possessions, facts; locked facts; per-
           // entity seed; authoritative re-injection every turn).
           const HowItWorksCard(
-            title: 'How the Live Sheet works',
-            subtitle: 'What it is, how it tracks, controls.',
+            title: 'Cómo funciona la ficha dinámica',
+            subtitle: 'Qué es, cómo registra el estado y cómo controlarla.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'The Live Sheet is a **per-chat tracker of each '
-                    'character\'s current state** — their appearance, '
-                    'clothing, conditions, possessions, and notable '
-                    'facts.'),
+                    'La **ficha dinámica** registra el estado actual de cada personaje en el chat, como su apariencia y vestimenta.'),
                 HowItWorksBlock.paragraph(
-                    'It\'s re-injected into context every turn, so the '
-                    'model doesn\'t forget details that **drift over a '
-                    'long RP** — an outfit change three scenes ago, a '
-                    'fresh injury, a new possession, a haircut. The sheet '
-                    'is treated as authoritative: where it and the '
-                    'character card disagree, the sheet wins.'),
+                    'Se incorpora al contexto en cada turno para recordar los detalles que cambian con el tiempo.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cómo funciona', [
                 HowItWorksBlock.bullet(
-                    '**Enable it per chat** (from a chat\'s menu → Live '
-                    'Sheet) and pick who gets tracked.'),
+                    '**Actívala por chat** desde el menú del chat → Ficha dinámica y elige a quién seguir.'),
                 HowItWorksBlock.bullet(
-                    '**The AI updates the sheet** every N character turns, '
-                    'reading the conversation since the last update and '
-                    'writing only what actually changed.'),
+                    '**La IA actualiza la ficha** cada N turnos del personaje usando la conversación reciente.'),
                 HowItWorksBlock.bullet(
-                    '**You can edit facts by hand** at any time — add, '
-                    'reword, or remove anything.'),
+                    '**Puedes editar los datos** en cualquier momento.'),
                 HowItWorksBlock.bullet(
-                    '**Locked facts are never overwritten** by the AI. '
-                    'Lock the things that must stay fixed (a permanent '
-                    'scar, a fixed eye colour) and the auto-updater leaves '
-                    'them alone.'),
+                    '**Los datos bloqueados** nunca se sobrescriben. Bloquea los detalles que deben permanecer fijos.'),
                 HowItWorksBlock.bullet(
-                    '**The current sheet is injected into context**, so '
-                    'the model always sees the latest state before it '
-                    'writes.'),
+                    'La ficha actual se incorpora al contexto para que el modelo conozca el último estado.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Ajustes', [
                 HowItWorksBlock.bullet(
-                    '**Auto-update every N turns** — how often the AI '
-                    'refreshes the sheet from the conversation. Set it to '
-                    '0 to disable auto-update and refresh only manually. '
-                    'This cadence applies to every chat.'),
+                    '**Actualizar cada N turnos** · frecuencia de actualización. Usa 0 para actualizar solo manualmente.'),
               ]),
-              HowItWorksSection('Controls (per chat)', [
+              HowItWorksSection('Controles por chat', [
                 HowItWorksBlock.bullet(
-                    '**Add / edit / remove** entities and their facts.'),
+                    '**Añadir, editar o quitar** entidades y sus datos.'),
                 HowItWorksBlock.bullet(
-                    '**Lock a fact** so the AI can\'t change it.'),
+                    '**Bloquear un dato** para impedir que la IA lo cambie.'),
                 HowItWorksBlock.bullet(
-                    '**Seed from chat** — let the AI fill in an entity\'s '
-                    'current state from the conversation so far.'),
+                    '**Obtener del chat** · deja que la IA complete el estado actual a partir de la conversación.'),
                 HowItWorksBlock.bullet(
-                    '**Update state now** — force a refresh immediately '
-                    'instead of waiting for the cadence.'),
+                    '**Actualizar ahora** · fuerza una actualización inmediata.'),
               ]),
-              HowItWorksSection('When to use it', [
+              HowItWorksSection('Cuándo usarlo', [
                 HowItWorksBlock.paragraph(
-                    'Long roleplays where appearance, clothing, or '
-                    'conditions change and you want the model to stay '
-                    'consistent across scenes.'),
+                    'En historias largas donde cambian el aspecto, la ropa o las condiciones de los personajes.'),
               ]),
-              HowItWorksSection('Honest note', [
+              HowItWorksSection('Nota', [
                 HowItWorksBlock.paragraph(
-                    'It tracks **significant, durable changes** — not '
-                    'every micro-detail of every reply. If a specific '
-                    'detail must never slip, write it as a fact and lock '
-                    'it.'),
+                    'La ficha registra cambios importantes y duraderos. Escribe y bloquea manualmente los detalles imprescindibles.'),
               ]),
             ],
           ),
@@ -144,16 +117,16 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
                 setState(() => _newChatsEnabled = v);
                 _commit();
               },
-              title: const Text('New chats start with the Live Sheet on'),
+              title: const Text('Los chats nuevos empiezan con la ficha dinámica activada'),
               subtitle: const Text(
-                  'When off, a brand-new chat begins with state-tracking '
+                  'Si se desactiva, los chats nuevos no registrarán el estado automáticamente.'
                   'disabled. Existing chats and the per-chat toggle are '
                   'unaffected; manual "Update state now" always works.'),
             ),
           ),
           // ── Auto-update cadence ───────────────────────────────────────
           SliderCard(
-            label: 'Auto-update every',
+            label: 'Actualizar automáticamente cada',
             subtitle: _autoEvery <= 0
                 ? 'Auto-update disabled — use "Update state now" manually.'
                 : 'Pyre updates the sheet every $_autoEvery character turns. '

@@ -153,7 +153,7 @@ class _DetailsSheetBody extends StatelessWidget {
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.group_add_outlined, size: 16),
-                      label: const Text('Group'),
+                      label: const Text('Grupo'),
                       onPressed: onStartGroupChat,
                     ),
                   ],
@@ -196,8 +196,8 @@ class _DetailsSheetBody extends StatelessWidget {
               LorebookBindingSection(
                 selectedIds: lorebookIds,
                 onChanged: null,
-                sublabel: 'Auto-activate in every chat. '
-                    'Tap Edit at the top to add or remove bindings.',
+                sublabel: 'Se activa automáticamente en cada chat.'
+                    'Pulsa Editar arriba para añadir o quitar vínculos.',
               ),
             ],
           ],
@@ -269,7 +269,7 @@ class CharacterDetailsSheet extends StatelessWidget {
       return const SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Character not found.'),
+          child: Text('Personaje no encontrado.'),
         ),
       );
     }
@@ -281,7 +281,7 @@ class CharacterDetailsSheet extends StatelessWidget {
       gallery: c.gallery,
       lorebookIds: c.lorebookIds,
       showStartChat: true,
-      startChatLabel: chatId == null ? 'Start chat' : 'Back to chat',
+      startChatLabel: chatId == null ? 'Start chat' : 'Volver al chat',
       onStartChat: () {
         Navigator.of(context).pop();
         if (chatId == null) {
@@ -297,7 +297,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               startNewGroupChat(context, c);
             }
           : null,
-      editLabel: chatId == null ? 'Edit' : 'Edit (this chat)',
+      editLabel: chatId == null ? 'Edit' : 'Editar (este chat)',
       onEdit: () => _onEditPressed(context, c),
       // Per-chat snapshots aren't a great target for repointing the avatar
       // (the edit would be ephemeral) — only offer use-as-avatar on the
@@ -367,7 +367,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Edit this character',
+                  'Editar este personaje',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -376,10 +376,9 @@ class CharacterDetailsSheet extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.auto_awesome,
                   color: EmberColors.primary),
-              title: const Text('Edit with AI'),
+              title: const Text('Editar con IA'),
               subtitle: Text(
-                'Open the Character Creator with this sheet pre-loaded — '
-                'chat with the assistant to make big or small changes.',
+                'Abre el creador con esta ficha cargada para hacer cambios mediante el asistente.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -394,9 +393,9 @@ class CharacterDetailsSheet extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit manually'),
+              title: const Text('Editar manualmente'),
               subtitle: Text(
-                'Open the classic form to tweak fields directly.',
+                'Abre el formulario clásico para ajustar los campos.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -454,7 +453,7 @@ class PersonaDetailsSheet extends StatelessWidget {
       return const SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Persona not found.'),
+          child: Text('Perfil no encontrado.'),
         ),
       );
     }
@@ -510,7 +509,7 @@ class PersonaDetailsSheet extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Edit this persona',
+                  'Editar este perfil',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -519,10 +518,9 @@ class PersonaDetailsSheet extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.auto_awesome,
                   color: EmberColors.primary),
-              title: const Text('Edit with AI'),
+              title: const Text('Editar con IA'),
               subtitle: Text(
-                'Open the Creator with this persona pre-loaded — chat with '
-                'the assistant to make changes.',
+                'Abre el creador con este perfil cargado para hacer cambios mediante el asistente.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -536,9 +534,9 @@ class PersonaDetailsSheet extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit manually'),
+              title: const Text('Editar manualmente'),
               subtitle: Text(
-                'Open the classic form to tweak fields directly.',
+                'Abre el formulario clásico para ajustar los campos.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {

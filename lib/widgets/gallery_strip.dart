@@ -59,7 +59,7 @@ class GalleryStrip extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 14, bottom: 8),
           child: Text(
-            'GALLERY',
+            'GALERÍA',
             style: TextStyle(
               color: EmberColors.textDim,
               fontSize: 11,
@@ -180,7 +180,7 @@ class _Thumb extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.fullscreen,
                   color: EmberColors.textMid),
-              title: const Text('View fullscreen'),
+              title: const Text('Ver a pantalla completa'),
               onTap: () {
                 Navigator.pop(sheet);
                 onTap();
@@ -189,7 +189,7 @@ class _Thumb extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.account_circle_outlined,
                   color: EmberColors.textMid),
-              title: const Text('Use as avatar'),
+              title: const Text('Usar como avatar'),
               onTap: () {
                 Navigator.pop(sheet);
                 useAsAvatar();
@@ -288,7 +288,7 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
     if (!mounted) return;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't load this image to save.")),
+        const SnackBar(content: Text("No se pudo cargar la imagen para guardarla.")),
       );
       return;
     }
@@ -361,12 +361,12 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    tooltip: 'Save image',
+                    tooltip: 'Guardar imagen',
                     icon: const Icon(Icons.download, color: Colors.white),
                     onPressed: _saveCurrent,
                   ),
                   IconButton(
-                    tooltip: 'Close',
+                    tooltip: 'Cerrar',
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: () => Navigator.of(context).pop(),
                   ),

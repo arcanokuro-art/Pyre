@@ -362,7 +362,7 @@ Future<bool> confirmLorebookImport({
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Import this lorebook?'),
+      title: const Text('¿Importar este libro de conocimientos?'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -386,11 +386,11 @@ Future<bool> confirmLorebookImport({
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Import'),
+          child: const Text('Importar'),
         ),
       ],
     ),
@@ -429,7 +429,7 @@ Future<EmbeddedBookChoice?> showEmbeddedBookDialog({
   return showDialog<EmbeddedBookChoice>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text('"$characterName" carries a lorebook'),
+      title: Text('"$characterName" incluye un libro de conocimientos'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,7 +444,7 @@ Future<EmbeddedBookChoice?> showEmbeddedBookDialog({
           ),
           const SizedBox(height: 8),
           Text(
-            'What should Pyre do with it?',
+            '¿Qué debe hacer Pyre con él?',
             style: TextStyle(color: EmberColors.textMid),
           ),
         ],
@@ -454,17 +454,17 @@ Future<EmbeddedBookChoice?> showEmbeddedBookDialog({
         TextButton(
           onPressed: () =>
               Navigator.pop(ctx, EmbeddedBookChoice.skip),
-          child: const Text('Skip'),
+          child: const Text('Omitir'),
         ),
         TextButton(
           onPressed: () =>
               Navigator.pop(ctx, EmbeddedBookChoice.embedded),
-          child: const Text('Embedded only'),
+          child: const Text('Solo integrado'),
         ),
         FilledButton(
           onPressed: () =>
               Navigator.pop(ctx, EmbeddedBookChoice.extract),
-          child: const Text('Extract & link'),
+          child: const Text('Extraer y vincular'),
         ),
       ],
     ),

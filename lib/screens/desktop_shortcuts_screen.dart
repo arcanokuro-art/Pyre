@@ -44,7 +44,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Desktop Shortcuts'),
+        title: const Text('Atajos de escritorio'),
         actions: [
           // Wave CY.18.90: visible Restore defaults action up in the
           // bar so the user doesn't have to scroll past a long list
@@ -54,7 +54,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
                 ? null
                 : () => _confirmRestore(context, store),
             icon: const Icon(Icons.refresh, size: 18),
-            label: const Text('Restore defaults'),
+            label: const Text('Restaurar valores predeterminados'),
           ),
           const SizedBox(width: 4),
         ],
@@ -65,7 +65,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
             child: Text(
-              'Remappable',
+              'Asignables',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -95,7 +95,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
             child: Text(
-              'Fixed (chat input)',
+              'Fijos (entrada del chat)',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -109,7 +109,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
             child: Column(
               children: [
                 _ReadOnlyShortcutRow(
-                  label: 'Send message',
+                  label: 'Enviar mensaje',
                   binding: 'Enter',
                 ),
                 Divider(
@@ -119,7 +119,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
                   endIndent: 16,
                 ),
                 _ReadOnlyShortcutRow(
-                  label: 'Insert newline in input',
+                  label: 'Insertar salto de línea',
                   binding: 'Shift + Enter',
                 ),
               ],
@@ -135,19 +135,18 @@ class DesktopShortcutsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Restore default shortcuts?'),
+        title: const Text('¿Restaurar los atajos predeterminados?'),
         content: const Text(
-          'Every shortcut goes back to the factory binding. Your '
-          'wide-layout preference is not affected.',
+          'Todos los atajos recuperarán su asignación de fábrica. La preferencia de diseño ancho no cambiará.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Restore'),
+            child: const Text('Restaurar'),
           ),
         ],
       ),
@@ -189,7 +188,7 @@ class _ShortcutRow extends StatelessWidget {
                   if (isOverridden) ...[
                     const SizedBox(height: 2),
                     Text(
-                      'Custom',
+                      'Personalizado',
                       style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 10,
@@ -239,21 +238,18 @@ class _ShortcutRow extends StatelessWidget {
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: EmberColors.bgPanel,
-          title: const Text('Shortcut already in use'),
+          title: const Text('El atajo ya está en uso'),
           content: Text(
-            '${captured.label()} is currently bound to '
-            '"${kShortcutActionLabels[conflictId] ?? conflictId}".\n\n'
-            'Use it anyway? The other action will be reset to its '
-            'default binding.',
+            '${captured.label()} ya está asignado a "${kShortcutActionLabels[conflictId] ?? conflictId}".\n\n¿Usarlo de todos modos? La otra acción volverá a su asignación predeterminada.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Use anyway'),
+              child: const Text('Usar de todos modos'),
             ),
           ],
         ),
@@ -394,7 +390,7 @@ class _CaptureDialogState extends State<_CaptureDialog> {
         kShortcutActionLabels[widget.actionId] ?? widget.actionId;
     return AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: Text('Bind: $label'),
+      title: Text('Asignar: $label'),
       content: Focus(
         focusNode: _focus,
         autofocus: true,
@@ -406,7 +402,7 @@ class _CaptureDialogState extends State<_CaptureDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Press a key combination, or Esc to cancel.',
+                'Presiona una combinación de teclas o Esc para cancelar.',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 13),
               ),
@@ -431,8 +427,7 @@ class _CaptureDialogState extends State<_CaptureDialog> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Esc to cancel · Modifiers alone won\'t save — they '
-                'need a key.',
+                'Esc para cancelar · Los modificadores necesitan una tecla adicional.',
                 style: TextStyle(
                     color: EmberColors.textDim, fontSize: 11),
                 textAlign: TextAlign.center,
@@ -444,7 +439,7 @@ class _CaptureDialogState extends State<_CaptureDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
       ],
     );

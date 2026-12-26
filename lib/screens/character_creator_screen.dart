@@ -114,14 +114,14 @@ class _CharacterCreatorScreenState extends State<CharacterCreatorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Creator settings'),
+        title: const Text('Ajustes del creador'),
         actions: [
           if (hasAdditions)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: TextButton(
                 onPressed: _clearAdditions,
-                child: const Text('Clear additions'),
+                child: const Text('Borrar indicaciones adicionales'),
               ),
             ),
         ],
@@ -236,7 +236,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
                   size: 18, color: EmberColors.primary),
               SizedBox(width: 8),
               Text(
-                'RECOMMENDED MODELS',
+                'MODELOS RECOMENDADOS',
                 style: TextStyle(
                   color: EmberColors.primary,
                   fontWeight: FontWeight.w700,
@@ -248,7 +248,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'For the Character Creator (this screen):',
+            'Para el creador de personajes (esta pantalla)',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12.5,
@@ -260,10 +260,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 6),
             child: Text(
-              '➤  DeepSeek V4 Pro — by far the best. Other DeepSeek '
-              'family models (V3.2, V3 chat) also work well. Models '
-              'OUTSIDE the DeepSeek family tend to refuse or stumble '
-              'on NSFW card content, even with the addendum below.',
+              'DeepSeek V4 Pro es el modelo recomendado para el creador. Otros modelos de la familia DeepSeek también pueden funcionar.',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12.5,
@@ -273,7 +270,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'For Vision (image analysis when building cards):',
+            'Para visión (análisis de imágenes al crear fichas)',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12.5,
@@ -285,9 +282,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: 6),
             child: Text(
-              '➤  Qwen 3.6 Plus Uncensored — available on Venice and '
-              'NanoGPT. Best results for the clinical character '
-              'descriptions Pyre\'s vision prompt asks for.',
+              'Para visión, Qwen 3.6 Plus Uncensored está disponible en Venice y NanoGPT.',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12.5,
@@ -310,9 +305,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Set these in More → API Connections. The top card '
-                    'lets you override the Creator and Vision providers '
-                    'independently from the main chat provider.',
+                    'Configúralos en Más → Conexiones API. Puedes elegir proveedores independientes para el creador y visión.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 11.5,
@@ -353,7 +346,7 @@ class _YourAdditionsCard extends StatelessWidget {
               children: [
                 const Expanded(
                   child: Text(
-                    'Your additions',
+                    'Tus indicaciones adicionales',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -379,10 +372,7 @@ class _YourAdditionsCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Custom rules appended to the architect\'s prompt. '
-              'Examples: "Always respond in Brazilian Portuguese.", '
-              '"Keep appearances PG-13 unless I say otherwise.", '
-              '"Default scenarios to anime high-school settings."',
+              'Reglas personalizadas que se añaden a las instrucciones del arquitecto. Por ejemplo, el idioma de respuesta o las pautas de estilo.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -398,9 +388,7 @@ class _YourAdditionsCard extends StatelessWidget {
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 hintText:
-                    'Type extra rules / style guidelines / language '
-                    'preferences. Leave blank to run the architect '
-                    'exactly as shipped.',
+                    'Escribe reglas, pautas de estilo o preferencias de idioma. Déjalo vacío para usar las instrucciones base.',
               ),
             ),
           ],
@@ -463,11 +451,10 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
         tilePadding: const EdgeInsets.symmetric(horizontal: 16),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         leading: Icon(Icons.tune, color: EmberColors.primary, size: 20),
-        title: const Text('Generation settings',
+        title: const Text('Ajustes de generación',
             style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(
-          'Sampling knobs for the Creator only (chat, image analysis, '
-          'sheet update). Defaults work for most setups.',
+          'Parámetros de muestreo del creador para chat, análisis de imágenes y actualización de ficha.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         children: [
@@ -478,13 +465,11 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Description size',
+                const Text('Extensión de la descripción',
                     style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(
-                  'How long a Description the Creator writes for characters and '
-                  'personas. A soft target, not a cap — Standard matches Pyre\'s '
-                  'default.',
+                  'Extensión aproximada de las descripciones de personajes y perfiles. Estándar conserva la longitud habitual.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
@@ -494,16 +479,16 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
                     segments: const [
                       ButtonSegment(
                           value: CreatorDescriptionSize.concise,
-                          label: Text('Concise')),
+                          label: Text('Concisa')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.standard,
-                          label: Text('Standard')),
+                          label: Text('Estándar')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.detailed,
-                          label: Text('Detailed')),
+                          label: Text('Detallada')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.veryDetailed,
-                          label: Text('Max')),
+                          label: Text('Máxima')),
                     ],
                     selected: {_draft.creatorDescriptionSize},
                     showSelectedIcon: false,
@@ -528,9 +513,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             ),
           ),
           SliderCard(
-            label: 'Creator max tokens',
+            label: 'Máximo de tokens del creador',
             subtitle:
-                'Cap for all three creator calls. Heavy-reasoning models (DeepSeek V4, R1) burn 3-5k tokens on thinking alone — keep this high so the actual card content has room. Default 12000.',
+                'Límite de las tres llamadas del creador. Los modelos de razonamiento pueden consumir miles de tokens al pensar.',
             value: _draft.creatorMaxTokens.toDouble(),
             min: 1024,
             max: 32768,
@@ -541,9 +526,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — creator chat',
+            label: 'Temperatura · chat del creador',
             subtitle:
-                'Design conversation with the assistant. Default 0.95 = creative; lower for more focused replies.',
+                'Conversación de diseño con el asistente. El valor predeterminado es 0.95. Usa valores menores para respuestas más enfocadas.',
             value: _draft.creatorTemperature,
             min: 0,
             max: 2,
@@ -553,9 +538,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — image analysis',
+            label: 'Temperatura · análisis de imágenes',
             subtitle:
-                'Vision call that describes attached images. Keep low (0.3-0.5) so the model captures what it sees instead of inventing.',
+                'La llamada de visión describe las imágenes adjuntas. Mantén el valor bajo (0.3–0.5) para favorecer la precisión.',
             value: _draft.visionTemperature,
             min: 0,
             max: 1.5,
@@ -565,9 +550,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — sheet update',
+            label: 'Temperatura · actualización de ficha',
             subtitle:
-                'Structured JSON merger that fills the canvas after each turn. Near-zero (0.0-0.3) keeps the output parseable.',
+                'La combinación estructurada en JSON actualiza el lienzo después de cada turno. Los valores cercanos a cero facilitan el análisis.',
             value: _draft.sheetTemperature,
             min: 0,
             max: 1,
@@ -643,7 +628,7 @@ class _ArchitectPresetCard extends StatelessWidget {
                               EmberColors.primary.withValues(alpha: 0.5)),
                     ),
                     child: Text(
-                      'DEFAULT',
+                      'PREDETERMINADO',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 9,
@@ -657,11 +642,7 @@ class _ArchitectPresetCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'The base architect prompts (Character / Scenario / Edit) '
-              'the Creator runs on. The shipped "Pyre Default" is '
-              'read-only — fork it to a custom preset to rewrite the '
-              'base prompts. Your additions above still append on top '
-              'of whichever preset is active.',
+              'Instrucciones base para crear personajes, escenarios y editar fichas. Pyre Default es de solo lectura.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -748,109 +729,61 @@ class _HowItWorksCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const HowItWorksCard(
-      title: 'How the Character Creator works',
-      subtitle: 'What it is, phases, modes, tips, troubleshooting.',
+      title: 'Cómo funciona el creador de personajes',
+      subtitle: 'Qué es, sus fases, modos, consejos y solución de problemas.',
       sections: [
         // 0. Entry-point overview — what the Creator is.
-        HowItWorksSection('What the Character Creator is', [
+        HowItWorksSection('Qué es el creador de personajes', [
           HowItWorksBlock.paragraph(
-              'Open Library tab → tap +. Three ways to build:\n'
-              '  • Build with AI assistant — what this section covers\n'
-              '  • Create from scratch — manual editor, full control\n'
-              '  • Import — PNG / JSON / URL\n\n'
-              'The AI assistant flow is a conversation. You sketch the '
-              'character, the AI asks targeted questions to fill in '
-              'gaps, and when you\'re both happy it writes the full '
-              'card.'),
+              'Abre Biblioteca y pulsa +. Hay tres formas de crear una tarjeta.\n• Crear con el asistente de IA.\n• Crear manualmente con control de todos los campos.\n• Importar PNG, JSON o una URL.\n\nCon la IA puedes describir el personaje y responder preguntas para completar la ficha.'),
         ]),
 
         // 0b. How a session flows (structured build — the old GREETING/
         // BUILD-UP/GENERATE/REFINE phase model + "Generate" button were
         // retired with the deterministic build).
-        HowItWorksSection('How a session flows', [
+        HowItWorksSection('Cómo transcurre una sesión', [
           HowItWorksBlock.paragraph(
-              '1) **Talk it out** — tell the AI the vibe (name, species, '
-              'archetype, "broken princess with a sword", anything). Vague '
-              'is fine; it asks a few targeted questions. The sheet stays '
-              'empty while you chat — nothing is written yet.\n\n'
-              '2) **Build** — when the AI proposes building, or any time '
-              'you\'re ready, say the word (or type /build). It then writes '
-              'the WHOLE card in one go, over a few automatic passes.\n\n'
-              '3) **Review** — the finished card appears field-by-field in '
-              'the canvas. Read it, and tap any field to edit it by hand.\n\n'
-              '4) **Refine or save** — keep chatting to ask for changes '
-              '(the AI edits only what you asked and leaves the rest alone), '
-              'or Save it to your library.'),
+              '1) **Conversar** · describe el nombre, la especie o el arquetipo. La IA hará preguntas y la ficha seguirá vacía mientras conversan.\n\n2) **Crear** · cuando estés listo, indícalo o escribe /build. La IA escribe toda la tarjeta en varias pasadas automáticas.\n\n3) **Revisar** · lee la ficha en el lienzo y pulsa cualquier campo para editarlo.\n\n4) **Afinar o guardar** · pide cambios puntuales o guarda la tarjeta en tu biblioteca.'),
         ]),
 
         // 1. Building modes — what the new-session picker offers.
-        HowItWorksSection('What you can build', [
+        HowItWorksSection('Qué puedes crear', [
           HowItWorksBlock.paragraph(
-              'A new Creator session asks what you\'re making — the choice '
-              'sets which architect runs the show:'),
+              'Al iniciar una sesión eliges qué quieres crear.'),
           HowItWorksBlock.bullet(
-              '**Character** — a single persona for roleplay. '
-              'Name, look, voice, personality, contradictions, '
-              'kinks. The default and most common.'),
+              '**Personaje** · una identidad para juegos de rol, con nombre, aspecto, voz, personalidad y preferencias.'),
           HowItWorksBlock.bullet(
-              '**Scenario** — a setting with a narrator that '
-              'voices NPCs and describes scenes. Use when you\'re '
-              'building a world or hub ("haunted mansion", '
-              '"supernatural school", "free-use city"), not a '
-              'single character.'),
+              '**Escenario** · un entorno con narrador que da voz a personajes secundarios y describe escenas. Úsalo para crear mundos o lugares.'),
           HowItWorksBlock.bullet(
-              '**Lorebooks** aren\'t a starting choice here anymore — create '
-              'them from the Lorebooks section of your library (Create → '
-              'Build with AI). Character sessions can still draft lorebook '
-              'entries for the card as you go.'),
+              'Los **libros de conocimientos** se crean desde su sección de la biblioteca. Durante la creación de personajes también puedes preparar entradas.'),
           HowItWorksBlock.paragraph(
-              '**Edit with AI** isn\'t a starting choice — it\'s how you '
-              'open an EXISTING character or persona back into the Creator '
-              '(from its "Edit with AI" action). It loads the card on the '
-              'sheet and every message becomes a partial edit ("make her '
-              'younger", "tone down the NSFW tags"), touching only what you '
-              'asked. It works on cards built ANYWHERE (SillyTavern W++, '
-              'Chub prose, JanitorAI XML) and preserves the original '
-              'format unless you ask it to change.'),
+              '**Editar con IA** abre un personaje o perfil existente. Cada mensaje solicita un cambio parcial y conserva el formato original de la tarjeta salvo que pidas cambiarlo. Funciona con formatos de SillyTavern, Chub y JanitorAI.'),
         ]),
 
         // Wave CY.18.101: guided flow removed — single freeform flow.
-        HowItWorksSection('How the build runs', [
+        HowItWorksSection('Cómo se crea la ficha', [
           HowItWorksBlock.paragraph(
-              'When you say to build, the architect writes the whole sheet '
-              'over a few automatic passes (you\'ll see a "pass X of N" '
-              'counter) — you don\'t confirm anything along the way. It '
-              'usually takes a few minutes depending on your provider, and '
-              'Pyre keeps generating in the background if you minimise the '
-              'app.'),
+              'El arquitecto escribe la ficha en varias pasadas automáticas. Verás el contador de progreso y no tendrás que confirmar cada paso. Puede tardar unos minutos según el proveedor y continuar en segundo plano al minimizar la aplicación.'),
         ]),
 
         // 3. What gets built. (Wave CY.18.112: de-jargoned — the
         // user-facing help no longer exposes the internal "block"
         // scaffolding; it just describes the card's contents.)
-        HowItWorksSection('What gets built', [
+        HowItWorksSection('Contenido de la ficha', [
           HowItWorksBlock.paragraph(
-              'You don\'t drive any of this — the architect fills the '
-              'whole card for you in order, saving the wrap-up '
-              '(tagline, creator notes, tags) for last so it can '
-              'reference everything that came before. A character '
-              'card covers:'),
+              'El arquitecto completa la tarjeta en orden y deja el resumen final, las notas y las etiquetas para el final. Una tarjeta de personaje incluye lo siguiente.'),
           HowItWorksBlock.bullet(
-              'Appearance — look, build, distinctive features'),
-          HowItWorksBlock.bullet('Personality & psychology'),
-          HowItWorksBlock.bullet('Abilities, lore & world'),
+              'Apariencia · aspecto, constitución y rasgos distintivos'),
+          HowItWorksBlock.bullet('Personalidad y psicología'),
+          HowItWorksBlock.bullet('Habilidades, conocimientos y mundo'),
           HowItWorksBlock.bullet(
-              'The opening — scenario, first message & examples'),
+              'Inicio · escenario, primer mensaje y ejemplos'),
           HowItWorksBlock.bullet(
-              'Tagline, creator notes & tags (the wrap-up)'),
+              'Frase breve, notas del creador y etiquetas'),
           HowItWorksBlock.paragraph(
-              'A scenario card covers the same ground re-aimed at a '
-              'setting: the world and its rules, the cast (NPCs), the '
-              'opening scene, and the same wrap-up.'),
+              'Una tarjeta de escenario se centra en el mundo, sus reglas, los personajes secundarios, la escena inicial y las notas finales.'),
           HowItWorksBlock.paragraph(
-              'The automatic build doesn\'t write alternate greetings — '
-              'you can add those by hand in the editor after saving '
-              '(Advanced → Alternate greetings).'),
+              'La creación automática no escribe saludos alternativos. Añádelos después de guardar en Avanzado → Saludos alternativos.'),
         ]),
 
         // 4. Your additions reach the architect.
@@ -859,188 +792,89 @@ class _HowItWorksCard extends StatelessWidget {
         // context" but Wave CY.18.36 demoted it to pure personal
         // bio on the Profile screen. The architect now ONLY sees
         // Your additions — keeping the help text in sync.
-        HowItWorksSection('Your additions', [
+        HowItWorksSection('Tus indicaciones adicionales', [
           HowItWorksBlock.paragraph(
-              'The text box higher up on this screen is appended to '
-              'every Creator session\'s system prompt as hard '
-              'rules.'),
+              'El texto de la parte superior se añade como reglas obligatorias a las instrucciones de cada sesión.'),
           HowItWorksBlock.bullet(
-              'Custom architect behaviour you want enforced — '
-              '"always respond in Brazilian Portuguese", "keep '
-              'appearances PG-13 unless I say otherwise", "default '
-              'scenarios to anime high-school". These override the '
-              'architect\'s defaults.'),
+              'Puedes indicar reglas de estilo o comportamiento, por ejemplo, el idioma de respuesta o el tipo de escenario. Estas reglas sustituyen los valores predeterminados del arquitecto.'),
           HowItWorksBlock.bullet(
-              'Leave it empty and the base prompt runs unchanged.'),
+              'Si lo dejas vacío, las instrucciones base no cambian.'),
           HowItWorksBlock.paragraph(
-              'Your Profile "About Me" is NOT sent to the architect '
-              '— it\'s a local bio on the Profile screen, not a '
-              'context input.'),
+              'La sección Acerca de mí de tu perfil no se envía al arquitecto. Es una biografía local.'),
         ]),
 
         // 5. Attach buttons.
-        HowItWorksSection('Attach buttons', [
+        HowItWorksSection('Botones para adjuntar', [
           HowItWorksBlock.paragraph(
-              'In the input bar you have three icons before the text '
-              'field:'),
+              'En la barra de entrada hay tres iconos antes del campo de texto.'),
           HowItWorksBlock.bullet(
-              '**Image** — pick a reference picture. The vision '
-              'model describes what the character (or characters, '
-              'or setting) looks like in clinical detail, then the '
-              'architect uses that profile as authoritative context. '
-              'Requires a vision-capable provider — Qwen 3.6 Plus '
-              'Uncensored on Venice or NanoGPT is the pick.'),
+              '**Imagen** · elige una referencia. El modelo de visión describe el personaje o escenario y el arquitecto utiliza esa descripción como contexto. Necesitas un proveedor con visión.'),
           HowItWorksBlock.bullet(
-              '**Character card** — pick a chara_card_v2 PNG or '
-              'JSON. The full metadata is injected into the '
-              'conversation so you can edit an existing card or use '
-              'it as a reference ("make me a card like this one but '
-              'darker").'),
+              '**Tarjeta de personaje** · elige un PNG o JSON chara_card_v2. Sus metadatos se incorporan a la conversación para editarla o usarla como referencia.'),
           HowItWorksBlock.bullet(
-              '**Document** — pick a TXT, MD, or PDF. The full '
-              'text is injected (no truncation). Useful for world '
-              'lore, background docs, "here\'s the setting, build me '
-              'an NPC that fits". PDFs that are scanned images '
-              'won\'t work — no OCR yet.'),
+              '**Documento** · elige un TXT, MD o PDF. Se incorpora todo el texto. Los PDF escaneados requieren reconocimiento de texto, que aún no está disponible.'),
         ]),
 
         // 6. After the card is built.
-        HowItWorksSection('After the card is built', [
+        HowItWorksSection('Después de crear la tarjeta', [
           HowItWorksBlock.paragraph(
-              'Once the wrap-up lands, the card is shippable. '
-              'A few things you can do at this point:'),
+              'Cuando termine la ficha podrás realizar las siguientes acciones.'),
           HowItWorksBlock.bullet(
-              '**Save card** — commits to your Characters '
-              'library. Default avatar is the reference image you '
-              'attached (or a placeholder). After saving, the '
-              'screen offers to start a chat with the new card.'),
+              '**Guardar tarjeta** · guárdala en la biblioteca de personajes. El avatar predeterminado será la imagen de referencia o un marcador. Después podrás iniciar un chat.'),
           HowItWorksBlock.bullet(
-              '**Ask for an image prompt** — "give me an image '
-              'prompt" / "avatar prompt" produces TWO formats in '
-              'one go: natural-language flow (for GPT Image, '
-              'Midjourney, Flux) and danbooru tags (for SDXL / Pony '
-              '/ Illustrious). Recommended dimensions: 768×1280 '
-              'portrait.'),
+              '**Pedir una instrucción para imágenes** · se generan texto natural para GPT Image, Midjourney o Flux y etiquetas Danbooru para SDXL, Pony o Illustrious. Tamaño vertical recomendado de 768 × 1280.'),
           HowItWorksBlock.bullet(
-              '**Add alternate greetings by hand** — the build '
-              'doesn\'t write these, but you can add as many as you '
-              'like in the editor (Advanced → Alternate greetings) '
-              'after saving. Mix POVs, times of day, tones — '
-              'each greeting is its own opening.'),
+              '**Añadir saludos alternativos** · después de guardar, agrégalos en Avanzado → Saludos alternativos. Cada saludo puede tener una perspectiva, hora o tono diferentes.'),
           HowItWorksBlock.bullet(
-              '**Continue refining via chat** — any message '
-              'after the wrap-up is interpreted as a partial edit. '
-              'Same shape as Edit-with-AI mode.'),
+              '**Seguir editando por chat** · los mensajes posteriores se interpretan como cambios parciales, igual que en Editar con IA.'),
         ]),
 
         // 7. Background generation.
-        HowItWorksSection('Background generation', [
+        HowItWorksSection('Generación en segundo plano', [
           HowItWorksBlock.paragraph(
-              'A full build usually takes a few minutes; each pass can '
-              'be 30–90 seconds. Pyre uses a foreground '
-              'service so generation continues when you minimise '
-              'the app or screen-off — just don\'t kill the '
-              'process. A persistent notification appears while '
-              'generation is active.'),
+              'La creación completa suele tardar unos minutos. Cada pasada puede tomar de 30 a 90 segundos. Un servicio en primer plano mantiene la generación al minimizar la aplicación o apagar la pantalla. Aparece una notificación mientras está activa.'),
           HowItWorksBlock.bullet(
-              'Hit **Stop** on the streaming assistant message '
-              'any time to cancel mid-generation. It does '
-              'NOT auto-resume — you\'re in control of when to '
-              'continue.'),
+              'Pulsa **Detener** en el mensaje del asistente para cancelar. La generación no se reanuda automáticamente.'),
           HowItWorksBlock.bullet(
-              'Hit **Retry** on the last assistant message to '
-              'regenerate the most recent section. The pre-turn '
-              'canvas snapshot restores so retry starts from a '
-              'clean state — no leftover partial fields.'),
+              'Pulsa **Reintentar** en el último mensaje del asistente para regenerar la sección reciente. Se restaura el lienzo anterior al turno.'),
         ]),
 
         // 8. Tips.
-        HowItWorksSection('Tips that actually help', [
+        HowItWorksSection('Consejos útiles', [
           HowItWorksBlock.bullet(
-              'Start with a vibe, not a checklist. "broken '
-              'princess, cold on the outside, soft underneath" '
-              'gives the architect more to work with than '
-              '"name: X, age: 18, hair: blonde".'),
+              'Empieza con una idea general. Una descripción como «princesa rota, fría por fuera y sensible por dentro» ofrece contexto al arquitecto.'),
           HowItWorksBlock.bullet(
-              'If you have a reference image, attach it FIRST — '
-              'before talking. The vision profile becomes context '
-              'for every later question.'),
+              'Si tienes una imagen de referencia, adjúntala primero. Su descripción servirá de contexto en las preguntas posteriores.'),
           HowItWorksBlock.bullet(
-              'When refining, be specific. "Change her age to '
-              '22" works. "Make her older" makes the model guess.'),
+              'Al pedir cambios, sé específico. «Cambia su edad a 22» ofrece más precisión que «hazla mayor».'),
           HowItWorksBlock.bullet(
-              'If the assistant tries to be vanilla or dodges '
-              'NSFW requests, your provider has refusal patterns. '
-              'The model matters more than the prompt — see the '
-              'recommendations at the top of this screen. DeepSeek '
-              'family models just write what you ask.'),
+              'Si el asistente evita ciertas solicitudes, revisa las limitaciones del modelo o proveedor y las recomendaciones de esta pantalla.'),
           HowItWorksBlock.bullet(
-              'Magic phrases in Freeform mode work in any '
-              'language. "faz a ficha", "build it", "vai", "go", '
-              '"作って" — the architect detects build intent '
-              'semantically, not from a phrase list.'),
+              'El modo libre reconoce la intención de crear en cualquier idioma. Puedes indicar cuándo generar la ficha o escribir /build.'),
         ]),
 
         // 9. NSFW reality.
-        HowItWorksSection('Honest section', [
+        HowItWorksSection('Notas sobre los modelos', [
           HowItWorksBlock.paragraph(
-              'Most people building cards in tools like this are '
-              'doing roleplay that\'s adult, often explicit, often '
-              'weird. That\'s fine — Pyre is built for that. The '
-              'model you pick matters more than the prompt you '
-              'write. Big-name commercial models (Claude, GPT) '
-              'will dance around NSFW no matter how clever your '
-              'prompt; open-weight models and uncensored hosts '
-              '(DeepSeek direct, Venice, NanoGPT, Soji, '
-              'Featherless, Arli, Infermatic) just write what you '
-              'ask. Pyre doesn\'t take a side here — your '
-              'providers, your choice, your tokens.'),
+              'La calidad y las restricciones de las respuestas dependen del modelo elegido. Tú decides qué proveedor usar.'),
         ]),
 
         // 10. Troubleshooting.
-        HowItWorksSection('Troubleshooting', [
+        HowItWorksSection('Solución de problemas', [
           HowItWorksBlock.bullet(
-              '**"No provider configured"** — Open More → API '
-              'Connections and add a provider. Use the override '
-              'card at the top to set a separate Creator and '
-              'Vision provider if needed.'),
+              '**«No hay proveedor configurado»** · abre Más → Conexiones API y añade uno. Puedes asignar proveedores distintos al creador y a visión.'),
           HowItWorksBlock.bullet(
-              '**"Image analysis failed"** — your active '
-              'provider doesn\'t support vision. Set a vision-'
-              'specific provider (Qwen 3.6 Plus Uncensored on '
-              'Venice or NanoGPT).'),
+              '**«Falló el análisis de imagen»** · comprueba que el proveedor de visión admita imágenes.'),
           HowItWorksBlock.bullet(
-              '**"The architect claimed a section was done '
-              'but never wrote the structured card data"** — '
-              'your model is ignoring structured-output discipline. '
-              'Switch to a DeepSeek-family model. Pyre will '
-              'auto-retry up to 3 times before surfacing this '
-              'warning.'),
+              '**«El arquitecto indicó que terminó, pero no escribió los datos estructurados»** · prueba otro modelo que siga mejor las instrucciones. Pyre reintenta hasta tres veces.'),
           HowItWorksBlock.bullet(
-              '**Card seems lobotomised after a small edit** — '
-              'your model probably ignored the "preserve every '
-              'field" rule and rewrote everything. Same fix: '
-              'switch to a model that follows instructions better.'),
+              '**«La tarjeta cambió demasiado tras una edición»** · el modelo puede haber ignorado la instrucción de conservar los campos. Prueba otro modelo.'),
           HowItWorksBlock.bullet(
-              '**Generating takes forever / hangs silently** — '
-              'long card outputs can hit 4–8k tokens. Increase '
-              '"Creator max tokens" in the Generation settings '
-              'section above. Also check the persistent '
-              'notification — if it disappeared, the OS killed the '
-              'foreground service and you\'ll need to restart the '
-              'generation.'),
+              '**«La generación tarda demasiado»** · aumenta el máximo de tokens del creador y comprueba que la notificación del servicio siga activa.'),
           HowItWorksBlock.bullet(
-              '**Imported card got reformatted unexpectedly** — '
-              'this should NOT happen in Edit-with-AI mode. The '
-              'edit architect explicitly preserves W++ / prose / '
-              'XML / labeled-line conventions in place. If your '
-              'model normalised the format anyway, it\'s ignoring '
-              'the prompt — try a different DeepSeek model.'),
+              '**«La tarjeta importada cambió de formato»** · Editar con IA debe conservar el formato W++, prosa, XML o líneas etiquetadas. Prueba otro modelo si el cambio persiste.'),
           HowItWorksBlock.bullet(
-              '**A field already filled but the architect '
-              're-fills it** — confused model loop. Hit Retry once; '
-              'if it persists, tell it explicitly to move on to '
-              'what\'s still missing.'),
+              '**«El arquitecto repite un campo completo»** · pulsa Reintentar una vez. Si persiste, indícale que continúe con los campos pendientes.'),
         ]),
       ],
     );

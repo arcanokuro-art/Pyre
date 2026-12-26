@@ -95,9 +95,9 @@ class _CreatorSessionState extends State<CreatorSession> {
             onPressed: () => _set('lorebooks', ids.where((x) => x != id).toList()))),
       TextButton(onPressed: () async {
         final choice = await showDialog<String>(context: context, builder: (context) => AlertDialog(
-          title: const Text('Vincular lorebook'),
+          title: const Text('Vincular libro de conocimientos'),
           content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-            if (widget.lorebooks.isEmpty) const Text('No hay lorebooks disponibles.'),
+            if (widget.lorebooks.isEmpty) const Text('No hay libros de conocimientos disponibles.'),
             for (final book in widget.lorebooks.entries)
               if (!ids.contains(book.key))
                 ListTile(title: Text(book.value), onTap: () => Navigator.pop(context, book.key)),
@@ -105,7 +105,7 @@ class _CreatorSessionState extends State<CreatorSession> {
           actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar'))],
         ));
         if (choice != null && mounted) _set('lorebooks', [...ids, choice]);
-      }, child: const Text('Vincular lorebook')),
+      }, child: const Text('Vincular libro de conocimientos')),
     ]);
   }
 
@@ -147,7 +147,7 @@ class _CreatorSessionState extends State<CreatorSession> {
         references: widget.references, onChanged: (value) => _fields = value,
         header: ExpansionTile(title: const Text('Avatar y galería'), children: [_media()]),
         footer: _user ? Column(children: [
-          ExpansionTile(title: const Text('Lorebooks'), children: [_lorebooks()]),
+          ExpansionTile(title: const Text('Libros de conocimientos'), children: [_lorebooks()]),
           CheckboxListTile(title: const Text('Persona predeterminada'),
             value: _metadata['predeterminada'] == true,
             onChanged: (value) => _set('predeterminada', value ?? false)),

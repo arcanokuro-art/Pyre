@@ -32,16 +32,16 @@ class RegexRulesScreen extends StatelessWidget {
         store.regexRules.where((r) => !r.deleted).toList(growable: false));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Regex (find/replace)'),
+        title: const Text('Expresiones regulares (buscar / reemplazar)'),
         actions: [
           IconButton(
             icon: const Icon(Icons.file_upload_outlined),
-            tooltip: 'Import from SillyTavern…',
+            tooltip: 'Importar desde SillyTavern…',
             onPressed: () => _importStRegexFile(context),
           ),
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New rule',
+            tooltip: 'Nueva regla',
             onPressed: () => _openEditor(context, null),
           ),
         ],
@@ -54,39 +54,30 @@ class RegexRulesScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         children: [
           const HowItWorksCard(
-            title: 'How regex rules work',
-            subtitle: 'On-the-fly find/replace, non-destructive.',
+            title: 'Cómo funcionan las reglas de expresiones regulares',
+            subtitle: 'Búsqueda y reemplazo al instante, sin modificar el original.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'A **regex rule** is a find/replace that rewrites chat '
-                    'text on the fly — strip a model\'s quirk, reformat '
-                    'names, hide tokens, or clean up stray markup.'),
+                    'Una **regla de expresión regular** busca y reemplaza texto del chat al instante. Sirve para quitar peculiaridades del modelo o cambiar el formato.'),
               ]),
-              HowItWorksSection('Where it applies', [
+              HowItWorksSection('Dónde se aplica', [
                 HowItWorksBlock.bullet(
-                    '**Displayed text** — transforms only the chat bubble '
-                    'you see.'),
+                    '**Texto mostrado** · transforma solo la burbuja que ves.'),
                 HowItWorksBlock.bullet(
-                    '**Prompt sent to the model** — transforms the history '
-                    'in-flight before it\'s sent.'),
+                    '**Instrucción enviada al modelo** · transforma el historial antes de enviarlo.'),
                 HowItWorksBlock.bullet(
-                    'A rule can target **user input**, **AI output**, or '
-                    'both. Pick the streams and stages in the editor.'),
+                    'Una regla puede afectar la **entrada del usuario**, la **salida de IA** o ambas. Elige los flujos y las etapas en el editor.'),
               ]),
-              HowItWorksSection('Non-destructive', [
+              HowItWorksSection('Sin modificar el original', [
                 HowItWorksBlock.paragraph(
-                    'Your stored messages are **never changed**. Toggling a '
-                    'rule off — or deleting it — instantly reverts to the '
-                    'original text. It\'s always safe to experiment.'),
+                    'Tus mensajes guardados **nunca cambian**. Al desactivar o eliminar una regla se recupera el texto original al instante.'),
               ]),
-              HowItWorksSection('Building & importing', [
+              HowItWorksSection('Crear e importar', [
                 HowItWorksBlock.bullet(
-                    'Tap **+** to write a rule, with a **live test box** so '
-                    'you see the effect as you type.'),
+                    'Pulsa **+** para escribir una regla y ver su efecto mientras escribes.'),
                 HowItWorksBlock.bullet(
-                    '**Import SillyTavern regex** scripts with the upload '
-                    'button.'),
+                    '**Importa reglas de SillyTavern** con el botón de carga.'),
               ]),
             ],
           ),
@@ -95,7 +86,7 @@ class RegexRulesScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 4, vertical: 16),
               child: Text(
-                'No regex rules yet. Tap + to create one.',
+                'Aún no hay reglas. Pulsa + para crear una.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: EmberColors.textDim, fontSize: 13),
               ),
@@ -163,11 +154,9 @@ class RegexRulesScreen extends StatelessWidget {
                               } else if (choice == 'delete') {
                                 final ok = await confirmDelete(
                                   context,
-                                  title: 'Delete rule?',
+                                  title: '¿Eliminar la regla?',
                                   message:
-                                      'Remove "${r.name}"? This only deletes '
-                                      'the rule — your messages are '
-                                      'untouched.',
+                                      '¿Quitar "${r.name}"? Solo se elimina la regla. Tus mensajes no cambian.',
                                 );
                                 if (ok && context.mounted) {
                                   context
@@ -178,9 +167,9 @@ class RegexRulesScreen extends StatelessWidget {
                             },
                             itemBuilder: (_) => const [
                               PopupMenuItem(
-                                  value: 'edit', child: Text('Edit')),
+                                  value: 'edit', child: Text('Editar')),
                               PopupMenuItem(
-                                  value: 'delete', child: Text('Delete')),
+                                  value: 'delete', child: Text('Eliminar')),
                             ],
                           ),
                         ],
@@ -198,7 +187,7 @@ class RegexRulesScreen extends StatelessWidget {
   static String _subtitleFor(RegexRule r) {
     final streamBits = <String>[];
     if (r.streams.contains(RegexStream.userInput)) streamBits.add('User');
-    if (r.streams.contains(RegexStream.aiOutput)) streamBits.add('AI');
+    if (r.streams.contains(RegexStream.aiOutput)) streamBits.add('IA');
     final stageBits = <String>[];
     if (r.affectsDisplay) stageBits.add('display');
     if (r.affectsPrompt) stageBits.add('prompt');
@@ -226,7 +215,7 @@ class RegexRulesScreen extends StatelessWidget {
       final bytes = result.files.first.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not read the file.')),
+          const SnackBar(content: Text('No se pudo leer el archivo.')),
         );
         return;
       }
@@ -234,15 +223,14 @@ class RegexRulesScreen extends StatelessWidget {
       try {
         root = jsonDecode(utf8.decode(bytes));
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text('Invalid JSON: $e')));
+        messenger.showSnackBar(SnackBar(content: Text('JSON no válido: $e')));
         return;
       }
       final parsed = parseStRegexScripts(root);
       if (parsed.isEmpty) {
         messenger.showSnackBar(const SnackBar(
             content: Text(
-                'No SillyTavern regex scripts found in that file (expected a '
-                'script object, an array of scripts, or {regexScripts: […]}).')));
+                'No se encontraron reglas de SillyTavern en el archivo. Se esperaba un objeto, una lista de reglas o {regexScripts: […]}.')));
         return;
       }
       // 2026-07-03 review: skip equivalents (re-importing a file used to
@@ -276,7 +264,7 @@ class RegexRulesScreen extends StatelessWidget {
       ];
       messenger.showSnackBar(SnackBar(content: Text('${parts.join(' · ')}.')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Import failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al importar: $e')));
     }
   }
 }
@@ -323,7 +311,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     _replace = TextEditingController(text: r?.replacement ?? '');
     _trim = TextEditingController(text: (r?.trimStrings ?? const []).join('\n'));
     _sample = TextEditingController(
-        text: 'The quick brown fox jumps over the lazy dog.');
+        text: 'El veloz murciélago hindú comía feliz cardillo y kiwi.');
     _userInput = r?.streams.contains(RegexStream.userInput) ?? true;
     _aiOutput = r?.streams.contains(RegexStream.aiOutput) ?? true;
     _affectsDisplay = r?.affectsDisplay ?? true;
@@ -399,14 +387,13 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     if (lit.pattern.isEmpty) {
       messenger.showSnackBar(const SnackBar(
           content:
-              Text('Add a Find pattern first — an empty rule never fires.')));
+              Text('Añade primero un patrón de búsqueda. Una regla vacía nunca se activa.')));
       return;
     }
     if (!regexPatternIsValid(lit.pattern, lit.flags)) {
       messenger.showSnackBar(const SnackBar(
           content: Text(
-              'Fix the Find pattern — it isn\'t a valid regex, so the rule '
-              'would never fire.')));
+              'Corrige el patrón de búsqueda. La expresión regular no es válida y la regla no se activará.')));
       return;
     }
     // 2026-07-13 (audit round 19, ReDoS): probe the pattern in a killable
@@ -416,8 +403,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     if (!await regexPatternIsSafe(lit.pattern, lit.flags)) {
       messenger.showSnackBar(const SnackBar(
           content: Text(
-              'This pattern can freeze the app (catastrophic backtracking). '
-              'Simplify it — avoid nested quantifiers like (a+)+.')));
+              'Este patrón puede bloquear la aplicación por retroceso excesivo. Simplifícalo y evita cuantificadores anidados como (a+)+.')));
       return;
     }
     if (!mounted) return;
@@ -482,7 +468,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
         actions: [
           TextButton(
             onPressed: _save,
-            child: const Text('Save'),
+            child: const Text('Guardar'),
           ),
         ],
       ),
@@ -492,18 +478,16 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
           TextField(
             controller: _name,
             decoration: const InputDecoration(
-              labelText: 'Name',
-              hintText: 'e.g. Strip stage directions',
+              labelText: 'Nombre',
+              hintText: 'Por ejemplo, quitar acotaciones',
             ),
           ),
           const SizedBox(height: 14),
           TextField(
             controller: _find,
             decoration: InputDecoration(
-              labelText: 'Find',
-              helperText: 'A regex. Accepts /pattern/flags or a raw pattern. '
-                  'Flags: i (ignore case), g (replace all), m (multiline), '
-                  's (dot matches newline).',
+              labelText: 'Buscar',
+              helperText: 'Expresión regular. Admite /patrón/indicadores o un patrón directo. Indicadores: i (ignorar mayúsculas), g (reemplazar todo), m (multilínea), s (punto incluye saltos de línea).',
               helperMaxLines: 3,
               errorText: _findErrorText(),
             ),
@@ -514,9 +498,8 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
           TextField(
             controller: _replace,
             decoration: const InputDecoration(
-              labelText: 'Replace',
-              helperText: 'Use \$1..\$9 for capture groups and {{match}} for '
-                  'the whole match.',
+              labelText: 'Reemplazar',
+              helperText: 'Usa \$1..\$9 para grupos de captura y {{match}} para la coincidencia completa.',
               helperMaxLines: 2,
             ),
             style: const TextStyle(fontFamily: 'monospace'),
@@ -526,15 +509,14 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
           TextField(
             controller: _trim,
             decoration: const InputDecoration(
-              labelText: 'Trim strings (optional)',
-              helperText: 'One per line. These substrings are stripped from the '
-                  'matched text wherever {{match}} is used.',
+              labelText: 'Recortar cadenas (opcional)',
+              helperText: 'Una cadena por línea. Se eliminan del texto coincidente donde se usa {{match}}.',
               helperMaxLines: 2,
             ),
             maxLines: null,
           ),
           const SizedBox(height: 18),
-          Text('Applies to',
+          Text('Se aplica a',
               style: TextStyle(
                   fontWeight: FontWeight.w600, color: EmberColors.textHigh)),
           CheckboxListTile(
@@ -543,7 +525,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _userInput,
             onChanged: (v) => setState(() => _userInput = v ?? false),
-            title: const Text('User input (your / persona turns)'),
+            title: const Text('Entrada del usuario (turnos del perfil)'),
           ),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
@@ -551,7 +533,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
             controlAffinity: ListTileControlAffinity.leading,
             value: _aiOutput,
             onChanged: (v) => setState(() => _aiOutput = v ?? false),
-            title: const Text('AI output (character turns)'),
+            title: const Text('Salida de IA (turnos del personaje)'),
           ),
           const SizedBox(height: 8),
           SwitchListTile(
@@ -559,30 +541,30 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
             dense: true,
             value: _affectsDisplay,
             onChanged: (v) => setState(() => _affectsDisplay = v),
-            title: const Text('Apply to displayed text'),
-            subtitle: const Text('Transforms the chat bubble (storage untouched).'),
+            title: const Text('Aplicar al texto mostrado'),
+            subtitle: const Text('Transforma la burbuja del chat sin modificar el almacenamiento.'),
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             dense: true,
             value: _affectsPrompt,
             onChanged: (v) => setState(() => _affectsPrompt = v),
-            title: const Text('Apply to prompt sent to model'),
+            title: const Text('Aplicar al mensaje enviado al modelo'),
             subtitle:
-                const Text('Transforms history in-flight (storage untouched).'),
+                const Text('Transforma el historial enviado sin modificar el almacenamiento.'),
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             dense: true,
             value: _enabled,
             onChanged: (v) => setState(() => _enabled = v),
-            title: const Text('Enabled'),
+            title: const Text('Activado'),
           ),
           Divider(height: 32, color: EmberColors.stroke),
           // ── Live test box ─────────────────────────────────────────────
           Row(
             children: [
-              Text('Test',
+              Text('Probar',
                   style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: EmberColors.textHigh)),
@@ -590,9 +572,9 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
               SegmentedButton<RegexStream>(
                 segments: const [
                   ButtonSegment(
-                      value: RegexStream.userInput, label: Text('User')),
+                      value: RegexStream.userInput, label: Text('Usuario')),
                   ButtonSegment(
-                      value: RegexStream.aiOutput, label: Text('AI')),
+                      value: RegexStream.aiOutput, label: Text('IA')),
                 ],
                 selected: {_testStream},
                 onSelectionChanged: (s) =>
@@ -605,13 +587,13 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
           TextField(
             controller: _sample,
             decoration: const InputDecoration(
-              labelText: 'Sample text',
+              labelText: 'Texto de muestra',
               border: OutlineInputBorder(),
             ),
             maxLines: null,
           ),
           const SizedBox(height: 10),
-          Text('Result',
+          Text('Resultado',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12)),
           const SizedBox(height: 4),
           Container(
@@ -629,9 +611,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'The result previews the DISPLAY transform for the selected stream. '
-            'It applies regardless of the toggles above so you can see the '
-            'pattern work.',
+            'El resultado muestra la transformación del texto visible para el flujo elegido. Se aplica independientemente de las opciones anteriores.',
             style: TextStyle(color: EmberColors.textDim, fontSize: 11),
           ),
         ],

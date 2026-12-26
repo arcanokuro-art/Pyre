@@ -31,7 +31,7 @@ Future<void> saveImageBytesToExports(
       // old data-URL→clipboard fallback (which couldn't actually save a file).
       downloadBytesToBrowser(bytes, filename, 'image/png');
       messenger.showSnackBar(
-        SnackBar(content: Text('Downloading $filename')),
+        SnackBar(content: Text('Descargando $filename')),
       );
       return;
     }
@@ -46,9 +46,9 @@ Future<void> saveImageBytesToExports(
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Saved — ${file.uri.pathSegments.last}'),
+        content: Text('Guardado · ${file.uri.pathSegments.last}'),
         action: SnackBarAction(
-          label: 'Share',
+          label: 'Compartir',
           onPressed: () async {
             try {
               await Share.shareXFiles(
@@ -57,7 +57,7 @@ Future<void> saveImageBytesToExports(
               );
             } catch (e) {
               messenger.showSnackBar(
-                SnackBar(content: Text('Share failed: $e')),
+                SnackBar(content: Text('Error al compartir: $e')),
               );
             }
           },
@@ -67,7 +67,7 @@ Future<void> saveImageBytesToExports(
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Save failed: $e')),
+      SnackBar(content: Text('Error al guardar: $e')),
     );
   }
 }

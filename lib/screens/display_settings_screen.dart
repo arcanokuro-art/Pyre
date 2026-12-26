@@ -53,14 +53,11 @@ class WideLayoutCard extends StatelessWidget {
         value: store.uiPrefs.desktopWideLayout,
         onChanged: store.setDesktopWideLayout,
         title: const Text(
-          'Wide desktop layout',
+          'Diseño de escritorio ancho',
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          'Off: same mobile layout, centered in a narrow column '
-          '(phone-in-a-window).\n'
-          'On: side rail + wider content. Recommended for larger '
-          'windows.',
+          'Desactivado: diseño móvil en una columna centrada. Activado: navegación lateral y contenido más ancho, útil en ventanas grandes.',
           style: TextStyle(
             color: EmberColors.textMid,
             fontSize: 12,
@@ -111,7 +108,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
               children: [
                 const Expanded(
                   child: Text(
-                    'App text size',
+                    'Tamaño del texto',
                     style: TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w600),
                   ),
@@ -135,7 +132,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    child: const Text('Reset'),
+                    child: const Text('Restablecer'),
                   )
                 else
                   const SizedBox(width: 8),
@@ -144,8 +141,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
             Padding(
               padding: EdgeInsets.only(top: 2, bottom: 2),
               child: Text(
-                'Make all text in the app larger or smaller. '
-                'This adds to your device font-size setting.',
+                'Aumenta o reduce todo el texto de la aplicación junto con el ajuste de fuente del dispositivo.',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 12,

@@ -112,7 +112,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     try {
       final uri = Uri.parse(url);
       if (uri.scheme != 'pyre' || uri.host != 'pair') {
-        _snack('QR is not a Pyre pairing code.');
+        _snack('El QR no es un código de vinculación de Pyre.');
         return;
       }
       final host = uri.queryParameters['host'];
@@ -147,11 +147,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
   Future<void> _disconnect() async {
     final ok = await confirmDelete(
       context,
-      title: 'Disconnect from PC?',
+      title: '¿Desconectar de la PC?',
       message:
-          'You can re-pair anytime by scanning a fresh QR from the PC. '
-          'The PC will keep this device in its registry until you revoke '
-          'it from the desktop Network screen.',
+          'Puedes volver a vincularte escaneando un QR nuevo de la PC. El dispositivo permanecerá registrado hasta que lo revoques desde la pantalla Red de la computadora.',
       confirmLabel: 'Disconnect',
     );
     if (!ok) return;
@@ -181,7 +179,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     }
     if (!mounted) return;
     if (diff == null) {
-      _snack('Could not check — is the PC reachable and the server on?');
+      _snack('No se pudo comprobar. ¿Está accesible la PC y activo el servidor?');
       return;
     }
     await showDialog<void>(
@@ -197,7 +195,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     // store.uiPrefs.syncProviderKeys and rebuilds when it flips.
     final store = context.watch<AppStore>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Connect to LAN')),
+      appBar: AppBar(title: const Text('Conectar a la red local')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
@@ -246,7 +244,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       const Padding(
         padding: EdgeInsets.symmetric(vertical: 12),
         child: Text(
-          'Not connected to a Pyre server.',
+          'Sin conexión a un servidor Pyre.',
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
@@ -254,9 +252,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
         Card(
           child: ListTile(
             leading: const Icon(Icons.qr_code_scanner),
-            title: const Text('Scan QR from PC'),
+            title: const Text('Escanear QR de la PC'),
             subtitle: const Text(
-                'Open the desktop\'s Network → Pair new device → point your camera at the QR.'),
+                'En la PC abre Red → Vincular dispositivo nuevo y apunta la cámara al QR.'),
             onTap: _openScanner,
           ),
         ),
@@ -264,9 +262,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       Card(
         child: ListTile(
           leading: const Icon(Icons.keyboard_alt_outlined),
-          title: const Text('Enter manually'),
+          title: const Text('Introducir manualmente'),
           subtitle: const Text(
-              'Type host / port / token shown below the QR on the PC.'),
+              'Escribe el servidor, puerto y token que aparecen bajo el QR de la PC.'),
           onTap: _openManual,
         ),
       ),
@@ -293,7 +291,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 Row(
                   children: [
                     const Text(
-                      'Sync',
+                      'Sincronización',
                       style: TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w600),
                     ),
@@ -304,9 +302,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 const SizedBox(height: 10),
                 // Plain-language cadence so the user knows it's automatic + when.
                 Text(
-                  'Pyre syncs automatically every ~30s while open, when you '
-                  'reopen the app, and right after pairing. You can also force '
-                  'a sync below.',
+                  'Pyre sincroniza cada 30 segundos mientras está abierto, al volver a abrirse y después de vincularse. También puedes sincronizar manualmente.',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -340,7 +336,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
         eng.status == SyncStatus.warning) {
       text = 'Not synced yet — ${eng.lastError ?? 'the PC is unreachable'}.';
     } else {
-      text = 'Waiting for the first sync…';
+      text = 'Esperando la primera sincronización…';
     }
     return Text(
       text,
@@ -384,7 +380,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Base URL: ${c.baseUrl}',
+                'URL base: ${c.baseUrl}',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 12,
@@ -394,7 +390,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
               if (c.deviceId != null) ...[
                 const SizedBox(height: 2),
                 Text(
-                  'Device ID: ${c.deviceId}',
+                  'ID de dispositivo: ${c.deviceId}',
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontSize: 11,
@@ -412,7 +408,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 children: [
                   TextButton.icon(
                     icon: const Icon(Icons.sync, size: 16),
-                    label: const Text('Force sync now'),
+                    label: const Text('Sincronizar ahora'),
                     onPressed: () async {
                       // Wave CY.18.70: trigger SyncEngine immediately
                       // bypassing the 30s timer. Same tick code path.
@@ -439,13 +435,13 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.fact_check_outlined, size: 16),
-                    label: const Text('Check sync'),
+                    label: const Text('Comprobar sincronización'),
                     onPressed: _checking ? null : _checkSync,
                   ),
                   TextButton.icon(
                     icon: const Icon(Icons.link_off,
                         size: 16, color: Colors.redAccent),
-                    label: const Text('Disconnect',
+                    label: const Text('Desconectar',
                         style: TextStyle(color: Colors.redAccent)),
                     onPressed: _disconnect,
                   ),
@@ -490,7 +486,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 // Newly enabled — pull the providers right now. They were
                 // stamped before our cursor, so a plain tick wouldn't fetch
                 // them; fullResync re-pulls from since=0 (LWW-safe).
-                _snack('Pulling providers & keys from the PC…', short: true);
+                _snack('Obteniendo proveedores y claves de la PC…', short: true);
                 await SyncEngine.instance.fullResync();
                 if (!mounted) return;
                 final eng = SyncEngine.instance;
@@ -498,13 +494,12 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                   eng.status == SyncStatus.success
                       ? 'Providers & keys synced.'
                       : (eng.lastError ??
-                          'Sync attempted — make sure the PC has this turned ON too.'),
+                          'Se intentó sincronizar. Comprueba que la opción también esté activada en la PC.'),
                 );
               },
-              title: const Text('Sync providers & API keys'),
+              title: const Text('Sincronizar proveedores y claves API'),
               subtitle: Text(
-                'Pull the AI providers + keys from your paired PC. Encrypted '
-                'over the LAN — the PC must have this turned ON too.',
+                'Obtén los proveedores de IA y las claves de tu PC vinculada. La transferencia está cifrada y requiere activar esta opción en ambos equipos.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               activeThumbColor: EmberColors.primary,
@@ -541,13 +536,11 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Sync conflicts',
+            const Text('Conflictos de sincronización',
                 style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
             Text(
-              'When the same item was changed on both devices since the last '
-              'sync, decide which side wins. "Newest wins" keeps today\'s '
-              'behavior.',
+              'Si un elemento cambió en ambos dispositivos desde la última sincronización, elige qué copia conservar. La opción de la más reciente conserva el último cambio.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             const SizedBox(height: 6),
@@ -668,11 +661,11 @@ class _ScannerPageState extends State<_ScannerPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan Pyre QR'),
+        title: const Text('Escanear QR de Pyre'),
         actions: [
           IconButton(
             icon: const Icon(Icons.flash_on),
-            tooltip: 'Torch',
+            tooltip: 'Linterna',
             onPressed: () => _ctl.toggleTorch(),
           ),
         ],
@@ -695,8 +688,7 @@ class _ScannerPageState extends State<_ScannerPage>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'Camera unavailable. If you just granted permission, '
-                        'tap Retry. Otherwise go back and use "Enter manually".',
+                        'Cámara no disponible. Si acabas de conceder permiso, pulsa Reintentar. También puedes volver e introducir los datos manualmente.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white, fontSize: 15),
                       ),
@@ -712,7 +704,7 @@ class _ScannerPageState extends State<_ScannerPage>
                       ElevatedButton.icon(
                         onPressed: () => _start(restart: true),
                         icon: const Icon(Icons.refresh),
-                        label: const Text('Retry'),
+                        label: const Text('Reintentar'),
                       ),
                     ],
                   ),
@@ -748,7 +740,7 @@ class _ScannerPageState extends State<_ScannerPage>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Text(
-                'Open Pyre on your PC → More → Network → Pair new device.',
+                'Abre Pyre en tu PC → Más → Red → Vincular dispositivo nuevo.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white, fontSize: 12),
               ),
@@ -809,7 +801,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Enter pairing details'),
+      title: const Text('Introducir datos de vinculación'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -817,7 +809,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
           TextField(
             controller: _host,
             decoration: const InputDecoration(
-              labelText: 'Host',
+              labelText: 'Servidor',
               hintText: '192.168.0.45',
               isDense: true,
             ),
@@ -827,7 +819,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
           TextField(
             controller: _port,
             decoration: const InputDecoration(
-              labelText: 'Port',
+              labelText: 'Puerto',
               isDense: true,
             ),
             keyboardType: TextInputType.number,
@@ -837,7 +829,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
             controller: _token,
             decoration: const InputDecoration(
               labelText: 'Token',
-              hintText: 'paste from PC',
+              hintText: 'Pegar desde la PC',
               isDense: true,
             ),
             style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
@@ -854,11 +846,11 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(null),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         ElevatedButton(
           onPressed: _submit,
-          child: const Text('Pair'),
+          child: const Text('Vincular'),
         ),
       ],
     );
@@ -929,7 +921,7 @@ class _SyncCheckDialog extends StatelessWidget {
               allMatch
                   ? 'This device and the PC hold the same library. Every '
                       'collection has identical contents.'
-                  : 'These collections are not yet identical on both sides. '
+                  : 'Estas colecciones aún difieren entre dispositivos.'
                       'A sync should reconcile them — force a sync, then check '
                       'again.',
               style: TextStyle(
@@ -957,7 +949,7 @@ class _SyncCheckDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: const Text('Cerrar'),
         ),
       ],
     );

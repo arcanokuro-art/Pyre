@@ -50,6 +50,8 @@ jobs:
             rust/crates/*/src/
             rust/Cargo.lock
             pubspec.lock
+      - name: Auditar idioma es-MX y creadores
+        run: python3 tool/auditar_es_mx.py
       - name: Analizar y probar Flutter
         run: |
           flutter analyze --no-fatal-infos --no-fatal-warnings

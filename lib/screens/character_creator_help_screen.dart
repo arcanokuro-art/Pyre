@@ -12,87 +12,36 @@ class CharacterCreatorHelpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Creator tips')),
+      appBar: AppBar(title: const Text('Consejos del creador')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
-          _h1('Creator tips'),
-          _p('Quick reference for while you\'re building. For a full '
-              'explanation of how the Creator works — the build, the '
-              'building modes, the settings — open '
-              'More → Creator settings → "How the Character Creator '
-              'works".'),
+          _h1('Consejos del creador'),
+          _p('Guía breve para crear fichas. Para conocer las fases, los modos y los ajustes, abre Más → Ajustes del creador → Cómo funciona el creador de personajes.'),
 
-          _h2('Attach button'),
-          _p('The + button before the text field opens three attach options:'),
-          _bullet('🖼  Image — pick a reference picture. The vision '
-              'model describes what the character looks like, then the '
-              'assistant uses that profile as authoritative context. '
-              'Requires a vision-capable provider (set one in '
-              'More → API Connections).'),
-          _bullet('📛  Character card — pick a chara_card_v2 PNG or JSON. '
-              'The full metadata is injected into the conversation so '
-              'you can edit an existing card or use it as a reference '
-              '("make me a card like this one but darker").'),
-          _bullet('📄  Document — pick a TXT, MD, or PDF. The full text '
-              'is injected (no truncation). Useful for world lore, '
-              'background docs, "here\'s the setting, build me an NPC '
-              'that fits". PDFs that are scanned images won\'t work — '
-              'we can\'t OCR yet.'),
+          _h2('Botón para adjuntar'),
+          _p('El botón + antes del campo de texto abre tres opciones para adjuntar.'),
+          _bullet('🖼 Imagen · elige una referencia. El modelo de visión describe al personaje y el asistente usa esa descripción como contexto. Configura un proveedor con visión en Más → Conexiones API.'),
+          _bullet('📛 Tarjeta de personaje · elige un PNG o JSON chara_card_v2. Los metadatos se incorporan al chat para editar la tarjeta o usarla como referencia.'),
+          _bullet('📄 Documento · elige un TXT, MD o PDF. Se incorpora todo el texto. Los PDF escaneados requieren reconocimiento de texto, que aún no está disponible.'),
 
-          _h2('Tips that actually help'),
-          _bullet('Start with a vibe, not a checklist. "broken princess, '
-              'cold on the outside, soft underneath" gives the AI more '
-              'to work with than "name: X, age: 18, hair: blonde".'),
-          _bullet('If you have a reference image, attach it FIRST — '
-              'before talking. The vision profile becomes context for '
-              'every later question.'),
-          _bullet('When refining, be specific. "Change her age to 22" '
-              'works. "Make her older" makes the model guess.'),
-          _bullet('If the assistant tries to be vanilla or dodges NSFW '
-              'requests, your provider has refusal patterns. Switch to '
-              'an uncensored model (DeepSeek, Venice, Soji, or any '
-              'tune on Featherless/Arli/Infermatic).'),
-          _bullet('There\'s no "Generate" button — you tell the AI when to '
-              'build. When it proposes building (or any time you\'re ready), '
-              'say the word or type /build. It then writes the whole card in '
-              'one multi-pass go.'),
-          _bullet('The sheet stays empty while you talk and fills in all at '
-              'once when you build — that\'s expected, not a bug. Once it\'s '
-              'built, review every field in the canvas and edit any by hand '
-              'before you Save.'),
+          _h2('Consejos útiles'),
+          _bullet('Empieza con una idea general. «Princesa rota, fría por fuera y sensible por dentro» ofrece más contexto que una lista de datos.'),
+          _bullet('Si tienes una imagen de referencia, adjúntala primero. Su descripción servirá de contexto en las preguntas posteriores.'),
+          _bullet('Al pedir cambios, sé específico. «Cambia su edad a 22» ofrece más precisión que «hazla mayor».'),
+          _bullet('Si el asistente evita ciertas solicitudes, revisa las limitaciones del proveedor y el modelo elegido.'),
+          _bullet('Indica a la IA cuándo crear la ficha o escribe /build. La ficha completa se genera en varias pasadas.'),
+          _bullet('La ficha permanece vacía mientras conversan y se completa al crearla. Revisa los campos antes de guardar.'),
 
-          _h2('Honest section'),
-          _p('Most people building cards in tools like this are doing '
-              'roleplay that\'s adult, often explicit, often weird. '
-              'That\'s fine — Pyre is built for that. The model you '
-              'pick matters more than the prompt you write. Big-name '
-              'commercial models (Claude, GPT) will dance around NSFW '
-              'no matter how clever your prompt; open-weight models '
-              'and uncensored hosts (DeepSeek direct, Venice, Soji, '
-              'Featherless, Arli, Infermatic) just write what you ask. '
-              'Pyre doesn\'t take a side here — your providers, your '
-              'choice, your tokens.'),
+          _h2('Acerca de los modelos'),
+          _p('La calidad y las restricciones de las respuestas dependen del modelo. Los modelos comerciales pueden rechazar ciertas solicitudes de contenido adulto. Elige el proveedor que prefieras y ten en cuenta el consumo de tokens.'),
 
-          _h2('Troubleshooting'),
-          _bullet('"No provider configured" — Open More → API Connections '
-              'and add a provider first. Or set up via the onboarding '
-              'wizard on fresh install.'),
-          _bullet('"Image analysis failed" — your active provider doesn\'t '
-              'support vision. Set a creator-specific vision provider '
-              'in More → API Connections.'),
-          _bullet('The build failed or a field came back empty — the build '
-              'runs in a few passes and re-asks for anything missing on its '
-              'own, but a weak or refusing model can still leave gaps. Type '
-              '/build to run it again, or switch to a stronger model.'),
-          _bullet('Card seems lobotomised after a small edit — your '
-              'model probably ignored the "preserve every field" '
-              'instruction and rewrote everything. Switch to a smarter '
-              'model for edits (Claude or GPT are stricter than smaller '
-              'tunes).'),
-          _bullet('Generating takes forever — long card outputs can hit '
-              '4-8k tokens. Increase Max Response Tokens in '
-              'More → Creator settings → Generation settings.'),
+          _h2('Solución de problemas'),
+          _bullet('«No hay proveedor configurado» · abre Más → Conexiones API y añade un proveedor.'),
+          _bullet('«Falló el análisis de imagen» · configura un proveedor compatible con visión en Más → Conexiones API.'),
+          _bullet('Si la creación falla o quedan campos vacíos, el creador intenta completarlos. Escribe /build para reintentar o elige otro modelo.'),
+          _bullet('Si una edición pequeña cambia toda la tarjeta, el modelo pudo ignorar la instrucción de conservar los campos. Prueba un modelo que siga mejor las instrucciones.'),
+          _bullet('La generación puede tardar si la tarjeta es extensa. Aumenta el máximo de tokens en Más → Ajustes del creador → Ajustes de generación.'),
           const SizedBox(height: 32),
         ],
       ),

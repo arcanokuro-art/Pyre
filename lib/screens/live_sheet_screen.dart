@@ -157,7 +157,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
     if (provider == null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Set up a provider first.')),
+        const SnackBar(content: Text('Configura primero un proveedor.')),
       );
       return;
     }
@@ -172,7 +172,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content: Text(
-                'A Live Sheet update is already in progress — try again in a moment.')),
+                'Ya se está actualizando la ficha dinámica. Inténtalo en un momento.')),
       );
       return;
     }
@@ -203,8 +203,8 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
           // no-op cycle, so the user isn't told "no changes" when the real
           // reason is a collision with another in-flight update.
           final msg = lsheet.isLiveSheetInFlight(chat.id)
-              ? 'A Live Sheet update is already in progress — try again in a moment.'
-              : 'No significant changes detected.';
+              ? 'Ya se está actualizando la ficha dinámica. Inténtalo en un momento.'
+              : 'No se detectaron cambios importantes.';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(msg)),
           );
@@ -225,7 +225,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content:
-                Text('Already up to date — no new messages since the last refresh.')),
+                Text('Todo está actualizado. No hay mensajes nuevos.')),
       );
       return;
     }
@@ -233,7 +233,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       // Edge guard: enabling always creates a snapshot, so this is unreachable
       // in practice. Fall back to the "no changes" toast rather than crash.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No significant changes detected.')),
+        const SnackBar(content: Text('No se detectaron cambios importantes.')),
       );
       return;
     }
@@ -252,7 +252,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       store.touchChat(chat); // F1: re-anchor + seeded facts sync
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Filled the sheet from the conversation.')),
+        const SnackBar(content: Text('Ficha completada a partir de la conversación.')),
       );
     } finally {
       if (mounted) setState(() => _updating = false);
@@ -280,7 +280,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
     if (provider == null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Set up a provider first.')),
+        const SnackBar(content: Text('Configura primero un proveedor.')),
       );
       return;
     }
@@ -331,7 +331,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         // held (a concurrent auto/manual update or another seed for this
         // chat) rather than a genuine LLM failure — say so when detectable.
         final msg = lsheet.isLiveSheetInFlight(chat.id)
-            ? 'A Live Sheet update is already in progress — try again in a moment.'
+            ? 'Ya se está actualizando la ficha dinámica. Inténtalo en un momento.'
             : 'Could not generate sheet data.';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(msg)),
@@ -351,12 +351,12 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: const Text('Add NPC'),
+        title: const Text('Añadir personaje secundario'),
         content: TextField(
           controller: ctl,
           autofocus: true,
           decoration: const InputDecoration(
-            hintText: 'NPC name',
+            hintText: 'Nombre del personaje secundario',
             border: OutlineInputBorder(),
           ),
           textCapitalization: TextCapitalization.words,
@@ -365,11 +365,11 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Add'),
+            child: const Text('Añadir'),
           ),
         ],
       ),
@@ -392,20 +392,19 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: Text('Generate "$name" from chat?'),
+        title: Text('¿Generar "$name" a partir del chat?'),
         content: Text(
-          'Ask the AI to fill in this NPC\'s current state '
-          'based on the conversation so far?',
+          '¿Pedir a la IA que complete el estado actual de este personaje secundario a partir del chat?',
           style: TextStyle(color: EmberColors.textMid),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Later'),
+            child: const Text('Más tarde'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Generate'),
+            child: const Text('Generar'),
           ),
         ],
       ),
@@ -425,21 +424,20 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: Text('Remove "${entity.name}"?'),
+        title: Text('¿Quitar "${entity.name}"?'),
         content: Text(
-          'This entity and all its tracked facts will be removed '
-          'from the Live Sheet.',
+          'Esta entidad y todos sus datos se quitarán de la ficha dinámica.',
           style: TextStyle(color: EmberColors.textMid),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: EmberColors.danger),
-            child: const Text('Remove'),
+            child: const Text('Quitar'),
           ),
         ],
       ),
@@ -459,8 +457,8 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
 
     if (chat == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Live Sheet')),
-        body: const Center(child: Text('Chat not found.')),
+        appBar: AppBar(title: const Text('Ficha dinámica')),
+        body: const Center(child: Text('Chat no encontrado.')),
       );
     }
 
@@ -481,11 +479,11 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Live Sheet'),
+        title: const Text('Ficha dinámica'),
         actions: [
           IconButton(
             icon: const Icon(Icons.tune),
-            tooltip: 'Options',
+            tooltip: 'Opciones',
             onPressed: _showOptions,
           ),
         ],
@@ -504,9 +502,9 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                 if (v) _ensureSnapshot(store, chat);
                 store.touchChat(chat); // F1: liveSheetEnabled toggle syncs
               },
-              title: const Text('Live Sheet'),
+              title: const Text('Ficha dinámica'),
               subtitle: Text(
-                'Track each character\'s current state as the story unfolds.',
+                'Sigue el estado actual de cada personaje conforme avanza la historia.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               activeThumbColor: EmberColors.primary,
@@ -528,12 +526,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'When enabled, Pyre keeps a small live sheet that '
-                        'tracks each character\'s appearance, clothing, '
-                        'conditions, possessions, and notable facts as they '
-                        'change throughout the conversation. The sheet is '
-                        'injected into the model\'s context so it always '
-                        'knows the current state of the world.',
+                        'La ficha dinámica registra la apariencia, ropa, condiciones, posesiones y datos importantes de cada personaje.',
                         style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 12,
@@ -552,9 +545,9 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               child: ListTile(
                 leading: Icon(Icons.info_outline,
                     color: EmberColors.textMid),
-                title: const Text('No active snapshot'),
+                title: const Text('Sin instantánea activa'),
                 subtitle: Text(
-                  'Toggle the Live Sheet off and on again to create one.',
+                  'Desactiva y vuelve a activar la ficha dinámica para crear una.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
               ),
@@ -578,7 +571,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.person_add_outlined),
-                label: const Text('+ NPC'),
+                label: const Text('+ Personaje secundario'),
                 onPressed: () => _showAddNpcDialog(store, chat, active),
               ),
             ),
@@ -597,7 +590,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                         ),
                       )
                     : const Icon(Icons.sync),
-                label: const Text('Update state now'),
+                label: const Text('Actualizar estado ahora'),
                 onPressed: _updating ? null : () => _runUpdate(store, chat),
               ),
             ),
@@ -677,14 +670,14 @@ class _EntityCard extends StatelessWidget {
                   )
                 else
                   IconButton(
-                    tooltip: 'Generate from chat',
+                    tooltip: 'Generar desde el chat',
                     icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
                     onPressed: onSeedFromChat,
                     visualDensity: VisualDensity.compact,
                   ),
                 // Remove entity
                 IconButton(
-                  tooltip: 'Remove entity',
+                  tooltip: 'Quitar entidad',
                   icon: Icon(Icons.remove_circle_outline,
                       size: 18, color: EmberColors.danger),
                   onPressed: onRemoveEntity,
@@ -823,7 +816,7 @@ class _SectionRowsState extends State<_SectionRows> {
           ),
         TextButton.icon(
           icon: const Icon(Icons.add, size: 14),
-          label: const Text('add fact'),
+          label: const Text('Añadir dato'),
           style: TextButton.styleFrom(
             foregroundColor: EmberColors.textMid,
             textStyle: const TextStyle(fontSize: 12),
@@ -898,7 +891,7 @@ class _FactRow extends StatelessWidget {
         ),
         // Delete
         IconButton(
-          tooltip: 'Delete fact',
+          tooltip: 'Eliminar dato',
           icon: Icon(Icons.close, size: 16, color: EmberColors.textMid),
           onPressed: onDelete,
           visualDensity: VisualDensity.compact,

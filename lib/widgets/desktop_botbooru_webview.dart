@@ -263,11 +263,11 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
               try {
                 bytes = base64Decode(b64);
               } catch (_) {
-                widget.onCardError('Could not read the downloaded card.');
+                widget.onCardError('No se pudo leer la tarjeta descargada.');
                 return;
               }
               if (bytes.isEmpty || bytes.length > _kCardBytesMaxLen) {
-                widget.onCardError('Could not read the downloaded card.');
+                widget.onCardError('No se pudo leer la tarjeta descargada.');
                 return;
               }
               final g = probe['gallery'];
@@ -426,7 +426,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
             'export. Set avatars in the editor, then try again. '
             'Opened the (empty) folder anyway.';
       } else {
-        msg = 'No saved cards to export yet. Opened the folder anyway.';
+        msg = 'Aún no hay tarjetas guardadas para exportar. Se abrió la carpeta.';
       }
       // Guaranteed-dismiss notice: explorer.exe was launched just above and
       // steals window focus, which can freeze this SnackBar's entrance
@@ -437,7 +437,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not export cards: $e')),
+        SnackBar(content: Text('No se pudieron exportar las tarjetas: $e')),
       );
     }
   }
@@ -499,7 +499,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           TextButton.icon(
             onPressed: widget.onClose,
             icon: const Icon(Icons.arrow_back, size: 16),
-            label: const Text('Back'),
+            label: const Text('Atrás'),
             style: TextButton.styleFrom(
               foregroundColor: EmberColors.primary,
               padding:
@@ -515,14 +515,14 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           // the chrome compact.
           IconButton(
             icon: const Icon(Icons.chevron_left, size: 20),
-            tooltip: 'Browser back',
+            tooltip: 'Navegador atrás',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: _ready == true ? () => _controller.goBack() : null,
           ),
           IconButton(
             icon: const Icon(Icons.chevron_right, size: 20),
-            tooltip: 'Browser forward',
+            tooltip: 'Navegador adelante',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed:
@@ -530,7 +530,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           ),
           IconButton(
             icon: const Icon(Icons.refresh, size: 18),
-            tooltip: 'Reload',
+            tooltip: 'Recargar',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: _ready == true ? () => _controller.reload() : null,
@@ -544,7 +544,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           OutlinedButton.icon(
             onPressed: _exportCardsAndOpenFolder,
             icon: const Icon(Icons.drive_folder_upload, size: 14),
-            label: const Text('My cards'),
+            label: const Text('Mis tarjetas'),
             style: OutlinedButton.styleFrom(
               padding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -565,7 +565,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                     widget.onImportCurrentUrl(_currentUrl, srcs);
                   },
             icon: const Icon(Icons.download, size: 14),
-            label: const Text('Use this page for import'),
+            label: const Text('Usar esta página para importar'),
             style: OutlinedButton.styleFrom(
               padding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -588,7 +588,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
             CircularProgressIndicator(strokeWidth: 2),
             SizedBox(height: 12),
             Text(
-              'Starting embedded browser…',
+              'Iniciando navegador integrado…',
               style:
                   TextStyle(color: EmberColors.textDim, fontSize: 12),
             ),
@@ -620,7 +620,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                         color: EmberColors.primary, size: 20),
                     SizedBox(width: 10),
                     Text(
-                      'Embedded browser unavailable',
+                      'Navegador integrado no disponible',
                       style: TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w700),
                     ),
@@ -628,9 +628,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Pyre uses Microsoft Edge WebView2 to embed '
-                  'botbooru.com inside the app. The runtime isn\'t '
-                  'installed on this machine.',
+                  'Pyre usa Microsoft Edge WebView2 para integrar botbooru.com. El entorno de ejecución no está instalado en este equipo.',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -639,8 +637,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Install the free Evergreen runtime from Microsoft, '
-                  'then relaunch Pyre:',
+                  'Instala el entorno Evergreen gratuito de Microsoft y vuelve a abrir Pyre:',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,

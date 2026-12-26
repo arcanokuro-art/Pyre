@@ -73,13 +73,13 @@ class LorebookList extends StatelessWidget {
     if (allVisible.isEmpty) {
       return EmptyState(
         icon: Icons.menu_book_outlined,
-        title: 'No lorebooks yet',
+        title: 'Aún no hay libros de conocimientos',
         subtitle: hiddenCount > 0
             ? 'You have $hiddenCount embedded lorebook${hiddenCount == 1 ? "" : "s"} '
                 'bound to characters (kept out of this list to reduce '
                 'clutter — they still inject in chat). Create or import '
                 'a new one to add it here.'
-            : 'Lorebooks let you attach world info or facts that get injected into the chat when keywords are mentioned — useful for keeping the AI consistent about places, factions, lore, etc.',
+            : 'Los libros aportan información del mundo o datos al chat cuando aparecen palabras clave.',
         ctaLabel: 'Create',
         ctaIcon: Icons.add,
         onCta: () => editLorebook(context, null),
@@ -116,8 +116,7 @@ class LorebookList extends StatelessWidget {
       // All books are filed — a gentle hint below the Folders section
       // instead of the abrupt "No matches" empty state.
       items.add(const AllFiledHint(
-        message: 'All your lorebooks are in folders.\n'
-            'Open a folder above to browse.',
+        message: 'Todos tus libros están en carpetas.\nAbre una carpeta para explorarla.',
       ));
     }
 
@@ -152,8 +151,8 @@ class LorebookList extends StatelessWidget {
           child: items.isEmpty
               ? const EmptyState(
                   icon: Icons.search_off,
-                  title: 'No matches',
-                  subtitle: 'Nothing matches your search.',
+                  title: 'Sin coincidencias',
+                  subtitle: 'Nada coincide con tu búsqueda.',
                 )
               : ListView.builder(
                   padding:
@@ -219,7 +218,7 @@ class LorebookList extends StatelessWidget {
         trailing: IconButton(
           icon: Icon(Icons.more_vert,
               color: EmberColors.textMid),
-          tooltip: 'Lorebook actions',
+          tooltip: 'Acciones del libro de conocimientos',
           onPressed: () => _openLorebookKebab(context, l),
         ),
         onTap: () => Navigator.of(context).push(
@@ -271,7 +270,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           _menuSectionLabel('Edit'),
           ListTile(
             leading: const Icon(Icons.edit_outlined),
-            title: const Text('Edit entries'),
+            title: const Text('Editar entradas'),
             onTap: () {
               Navigator.pop(sheet);
               Navigator.of(context).push(MaterialPageRoute(
@@ -283,7 +282,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           // Creator — entries pre-loaded, Save updates it in place.
           ListTile(
             leading: Icon(Icons.auto_awesome, color: EmberColors.primary),
-            title: const Text('Edit with AI'),
+            title: const Text('Editar con IA'),
             onTap: () {
               Navigator.pop(sheet);
               Navigator.of(context).push(MaterialPageRoute(
@@ -294,7 +293,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           ),
           ListTile(
             leading: const Icon(Icons.drive_file_rename_outline),
-            title: const Text('Rename / describe'),
+            title: const Text('Renombrar / Describir'),
             onTap: () {
               Navigator.pop(sheet);
               editLorebook(context, l);
@@ -302,7 +301,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: const Text('Copy as new'),
+            title: const Text('Copiar como nuevo'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = Lorebook(
@@ -330,27 +329,27 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
               );
               store.addLorebook(clone);
               messenger.showSnackBar(
-                SnackBar(content: Text('Copied as "${clone.name}".')),
+                SnackBar(content: Text('Copiado como "${clone.name}".')),
               );
             },
           ),
           _menuSectionLabel('Export'),
           ListTile(
             leading: const Icon(Icons.file_download_outlined),
-            title: const Text('Export JSON'),
+            title: const Text('Exportar JSON'),
             onTap: () async {
               Navigator.pop(sheet);
               final json =
                   const JsonEncoder.withIndent('  ').convert(l.toJson());
               await Clipboard.setData(ClipboardData(text: json));
               messenger.showSnackBar(
-                const SnackBar(content: Text('Lorebook JSON copied.')),
+                const SnackBar(content: Text('JSON del libro de conocimientos copiado.')),
               );
             },
           ),
           ListTile(
             leading: Icon(Icons.link, color: EmberColors.textMid),
-            title: const Text('Embed into a card…'),
+            title: const Text('Integrar en una tarjeta…'),
             onTap: () async {
               Navigator.pop(sheet);
               await _embedIntoCard(context, store, l, messenger);
@@ -362,11 +361,11 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           // folder.lorebookIds.
           ListTile(
             leading: const Icon(Icons.folder_open_outlined),
-            title: const Text('Add to folder…'),
+            title: const Text('Añadir a carpeta…'),
             subtitle: folderNames.isEmpty
                 ? null
                 : Text(
-                    'In: ${folderNames.join(", ")}',
+                    'En: ${folderNames.join(", ")}',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                     maxLines: 1,
@@ -390,15 +389,15 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           ListTile(
             leading: Icon(Icons.delete_outline,
                 color: EmberColors.danger),
-            title: Text('Delete',
+            title: Text('Eliminar',
                 style: TextStyle(color: EmberColors.danger)),
             onTap: () async {
               Navigator.pop(sheet);
               final ok = await confirmDelete(
                 context,
-                title: 'Delete "${l.name}"?',
+                title: '¿Eliminar "${l.name}"?',
                 message:
-                    'The lorebook will be removed and detached from every chat using it.',
+                    'El libro se eliminará y se desvinculará de todos los chats que lo usen.',
               );
               if (!ok) return;
               store.removeLorebook(l.id);
@@ -421,7 +420,7 @@ Future<void> _embedIntoCard(
   final characters = store.characters.where((c) => !c.deleted).toList();
   if (characters.isEmpty) {
     messenger.showSnackBar(
-      const SnackBar(content: Text('No characters found. Create one first.')),
+      const SnackBar(content: Text('No hay personajes. Crea uno primero.')),
     );
     return;
   }
@@ -447,7 +446,7 @@ Future<void> _embedIntoCard(
                   Icon(Icons.person, color: EmberColors.primary),
                   const SizedBox(width: 10),
                   const Text(
-                    'Embed into which card?',
+                    '¿En qué tarjeta quieres integrarlo?',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
                   ),
                   const Spacer(),
@@ -534,7 +533,7 @@ Future<void> _embedIntoCard(
       content: Text(
         embedded
             ? 'Embedded "${l.name}" into ${char.name}. '
-                'It will travel when you export that card.'
+                'Se incluirá al exportar la tarjeta.'
             : 'Linked "${l.name}" to ${char.name} as a shared lorebook.',
       ),
     ),
@@ -568,7 +567,7 @@ Future<void> importLorebookFile(BuildContext context) async {
     final bytes = f.bytes;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read the file.')),
+        const SnackBar(content: Text('No se pudo leer el archivo.')),
       );
       return;
     }
@@ -578,7 +577,7 @@ Future<void> importLorebookFile(BuildContext context) async {
       root = jsonDecode(text) as Map<String, dynamic>;
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Invalid JSON: $e')),
+        SnackBar(content: Text('JSON no válido: $e')),
       );
       return;
     }
@@ -588,7 +587,7 @@ Future<void> importLorebookFile(BuildContext context) async {
       messenger.showSnackBar(
         const SnackBar(
             content: Text(
-                'Not a recognised lorebook format — expected chara_card_v2 character_book, SillyTavern world-info, or Pyre lorebook JSON.')),
+                'Formato de libro no reconocido. Se esperaba chara_card_v2, información del mundo de SillyTavern o JSON de Pyre.')),
       );
       return;
     }
@@ -596,12 +595,12 @@ Future<void> importLorebookFile(BuildContext context) async {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-            'Imported "${book.name}" — ${book.entries.length} entries.'),
+            'Importado "${book.name}" · ${book.entries.length} entradas.'),
       ),
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Import failed: $e')),
+      SnackBar(content: Text('Error al importar: $e')),
     );
   }
 }
@@ -627,7 +626,7 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
             TextField(
               controller: nameCtl,
               decoration: InputDecoration(
-                labelText: 'Name',
+                labelText: 'Nombre',
                 errorText: nameError,
               ),
               onChanged: (_) {
@@ -640,14 +639,14 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
             TextField(
               controller: descCtl,
               maxLines: 2,
-              decoration: const InputDecoration(labelText: 'Description'),
+              decoration: const InputDecoration(labelText: 'Descripción'),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () {
@@ -692,7 +691,7 @@ class LorebookEditScreen extends StatelessWidget {
     if (lore == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: Text('Lorebook not found')),
+        body: const Center(child: Text('Libro de conocimientos no encontrado')),
       );
     }
     return Scaffold(
@@ -701,7 +700,7 @@ class LorebookEditScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New entry',
+            tooltip: 'Nueva entrada',
             onPressed: () => _addEntry(context, lore),
           ),
         ],
@@ -726,9 +725,9 @@ class LorebookEditScreen extends StatelessWidget {
             child: lore.entries.isEmpty
           ? const EmptyState(
               icon: Icons.format_list_bulleted,
-              title: 'No entries',
+              title: 'Sin entradas',
               subtitle:
-                  'Add an entry with one or more trigger keywords and the text to inject.',
+                  'Añade una entrada con una o más palabras clave de activación y el texto que se insertará.',
             )
           : ListView.separated(
               padding: const EdgeInsets.all(16),
@@ -765,7 +764,7 @@ class LorebookEditScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CheckboxListTile(
-                              title: const Text('Always inject (constant)'),
+                              title: const Text('Insertar siempre (constante)'),
                               value: entry.constant,
                               activeColor: EmberColors.primary,
                               contentPadding: EdgeInsets.zero,
@@ -783,22 +782,22 @@ class LorebookEditScreen extends StatelessWidget {
                                     onPressed: () =>
                                         _editEntry(context, lore, entry),
                                     icon: const Icon(Icons.edit, size: 16),
-                                    label: const Text('Edit'),
+                                    label: const Text('Editar'),
                                   ),
                                 ),
                                 const SizedBox(width: 8),
                                 IconButton(
                                   icon: Icon(Icons.delete_outline,
                                       color: EmberColors.danger),
-                                  tooltip: 'Delete entry',
+                                  tooltip: 'Eliminar entrada',
                                   // Completeness-gaps: confirm like every other
                                   // delete in the app (was an immediate remove).
                                   onPressed: () async {
                                     final ok = await confirmDelete(
                                       context,
-                                      title: 'Delete entry?',
+                                      title: '¿Eliminar la entrada?',
                                       message:
-                                          'This lorebook entry will be removed.',
+                                          'Esta entrada del libro se eliminará.',
                                     );
                                     if (!ok) return;
                                     lore.entries.removeWhere(
@@ -882,9 +881,9 @@ Future<void> _editEntry(
                   minLines: 2,
                   maxLines: 4,
                   decoration: const InputDecoration(
-                    labelText: 'Trigger keywords',
+                    labelText: 'Palabras clave de activación',
                     helperText:
-                        'Comma-separated. Ignored if "constant" is on.',
+                        'Separadas por comas. Se ignoran si "constante" está activado.',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -893,9 +892,9 @@ Future<void> _editEntry(
                   minLines: 2,
                   maxLines: 4,
                   decoration: const InputDecoration(
-                    labelText: 'Secondary keywords (optional)',
+                    labelText: 'Palabras clave secundarias (opcional)',
                     helperText:
-                        'Comma-separated. Combined with the logic below.',
+                        'Separadas por comas. Se combinan con la lógica siguiente.',
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -905,23 +904,23 @@ Future<void> _editEntry(
                   const SizedBox(height: 12),
                   DropdownButtonFormField<LoreSelectiveLogic>(
                     initialValue: logic,
-                    decoration: const InputDecoration(labelText: 'Logic'),
+                    decoration: const InputDecoration(labelText: 'Lógica'),
                     items: const [
                       DropdownMenuItem(
                         value: LoreSelectiveLogic.andAny,
-                        child: Text('Any of these'),
+                        child: Text('Cualquiera de estas'),
                       ),
                       DropdownMenuItem(
                         value: LoreSelectiveLogic.andAll,
-                        child: Text('All of these'),
+                        child: Text('Todas estas'),
                       ),
                       DropdownMenuItem(
                         value: LoreSelectiveLogic.notAny,
-                        child: Text('None of these'),
+                        child: Text('Ninguna de estas'),
                       ),
                       DropdownMenuItem(
                         value: LoreSelectiveLogic.notAll,
-                        child: Text('Not all of these'),
+                        child: Text('No todas estas'),
                       ),
                     ],
                     onChanged: (v) => setState(
@@ -931,7 +930,7 @@ Future<void> _editEntry(
                   Padding(
                     padding: EdgeInsets.only(top: 6),
                     child: Text(
-                      'Add secondary keywords to enable AND/NOT logic.',
+                      'Añade palabras clave secundarias para habilitar la lógica Y/NO.',
                       style: TextStyle(
                           color: EmberColors.textDim, fontSize: 11),
                     ),
@@ -942,12 +941,12 @@ Future<void> _editEntry(
                   minLines: 6,
                   maxLines: 14,
                   decoration: const InputDecoration(
-                    labelText: 'Content to inject',
+                    labelText: 'Contenido para insertar',
                   ),
                 ),
                 const SizedBox(height: 8),
                 CheckboxListTile(
-                  title: const Text('Always inject (constant)'),
+                  title: const Text('Insertar siempre (constante)'),
                   value: constant,
                   activeColor: EmberColors.primary,
                   contentPadding: EdgeInsets.zero,
@@ -958,7 +957,7 @@ Future<void> _editEntry(
                 // behaviour (case-insensitive whole-word).
                 Row(
                   children: [
-                    const Expanded(child: Text('Case sensitive')),
+                    const Expanded(child: Text('Distinguir mayúsculas')),
                     TextButton(
                       onPressed: () => setState(
                           () => caseSensitive = triNext(caseSensitive)),
@@ -968,7 +967,7 @@ Future<void> _editEntry(
                 ),
                 Row(
                   children: [
-                    const Expanded(child: Text('Match whole words')),
+                    const Expanded(child: Text('Coincidir con palabras completas')),
                     TextButton(
                       onPressed: () => setState(
                           () => matchWholeWords = triNext(matchWholeWords)),
@@ -978,7 +977,7 @@ Future<void> _editEntry(
                 ),
                 const SizedBox(height: 4),
                 SwitchListTile(
-                  title: const Text('Use trigger chance'),
+                  title: const Text('Usar probabilidad de activación'),
                   value: useProbability,
                   activeThumbColor: EmberColors.primary,
                   contentPadding: EdgeInsets.zero,
@@ -1020,15 +1019,15 @@ Future<void> _editEntry(
                   minLines: 1,
                   maxLines: 2,
                   decoration: const InputDecoration(
-                    labelText: 'Only for characters (optional)',
+                    labelText: 'Solo para personajes (opcional)',
                     helperText:
-                        'Comma-separated names. Empty = every character.',
+                        'Nombres separados por comas. Vacío = todos los personajes.',
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
                 if (charFilterCtl.text.trim().isNotEmpty)
                   SwitchListTile(
-                    title: const Text('Exclude these instead'),
+                    title: const Text('Excluir estos'),
                     value: characterFilterExclude,
                     activeThumbColor: EmberColors.primary,
                     contentPadding: EdgeInsets.zero,
@@ -1044,7 +1043,7 @@ Future<void> _editEntry(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () {

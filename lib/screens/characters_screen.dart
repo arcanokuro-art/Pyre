@@ -135,7 +135,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             child: ElevatedButton.icon(
               icon: const Icon(Icons.add, size: 16),
-              label: const Text('Create'),
+              label: const Text('Crear'),
               onPressed: () => _onAdd(context, segment),
             ),
           ),
@@ -147,9 +147,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: SegmentedButton<int>(
               segments: [
-                ButtonSegment(value: 0, label: Text('Characters ($charCount)')),
-                ButtonSegment(value: 1, label: Text('Personas ($personaCount)')),
-                ButtonSegment(value: 2, label: Text('Lorebooks ($loreCount)')),
+                ButtonSegment(value: 0, label: Text('Personajes ($charCount)')),
+                ButtonSegment(value: 1, label: Text('Perfiles ($personaCount)')),
+                ButtonSegment(value: 2, label: Text('Libros de conocimientos ($loreCount)')),
               ],
               selected: {segment},
               showSelectedIcon: false,
@@ -228,7 +228,7 @@ Future<void> _showLorebookAddSheet(BuildContext context) async {
         leading: Icon(Icons.edit_note, color: EmberColors.primary),
         title: const Text('Crear manualmente'),
         subtitle: Text(
-          'Name the book, then add keyword-triggered entries yourself.',
+          'Nombra el libro y añade entradas activadas por palabras clave.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         onTap: () {
@@ -239,9 +239,9 @@ Future<void> _showLorebookAddSheet(BuildContext context) async {
       Divider(color: EmberColors.stroke, height: 1),
       ListTile(
         leading: const Icon(Icons.file_upload_outlined),
-        title: const Text('Import from JSON'),
+        title: const Text('Importar desde JSON'),
         subtitle: Text(
-          'Pick a SillyTavern World Info / lorebook JSON from your device.',
+          'Elige un JSON de información del mundo o libro de conocimientos de SillyTavern.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         onTap: () async {
@@ -264,7 +264,7 @@ Future<void> _showPersonaAddSheet(BuildContext context) async {
         leading: Icon(Icons.edit_note, color: EmberColors.primary),
         title: const Text('Crear manualmente'),
         subtitle: Text(
-          'Fill in the persona fields yourself in the in-app editor.',
+          'Completa los campos del perfil en el editor.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         onTap: () {
@@ -278,9 +278,9 @@ Future<void> _showPersonaAddSheet(BuildContext context) async {
       // or a native Pyre persona JSON.
       ListTile(
         leading: const Icon(Icons.file_upload_outlined),
-        title: const Text('Import from file'),
+        title: const Text('Importar desde archivo'),
         subtitle: Text(
-          'Pick a character card PNG/JSON or a Pyre persona JSON from your device.',
+          'Elige una tarjeta de personaje PNG/JSON o un perfil JSON de Pyre.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         onTap: () async {
@@ -321,7 +321,7 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
     final bytes = f.bytes;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read file bytes.')),
+        const SnackBar(content: Text('No se pudo leer el archivo.')),
       );
       return;
     }
@@ -388,7 +388,7 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
     );
     final choice = await confirmCardImport(context, previewCard);
     if (!choice.import) {
-      messenger.showSnackBar(const SnackBar(content: Text('Import cancelled.')));
+      messenger.showSnackBar(const SnackBar(content: Text('Importación cancelada.')));
       return;
     }
     // B-2 / H-6: externalise a card-imported persona's inline avatar so it
@@ -396,11 +396,11 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
     await externalizePersonaImages(persona);
     store.addPersona(persona);
     messenger.showSnackBar(
-      SnackBar(content: Text('Imported persona "${persona.name}"')),
+      SnackBar(content: Text('Perfil "${persona.name}" importado')),
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Import failed: $e')),
+      SnackBar(content: Text('Error al importar: $e')),
     );
   }
 }
@@ -441,7 +441,7 @@ Future<void> _showImportSourceSheet(BuildContext context) async {
       Divider(color: EmberColors.stroke, height: 1),
       ListTile(
         leading: const Icon(Icons.link),
-        title: const Text('From URL'),
+        title: const Text('Desde una URL'),
         onTap: () {
           Navigator.pop(sheet);
           _showImportCharacterDialog(context);
@@ -449,7 +449,7 @@ Future<void> _showImportSourceSheet(BuildContext context) async {
       ),
       ListTile(
         leading: const Icon(Icons.file_upload_outlined),
-        title: const Text('From file'),
+        title: const Text('Desde un archivo'),
         onTap: () async {
           Navigator.pop(sheet);
           await _pickAndImportCard(context);
@@ -527,7 +527,7 @@ Future<void> _showResumeOrStartFreshSheet(BuildContext context) async {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Resume a draft or start fresh',
+                  'Reanudar borrador o empezar de nuevo',
                   style: TextStyle(
                     color: EmberColors.textHigh,
                     fontSize: 17,
@@ -541,8 +541,7 @@ Future<void> _showResumeOrStartFreshSheet(BuildContext context) async {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'You have in-progress cards. Tap one to resume; '
-                  'long-press to delete.',
+                  'Tienes tarjetas en curso. Pulsa una para continuar o mantén pulsado para eliminarla.',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -590,14 +589,13 @@ Future<void> _showResumeOrStartFreshSheet(BuildContext context) async {
                         context: context,
                         builder: (ctx) => AlertDialog(
                           backgroundColor: EmberColors.bgPanel,
-                          title: const Text('Delete draft?'),
+                          title: const Text('¿Eliminar el borrador?'),
                           content: Text(
-                              'Permanently discard "$title"? '
-                              'This cannot be undone.'),
+                              '¿Descartar permanentemente "$title"? No se puede deshacer.'),
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(ctx),
-                              child: const Text('Cancel'),
+                              child: const Text('Cancelar'),
                             ),
                             ElevatedButton(
                               style: ElevatedButton.styleFrom(
@@ -607,7 +605,7 @@ Future<void> _showResumeOrStartFreshSheet(BuildContext context) async {
                                 Navigator.pop(ctx);
                                 store.removeDraft(d.id);
                               },
-                              child: const Text('Delete'),
+                              child: const Text('Eliminar'),
                             ),
                           ],
                         ),
@@ -621,12 +619,12 @@ Future<void> _showResumeOrStartFreshSheet(BuildContext context) async {
             ListTile(
               leading: Icon(Icons.add,
                   color: EmberColors.primary),
-              title: Text('Start fresh',
+              title: Text('Empezar de nuevo',
                   style: TextStyle(
                       color: EmberColors.textHigh,
                       fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Create a brand-new card alongside your existing drafts.',
+                'Crea una tarjeta nueva junto a tus borradores.',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12),
               ),
@@ -686,7 +684,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
       messenger.showSnackBar(
         const SnackBar(
             content: Text(
-                'This character has no avatar. Set one in the editor first, then re-export.')),
+                'Este personaje no tiene avatar. Añade uno en el editor y vuelve a exportar.')),
       );
       return;
     }
@@ -696,7 +694,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
       messenger.showSnackBar(
         const SnackBar(
             content: Text(
-                "Couldn't read the avatar image to embed in the card. Try setting a different avatar.")),
+                "No se pudo leer el avatar. Prueba con otro.")),
       );
       return;
     }
@@ -725,7 +723,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
       // copying an unsaveable data URL to the clipboard.
       downloadBytesToBrowser(pngBytes, filename, 'image/png');
       messenger.showSnackBar(
-        SnackBar(content: Text('Downloading $filename')),
+        SnackBar(content: Text('Descargando $filename')),
       );
       return;
     }
@@ -782,7 +780,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Export failed: $e')),
+      SnackBar(content: Text('Error al exportar: $e')),
     );
   }
 }
@@ -826,7 +824,7 @@ Future<void> _exportCharacterAsJson(BuildContext context, Character c) async {
       // copying an unsaveable data URL to the clipboard.
       downloadBytesToBrowser(bytes, filename, 'application/json');
       messenger.showSnackBar(
-        SnackBar(content: Text('Downloading $filename')),
+        SnackBar(content: Text('Descargando $filename')),
       );
       return;
     }
@@ -850,7 +848,7 @@ Future<void> _exportCharacterAsJson(BuildContext context, Character c) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Export failed: $e')),
+      SnackBar(content: Text('Error al exportar: $e')),
     );
   }
 }
@@ -877,7 +875,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
       messenger.showSnackBar(
         const SnackBar(
             content: Text(
-                'This persona has no avatar. Set one in the editor first, then re-export.')),
+                'Este perfil no tiene avatar. Añade uno en el editor y vuelve a exportar.')),
       );
       return;
     }
@@ -887,7 +885,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
       messenger.showSnackBar(
         const SnackBar(
             content: Text(
-                "Couldn't read the avatar image to embed in the card. Try setting a different avatar.")),
+                "No se pudo leer el avatar. Prueba con otro.")),
       );
       return;
     }
@@ -930,7 +928,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
       // Web has no filesystem — trigger a real browser download.
       downloadBytesToBrowser(pngBytes, filename, 'image/png');
       messenger.showSnackBar(
-        SnackBar(content: Text('Downloading $filename')),
+        SnackBar(content: Text('Descargando $filename')),
       );
       return;
     }
@@ -977,7 +975,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Export failed: $e')),
+      SnackBar(content: Text('Error al exportar: $e')),
     );
   }
 }
@@ -1035,7 +1033,7 @@ Future<void> _exportPersonaAsJson(BuildContext context, Persona p) async {
       // Web has no filesystem — trigger a real browser download.
       downloadBytesToBrowser(bytes, filename, 'application/json');
       messenger.showSnackBar(
-        SnackBar(content: Text('Downloading $filename')),
+        SnackBar(content: Text('Descargando $filename')),
       );
       return;
     }
@@ -1059,7 +1057,7 @@ Future<void> _exportPersonaAsJson(BuildContext context, Persona p) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Export failed: $e')),
+      SnackBar(content: Text('Error al exportar: $e')),
     );
   }
 }
@@ -1078,7 +1076,7 @@ Future<void> _pickAndImportCard(BuildContext context) async {
     final bytes = f.bytes;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read file bytes.')),
+        const SnackBar(content: Text('No se pudo leer el archivo.')),
       );
       return;
     }
@@ -1104,7 +1102,7 @@ Future<void> _pickAndImportCard(BuildContext context) async {
       galleryCount: galleryUrls.length,
     );
     if (!choice.import) {
-      messenger.showSnackBar(const SnackBar(content: Text('Import cancelled.')));
+      messenger.showSnackBar(const SnackBar(content: Text('Importación cancelada.')));
       return;
     }
     if (choice.withGallery) {
@@ -1125,11 +1123,11 @@ Future<void> _pickAndImportCard(BuildContext context) async {
     await externalizeCharacterImages(character);
     store.addCharacter(character);
     messenger.showSnackBar(
-      SnackBar(content: Text('Imported ${character.name}')),
+      SnackBar(content: Text('Importado ${character.name}')),
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Import failed: $e')),
+      SnackBar(content: Text('Error al importar: $e')),
     );
   }
 }
@@ -1396,8 +1394,8 @@ class _CharacterList extends StatelessWidget {
     if (store.characters.isEmpty) {
       return const EmptyState(
         icon: Icons.person_outline,
-        title: 'No characters yet',
-        subtitle: 'Tap Create to import a Tavern Card from a URL or file.',
+        title: 'Aún no hay personajes',
+        subtitle: 'Pulsa Crear para importar una tarjeta desde una URL o un archivo.',
       );
     }
 
@@ -1442,7 +1440,7 @@ class _CharacterList extends StatelessWidget {
           child: items.isEmpty
               ? EmptyState(
                   icon: Icons.search_off,
-                  title: 'No matches',
+                  title: 'Sin coincidencias',
                   subtitle: hasFilters
                       ? 'Clear filters or change sort to see more.'
                       : 'Nothing matches your search.',
@@ -1582,8 +1580,7 @@ class _AllFiledHintItem extends _CharItem {
 
   @override
   Widget build(AppStore store) => const AllFiledHint(
-        message: 'All your characters are in folders.\n'
-            'Open a folder above to chat.',
+        message: 'Todos tus personajes están en carpetas.\nAbre una carpeta para conversar.',
       );
 }
 
@@ -1603,7 +1600,7 @@ class FolderSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(0, 4, 0, 2),
         child: Text(
-          'FOLDERS',
+          'CARPETAS',
           style: TextStyle(
             color: EmberColors.textMid,
             fontSize: 11,
@@ -1765,14 +1762,14 @@ class _OrgControlRow extends StatelessWidget {
         children: [
           // Sort
           PopupMenuButton<String>(
-            tooltip: 'Sort',
+            tooltip: 'Ordenar',
             initialValue: store.charSortKey,
             onSelected: (k) => store.setCharSortKey(k),
             itemBuilder: (_) => const [
-              PopupMenuItem(value: 'recent', child: Text('Recently used')),
-              PopupMenuItem(value: 'created', child: Text('Recently added')),
+              PopupMenuItem(value: 'recent', child: Text('Usados recientemente')),
+              PopupMenuItem(value: 'created', child: Text('Añadidos recientemente')),
               PopupMenuItem(value: 'alpha', child: Text('A → Z')),
-              PopupMenuItem(value: 'chatted', child: Text('Most chatted')),
+              PopupMenuItem(value: 'chatted', child: Text('Más conversados')),
             ],
             child: _OrgChip(
               icon: Icons.sort,
@@ -1891,7 +1888,7 @@ class _ActiveTagChipsRow extends StatelessWidget {
               visualDensity: VisualDensity.compact,
             ),
           ActionChip(
-            label: const Text('Clear all', style: TextStyle(fontSize: 11)),
+            label: const Text('Borrar todo', style: TextStyle(fontSize: 11)),
             avatar: const Icon(Icons.close, size: 14),
             onPressed: () => store.clearCharSelectedTags(),
             padding: EdgeInsets.zero,
@@ -1937,7 +1934,7 @@ class _FavoritesHeader extends StatelessWidget {
             Icon(Icons.star, size: 14, color: EmberColors.primary),
             const SizedBox(width: 6),
             Text(
-              'FAVORITES ($count)',
+              'FAVORITOS ($count)',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -2002,7 +1999,7 @@ class _CharacterCard extends StatelessWidget {
             IconButton(
               icon: Icon(Icons.more_vert,
                   color: EmberColors.textMid),
-              tooltip: 'Character actions',
+              tooltip: 'Acciones del personaje',
               onPressed: () =>
                   _showCharacterMenu(context, store, character),
               visualDensity: VisualDensity.compact,
@@ -2180,8 +2177,8 @@ class _PersonaList extends StatelessWidget {
     if (store.personas.isEmpty) {
       return const EmptyState(
         icon: Icons.face_outlined,
-        title: 'No personas yet',
-        subtitle: 'Create a persona to define how you appear in chats.',
+        title: 'Aún no hay perfiles',
+        subtitle: 'Crea un perfil para definir cómo apareces en los chats.',
       );
     }
     final filtered = _applyFiltersAndSort();
@@ -2221,13 +2218,13 @@ class _PersonaList extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               PopupMenuButton<String>(
-                tooltip: 'Sort',
+                tooltip: 'Ordenar',
                 initialValue: store.personaSortKey,
                 onSelected: (k) => store.setPersonaSortKey(k),
                 itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'recent', child: Text('Recently used')),
+                  PopupMenuItem(value: 'recent', child: Text('Usados recientemente')),
                   PopupMenuItem(
-                      value: 'created', child: Text('Recently added')),
+                      value: 'created', child: Text('Añadidos recientemente')),
                   PopupMenuItem(value: 'alpha', child: Text('A → Z')),
                 ],
                 child: _OrgChip(
@@ -2254,8 +2251,8 @@ class _PersonaList extends StatelessWidget {
           child: items.isEmpty
               ? const EmptyState(
                   icon: Icons.search_off,
-                  title: 'No matches',
-                  subtitle: 'Nothing matches your search.',
+                  title: 'Sin coincidencias',
+                  subtitle: 'Nada coincide con tu búsqueda.',
                 )
               : ListView.builder(
                   padding:
@@ -2381,8 +2378,7 @@ class _PersonaAllFiledHintItem extends _PersonaItem {
 
   @override
   Widget build(AppStore store) => const AllFiledHint(
-        message: 'All your personas are in folders.\n'
-            'Open a folder above to pick one.',
+        message: 'Todos tus perfiles están en carpetas.\nAbre una carpeta para elegir uno.',
       );
 }
 
@@ -2424,7 +2420,7 @@ class _PersonaCard extends StatelessWidget {
                       color: EmberColors.primary.withValues(alpha: 0.5)),
                 ),
                 child: Text(
-                  'DEFAULT',
+                  'PREDETERMINADO',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontSize: 10,
@@ -2485,7 +2481,7 @@ class _PersonaCard extends StatelessWidget {
             IconButton(
               icon: Icon(Icons.more_vert,
                   color: EmberColors.textMid),
-              tooltip: 'Persona actions',
+              tooltip: 'Acciones del perfil',
               onPressed: () => _showPersonaMenu(context, store, p),
               visualDensity: VisualDensity.compact,
             ),
@@ -2553,7 +2549,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           ListTile(
             leading: Icon(Icons.add_comment_outlined,
                 color: EmberColors.primary),
-            title: const Text('Start new chat'),
+            title: const Text('Iniciar chat nuevo'),
             onTap: () {
               Navigator.pop(sheet);
               startNewChatWithPersonaPrompt(context, c);
@@ -2566,7 +2562,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
             ListTile(
               leading:
                   Icon(Icons.groups_outlined, color: EmberColors.primary),
-              title: const Text('Start group chat'),
+              title: const Text('Iniciar chat grupal'),
               onTap: () {
                 Navigator.pop(sheet);
                 startNewGroupChat(context, c);
@@ -2576,9 +2572,9 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
             ListTile(
               leading: Icon(Icons.play_arrow_rounded,
                   color: EmberColors.primary),
-              title: const Text('Continue chat'),
+              title: const Text('Continuar chat'),
               subtitle: Text(
-                'Resume "${c.name}" — ${existingChat.messages.length} msgs.',
+                'Reanudar "${c.name}" · ${existingChat.messages.length} mensajes',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12),
               ),
@@ -2592,7 +2588,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           _menuSectionLabel('Card'),
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('View details'),
+            title: const Text('Ver detalles'),
             onTap: () {
               Navigator.pop(sheet);
               showCharacterDetailsSheet(context, characterId: c.id);
@@ -2603,31 +2599,31 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           // dialog; a fresh "<name> (copy)" appears right after the original.
           ListTile(
             leading: const Icon(Icons.copy_outlined),
-            title: const Text('Duplicate'),
+            title: const Text('Duplicar'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = store.duplicateCharacter(c.id);
               if (clone == null) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Duplicated as "${clone.name}".')),
+                SnackBar(content: Text('Duplicado como "${clone.name}".')),
               );
             },
           ),
           ListTile(
             leading: const Icon(Icons.face_outlined),
-            title: const Text('Add as persona'),
+            title: const Text('Añadir como perfil'),
             onTap: () {
               Navigator.pop(sheet);
               final p = store.convertCharacterToPersona(c);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Persona "${p.name}" created.')),
+                SnackBar(content: Text('Perfil "${p.name}" creado.')),
               );
             },
           ),
           _menuSectionLabel('Export'),
           ListTile(
             leading: const Icon(Icons.download_outlined),
-            title: const Text('Export as PNG card'),
+            title: const Text('Exportar como tarjeta PNG'),
             onTap: () async {
               Navigator.pop(sheet);
               await _exportCharacterAsPng(context, c);
@@ -2637,7 +2633,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           // no avatar required, so an avatarless card can still be shared.
           ListTile(
             leading: const Icon(Icons.download_outlined),
-            title: const Text('Export as JSON card'),
+            title: const Text('Exportar como tarjeta JSON'),
             onTap: () async {
               Navigator.pop(sheet);
               await _exportCharacterAsJson(context, c);
@@ -2648,11 +2644,11 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           // user's folders + a "create new" option.
           ListTile(
             leading: const Icon(Icons.folder_open_outlined),
-            title: const Text('Add to folder…'),
+            title: const Text('Añadir a carpeta…'),
             subtitle: folderNames.isEmpty
                 ? null
                 : Text(
-                    'In: ${folderNames.join(", ")}',
+                    'En: ${folderNames.join(", ")}',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                     maxLines: 1,
@@ -2679,15 +2675,15 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
           ListTile(
             leading: Icon(Icons.delete_outline,
                 color: EmberColors.danger),
-            title: Text('Delete character',
+            title: Text('Eliminar personaje',
                 style: TextStyle(color: EmberColors.danger)),
             onTap: () async {
               Navigator.pop(sheet);
               final ok = await confirmDelete(
                 context,
-                title: 'Delete "${c.name}"?',
+                title: '¿Eliminar "${c.name}"?',
                 message:
-                    'The character and every chat with them will be lost forever.',
+                    'El personaje y todos sus chats se perderán para siempre.',
               );
               if (!ok) return;
               store.removeCharacter(c.id);
@@ -2719,7 +2715,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           // surfacing the two edit flows directly in the menu.
           ListTile(
             leading: const Icon(Icons.info_outline),
-            title: const Text('View details'),
+            title: const Text('Ver detalles'),
             onTap: () {
               Navigator.pop(sheet);
               showPersonaDetailsSheet(context, personaId: p.id);
@@ -2729,7 +2725,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
             ListTile(
               leading: Icon(Icons.check_circle_outline,
                   color: EmberColors.primary),
-              title: const Text('Set as default'),
+              title: const Text('Establecer como predeterminado'),
               onTap: () {
                 Navigator.pop(sheet);
                 store.setActivePersona(p.id);
@@ -2738,13 +2734,13 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           // In-app Duplicate — same convention as the character menu.
           ListTile(
             leading: const Icon(Icons.copy_outlined),
-            title: const Text('Duplicate'),
+            title: const Text('Duplicar'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = store.duplicatePersona(p.id);
               if (clone == null) return;
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Duplicated as "${clone.name}".')),
+                SnackBar(content: Text('Duplicado como "${clone.name}".')),
               );
             },
           ),
@@ -2754,7 +2750,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           // persona's shareable fields + its gallery.
           ListTile(
             leading: const Icon(Icons.download_outlined),
-            title: const Text('Export as PNG'),
+            title: const Text('Exportar como PNG'),
             onTap: () async {
               Navigator.pop(sheet);
               await _exportPersonaAsPng(context, p);
@@ -2764,7 +2760,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           // no avatar required.
           ListTile(
             leading: const Icon(Icons.download_outlined),
-            title: const Text('Export as JSON card'),
+            title: const Text('Exportar como tarjeta JSON'),
             onTap: () async {
               Navigator.pop(sheet);
               await _exportPersonaAsJson(context, p);
@@ -2775,11 +2771,11 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           // the same sub-sheet as the character kebab, over folder.personaIds.
           ListTile(
             leading: const Icon(Icons.folder_open_outlined),
-            title: const Text('Add to folder…'),
+            title: const Text('Añadir a carpeta…'),
             subtitle: folderNames.isEmpty
                 ? null
                 : Text(
-                    'In: ${folderNames.join(", ")}',
+                    'En: ${folderNames.join(", ")}',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                     maxLines: 1,
@@ -2802,7 +2798,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
           Divider(color: EmberColors.stroke),
           ListTile(
             leading: Icon(Icons.delete_outline, color: EmberColors.danger),
-            title: Text('Delete persona',
+            title: Text('Eliminar perfil',
                 style: TextStyle(color: EmberColors.danger)),
             onTap: () async {
               Navigator.pop(sheet);
@@ -2814,7 +2810,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
                 context,
                 title: isDefault
                     ? 'Delete default persona "${p.name}"?'
-                    : 'Delete "${p.name}"?',
+                    : '¿Eliminar "${p.name}"?',
                 message: isDefault
                     ? 'This is your default persona. After deleting, new chats '
                         'will have no default persona until you set another one. '
@@ -2842,15 +2838,13 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Import character'),
+        title: const Text('Importar personaje'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Paste a chub.ai / botbooru.com character page, or a direct '
-              'link to a Tavern Card v2 file (.png or .json) — e.g. a '
-              'catbox or pixeldrain link.',
+              'Pega una página de personaje de chub.ai o botbooru.com, o un enlace directo a una tarjeta v2 (.png o .json).',
               style: TextStyle(color: EmberColors.textMid),
             ),
             const SizedBox(height: 12),
@@ -2870,7 +2864,7 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
         actions: [
           TextButton(
             onPressed: busy ? null : () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: busy
@@ -3017,7 +3011,7 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                     width: 16,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Import'),
+                : const Text('Importar'),
           ),
         ],
       ),
@@ -3091,7 +3085,7 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                     children: [
                       Expanded(
                         child: Text(
-                          'Folders',
+                          'Carpetas',
                           style: TextStyle(
                             color: EmberColors.textHigh,
                             fontWeight: FontWeight.w600,
@@ -3110,7 +3104,7 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                   Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 12),
                     child: Text(
-                      'No folders yet. Create one to group characters.',
+                      'Aún no hay carpetas. Crea una para agrupar personajes.',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 13,
@@ -3126,7 +3120,7 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                         ListTile(
                           leading: Icon(Icons.folder_open,
                               color: EmberColors.textMid),
-                          title: const Text('All characters'),
+                          title: const Text('Todos los personajes'),
                           subtitle: Text(
                             '${store.characters.length} card${store.characters.length == 1 ? "" : "s"}',
                             style: const TextStyle(fontSize: 11),
@@ -3161,7 +3155,7 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                                         size: 18),
                                   ),
                                 PopupMenuButton<String>(
-                                  tooltip: 'Folder actions',
+                                  tooltip: 'Acciones de carpeta',
                                   onSelected: (action) async {
                                     if (action == 'rename') {
                                       final newName =
@@ -3175,11 +3169,9 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                                     } else if (action == 'delete') {
                                       final ok = await confirmDelete(
                                         context,
-                                        title: 'Delete folder "${f.name}"?',
+                                        title: '¿Eliminar la carpeta "${f.name}"?',
                                         message:
-                                            'Characters in this folder stay '
-                                            'in your library. Only the '
-                                            'folder grouping is removed.',
+                                            'Los personajes de esta carpeta permanecen en tu biblioteca. Solo se elimina la agrupación.',
                                       );
                                       if (ok) {
                                         store.deleteFolder(f.id);
@@ -3190,10 +3182,10 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                                   itemBuilder: (_) => const [
                                     PopupMenuItem(
                                         value: 'rename',
-                                        child: Text('Rename')),
+                                        child: Text('Renombrar')),
                                     PopupMenuItem(
                                         value: 'delete',
-                                        child: Text('Delete')),
+                                        child: Text('Eliminar')),
                                   ],
                                 ),
                               ],
@@ -3210,7 +3202,7 @@ Future<void> _showFoldersSheet(BuildContext context, AppStore store) async {
                 ListTile(
                   leading: Icon(Icons.add,
                       color: EmberColors.primary),
-                  title: const Text('New folder'),
+                  title: const Text('Nueva carpeta'),
                   onTap: () async {
                     final name = await _promptFolderName(context);
                     if (name != null && name.trim().isNotEmpty) {
@@ -3243,17 +3235,17 @@ Future<String?> _promptFolderName(BuildContext context,
       content: TextField(
         controller: controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'e.g. "Bathhouse OCs"'),
+        decoration: const InputDecoration(hintText: 'Por ejemplo, personajes de la posada'),
         onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-          child: const Text('Save'),
+          child: const Text('Guardar'),
         ),
       ],
     ),
@@ -3280,7 +3272,7 @@ Future<void> _showTagPickerSheet(
   }
   if (usage.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('No tags found on any character yet.')),
+      const SnackBar(content: Text('Aún no se encontraron etiquetas en los personajes.')),
     );
     return;
   }
@@ -3314,7 +3306,7 @@ Future<void> _showTagPickerSheet(
                     children: [
                       Expanded(
                         child: Text(
-                          'Filter by tags',
+                          'Filtrar por etiquetas',
                           style: TextStyle(
                             color: EmberColors.textHigh,
                             fontWeight: FontWeight.w600,
@@ -3332,8 +3324,7 @@ Future<void> _showTagPickerSheet(
                 Padding(
                   padding: EdgeInsets.fromLTRB(20, 0, 20, 6),
                   child: Text(
-                    'Tap to select. Multiple selections AND together '
-                    '(card must have all selected tags).',
+                    'Pulsa para seleccionar. La tarjeta debe tener todas las etiquetas elegidas.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 11.5,
@@ -3382,7 +3373,7 @@ Future<void> _showTagPickerSheet(
                       TextButton(
                         onPressed: () =>
                             setSheetState(() => draft.clear()),
-                        child: const Text('Clear all'),
+                        child: const Text('Borrar todo'),
                       ),
                       const Spacer(),
                       ElevatedButton(
@@ -3395,7 +3386,7 @@ Future<void> _showTagPickerSheet(
                           }
                           Navigator.of(sheetCtx).pop();
                         },
-                        child: Text('Apply (${draft.length})'),
+                        child: Text('Aplicar (${draft.length})'),
                       ),
                     ],
                   ),
@@ -3454,7 +3445,7 @@ Future<void> showAddToFolderSheet(
                     children: [
                       Expanded(
                         child: Text(
-                          'Add "$itemName" to folder',
+                          'Añadir "$itemName" a una carpeta',
                           style: TextStyle(
                             color: EmberColors.textHigh,
                             fontWeight: FontWeight.w600,
@@ -3514,7 +3505,7 @@ Future<void> showAddToFolderSheet(
                 ListTile(
                   leading: Icon(Icons.add,
                       color: EmberColors.primary),
-                  title: const Text('Create new folder + add'),
+                  title: const Text('Crear carpeta y añadir'),
                   onTap: () async {
                     final name = await _promptFolderName(context);
                     if (name == null || name.trim().isEmpty) return;

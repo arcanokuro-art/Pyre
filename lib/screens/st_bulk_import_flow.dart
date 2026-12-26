@@ -47,7 +47,7 @@ Future<void> runStBulkImport(BuildContext context, AppStore store) async {
       withData: true,
     );
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Could not open picker: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir el selector: $e')));
     return;
   }
   if (result == null || result.files.isEmpty) return;
@@ -121,7 +121,7 @@ Future<void> _runBackupImport(
   final bytes = file.bytes;
   if (bytes == null) {
     messenger.showSnackBar(
-      const SnackBar(content: Text('Could not read the backup file.')),
+      const SnackBar(content: Text('No se pudo leer el archivo de respaldo.')),
     );
     return;
   }
@@ -133,7 +133,7 @@ Future<void> _runBackupImport(
   } catch (e) {
     if (!context.mounted) return;
     messenger.showSnackBar(
-      SnackBar(content: Text('Could not read the backup: $e')),
+      SnackBar(content: Text('No se pudo leer el respaldo: $e')),
     );
     return;
   }
@@ -390,7 +390,7 @@ Future<void> _showBackupSummary(
         children: [
           Icon(Icons.download_done, color: EmberColors.primary, size: 22),
           SizedBox(width: 10),
-          Expanded(child: Text('SillyTavern backup imported')),
+          Expanded(child: Text('Respaldo de SillyTavern importado')),
         ],
       ),
       content: SingleChildScrollView(
@@ -419,7 +419,7 @@ Future<void> _showBackupSummary(
       actions: [
         FilledButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Done'),
+          child: const Text('Listo'),
         ),
       ],
     ),
@@ -453,7 +453,7 @@ Future<StRouteResult> _prepareRouted(
         charaCardData: r.cardData!,
       );
     } catch (e) {
-      return _failedCopy(r, 'Failed to save: $e');
+      return _failedCopy(r, 'Error al guardar: $e');
     }
   }
   // 2026-07-13 (audit round 19, ReDoS): probe loose-file regex artifacts here
@@ -494,7 +494,7 @@ StRouteResult _addRouted(AppStore store, StRouteResult r) {
     }
     return r;
   } catch (e) {
-    return _failedCopy(r, 'Failed to save: $e');
+    return _failedCopy(r, 'Error al guardar: $e');
   }
 }
 
@@ -509,7 +509,7 @@ StRouteResult _byteslessResult(String name) => StRouteResult(
       name: name,
       artifact: StArtifact.unknown,
       ok: false,
-      detail: 'Failed: could not read file bytes',
+      detail: 'Error: no se pudo leer el archivo.',
     );
 
 /// Bottom-sheet summary: a bold one-line rollup + a scrollable per-file list
@@ -550,7 +550,7 @@ Future<void> _showSummary(
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Import from SillyTavern',
+                        'Importar desde SillyTavern',
                         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -594,7 +594,7 @@ Future<void> _showSummary(
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: () => Navigator.pop(sheet),
-                      child: const Text('Done'),
+                      child: const Text('Listo'),
                     ),
                   ),
                 ),

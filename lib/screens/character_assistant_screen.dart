@@ -1913,7 +1913,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final messenger = ScaffoldMessenger.of(context);
       if (_structuredBuilding || _generating) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Already building the sheet…')),
+          const SnackBar(content: Text('Ya se está creando la ficha…')),
         );
         return;
       }
@@ -1922,8 +1922,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         messenger.showSnackBar(
           const SnackBar(
             content: Text(
-              'Nothing to build yet — start a character, '
-              'scenario, or persona first.',
+              'Aún no hay nada que crear. Inicia un personaje, escenario o perfil.',
             ),
           ),
         );
@@ -2782,27 +2781,27 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ListTile(
                 leading: Icon(Icons.badge_outlined,
                     color: EmberColors.primary),
-                title: const Text('Character from library'),
+                title: const Text('Personaje de la biblioteca'),
                 onTap: () => Navigator.pop(sheet, 'char'),
               ),
             if (hasPersonas)
               ListTile(
                 leading: Icon(Icons.person_outline,
                     color: EmberColors.primary),
-                title: const Text('Persona from library'),
+                title: const Text('Perfil de la biblioteca'),
                 onTap: () => Navigator.pop(sheet, 'persona'),
               ),
             if (hasLorebooks)
               ListTile(
                 leading: Icon(Icons.menu_book_outlined,
                     color: EmberColors.primary),
-                title: const Text('Lorebook from library'),
+                title: const Text('Libro de la biblioteca'),
                 onTap: () => Navigator.pop(sheet, 'lorebook'),
               ),
             ListTile(
               leading:
                   Icon(Icons.folder_open_outlined, color: EmberColors.primary),
-              title: const Text('Browse device'),
+              title: const Text('Explorar dispositivo'),
               onTap: () => Navigator.pop(sheet, 'device'),
             ),
           ],
@@ -2830,8 +2829,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final pickedId = await navigator.push<String>(
       MaterialPageRoute(
         builder: (_) => const PersonaPickerScreen(
-          title: 'Attach a persona',
-          subtitle: 'Pick a persona to hand the Creator as a reference.',
+          title: 'Adjuntar perfil',
+          subtitle: 'Elige un perfil como referencia para el creador.',
           showCurrentSelection: false,
         ),
       ),
@@ -2873,7 +2872,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Attach a lorebook',
+                  'Adjuntar libro',
                   style: TextStyle(
                     color: EmberColors.textHigh,
                     fontSize: 16,
@@ -2926,8 +2925,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final pickedId = await navigator.push<String>(
       MaterialPageRoute(
         builder: (_) => const CharacterPickerScreen(
-          title: 'Attach a card',
-          subtitle: 'Pick a character to hand the Creator as a reference.',
+          title: 'Adjuntar tarjeta',
+          subtitle: 'Elige un personaje como referencia para el creador.',
         ),
       ),
     );
@@ -2963,7 +2962,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final bytes = f.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not read file bytes.')),
+          const SnackBar(content: Text('No se pudo leer el archivo.')),
         );
         return;
       }
@@ -2975,14 +2974,14 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             : parseCharaCardPng(bytes);
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('Not a valid chara_card_v2 file: $e')),
+          SnackBar(content: Text('El archivo chara_card_v2 no es válido: $e')),
         );
         return;
       }
       final extracted = buildCardReferenceExtract(f.name, card.raw);
       await _stageCardAttachment(filename: f.name, extracted: extracted);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
     }
   }
 
@@ -2995,12 +2994,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (extracted.length > _bigFileThreshold && mounted) {
       final ok = await confirmDelete(
         context,
-        title: 'Big reference card',
+        title: 'Tarjeta de referencia grande',
         message:
-            'This card is ${(extracted.length / 1000).toStringAsFixed(0)}k chars '
-            '(~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k tokens). '
-            'Some models may reject the request. Pyre never truncates — '
-            'the full content will be sent. Continue?',
+            'Esta tarjeta tiene ${(extracted.length / 1000).toStringAsFixed(0)} mil caracteres (~${(extracted.length / 4 / 1000).toStringAsFixed(0)} mil tokens). Algunos modelos tienen límites de contexto.',
         confirmLabel: 'Attach',
         cancelLabel: 'Cancel',
       );
@@ -3034,7 +3030,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'No provider configured. Open "More → API Connections".',
+            'No hay proveedor configurado. Abre "Más → Conexiones API".',
           ),
         ),
       );
@@ -3074,7 +3070,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       setState(() => _pendingAttachments.add(pending));
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
     }
   }
 
@@ -3095,7 +3091,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final bytes = f.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not read file bytes.')),
+          const SnackBar(content: Text('No se pudo leer el archivo.')),
         );
         return;
       }
@@ -3110,7 +3106,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             messenger.showSnackBar(
               const SnackBar(
                 content: Text(
-                  'PDF appears to be image-only (scanned). Pyre can\'t OCR it — paste the relevant text as a .txt or .md instead.',
+                  'El PDF parece contener solo imágenes. Pyre aún no reconoce texto escaneado. Pega el texto como archivo .txt o .md.',
                 ),
                 duration: Duration(seconds: 6),
               ),
@@ -3119,7 +3115,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('Could not parse the PDF: $e')),
+            SnackBar(content: Text('No se pudo analizar el PDF: $e')),
           );
           return;
         }
@@ -3128,7 +3124,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           content = utf8.decode(bytes);
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('File is not valid UTF-8 text: $e')),
+            SnackBar(content: Text('El archivo no es texto UTF-8 válido: $e')),
           );
           return;
         }
@@ -3140,12 +3136,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (extracted.length > _bigFileThreshold && mounted) {
         final ok = await confirmDelete(
           context,
-          title: 'Big reference document',
+          title: 'Documento de referencia grande',
           message:
-              'This file is ${(extracted.length / 1000).toStringAsFixed(0)}k chars '
-              '(~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k tokens). '
-              'Some models may reject the request. Pyre never truncates — '
-              'the full content will be sent. Continue?',
+              'Este archivo tiene ${(extracted.length / 1000).toStringAsFixed(0)} mil caracteres (~${(extracted.length / 4 / 1000).toStringAsFixed(0)} mil tokens).',
           confirmLabel: 'Attach',
           cancelLabel: 'Cancel',
         );
@@ -3163,7 +3156,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       });
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
     }
   }
 
@@ -3208,7 +3201,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text('Edit ${_humanLabel(key)}'),
+        title: Text('Editar ${_humanLabel(key)}'),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -3219,7 +3212,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'One item per line.',
+                    'Un elemento por línea.',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 )
@@ -3227,7 +3220,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'JSON object. Invalid JSON keeps the previous value.',
+                    'Objeto JSON. Si el JSON no es válido, se conserva el valor anterior.',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 ),
@@ -3248,11 +3241,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text),
-            child: const Text('Save'),
+            child: const Text('Guardar'),
           ),
         ],
       ),
@@ -3326,7 +3319,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           final maxHeight = MediaQuery.of(ctx).size.height * 0.88;
           return AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: Text('Edit lore entry ${index + 1}'),
+            title: Text('Editar entrada ${index + 1}'),
             content: SizedBox(
               width: double.maxFinite,
               child: ConstrainedBox(
@@ -3340,8 +3333,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 1,
                         maxLines: 3,
                         decoration: const InputDecoration(
-                          labelText: 'Trigger keywords',
-                          helperText: 'Comma-separated',
+                          labelText: 'Palabras clave de activación',
+                          helperText: 'Separadas por comas',
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -3350,8 +3343,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 1,
                         maxLines: 3,
                         decoration: const InputDecoration(
-                          labelText: 'Secondary keywords',
-                          helperText: 'Optional comma-separated filters',
+                          labelText: 'Palabras clave secundarias',
+                          helperText: 'Filtros opcionales separados por comas',
                         ),
                         onChanged: (_) => setLocal(() {}),
                       ),
@@ -3359,23 +3352,23 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         const SizedBox(height: 10),
                         DropdownButtonFormField<LoreSelectiveLogic>(
                           initialValue: logic,
-                          decoration: const InputDecoration(labelText: 'Logic'),
+                          decoration: const InputDecoration(labelText: 'Lógica'),
                           items: const [
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.andAny,
-                              child: Text('Any of these'),
+                              child: Text('Cualquiera de estas'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.andAll,
-                              child: Text('All of these'),
+                              child: Text('Todas estas'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.notAny,
-                              child: Text('None of these'),
+                              child: Text('Ninguna de estas'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.notAll,
-                              child: Text('Not all of these'),
+                              child: Text('No todas estas'),
                             ),
                           ],
                           onChanged: (v) => setLocal(
@@ -3389,27 +3382,27 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 5,
                         maxLines: 12,
                         decoration: const InputDecoration(
-                          labelText: 'Content to inject',
+                          labelText: 'Contenido para insertar',
                           border: OutlineInputBorder(),
                         ),
                       ),
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,
                         value: constant,
-                        title: const Text('Always inject (constant)'),
+                        title: const Text('Insertar siempre (constante)'),
                         onChanged: (v) => setLocal(() => constant = v ?? false),
                       ),
                       TextField(
                         controller: orderCtl,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
-                          labelText: 'Order',
-                          helperText: 'Higher priority entries inject later',
+                          labelText: 'Orden',
+                          helperText: 'Las entradas de mayor prioridad se insertan después',
                         ),
                       ),
                       Row(
                         children: [
-                          const Expanded(child: Text('Case sensitive')),
+                          const Expanded(child: Text('Distinguir mayúsculas')),
                           TextButton(
                             onPressed: () => setLocal(
                               () => caseSensitive = triNext(caseSensitive),
@@ -3420,7 +3413,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                       ),
                       Row(
                         children: [
-                          const Expanded(child: Text('Match whole words')),
+                          const Expanded(child: Text('Coincidir con palabras completas')),
                           TextButton(
                             onPressed: () => setLocal(
                               () => matchWholeWords = triNext(matchWholeWords),
@@ -3432,7 +3425,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         value: useProbability,
-                        title: const Text('Use trigger chance'),
+                        title: const Text('Usar probabilidad de activación'),
                         onChanged: (v) => setLocal(() => useProbability = v),
                       ),
                       if (useProbability)
@@ -3469,15 +3462,15 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   delete = true;
                   Navigator.pop(ctx, true);
                 },
-                child: const Text('Delete'),
+                child: const Text('Eliminar'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel'),
+                child: const Text('Cancelar'),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Save'),
+                child: const Text('Guardar'),
               ),
             ],
           );
@@ -3560,7 +3553,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Alternative Greetings',
+                          'Saludos alternativos',
                           style: TextStyle(
                             color: EmberColors.textHigh,
                             fontSize: 17,
@@ -3579,9 +3572,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: Text(
-                    'Extra opening scenes the runtime can pick between. '
-                    'Each one stands alone — same **bold** / *italic* '
-                    'discipline as the canonical first message.',
+                    'Escenas iniciales adicionales entre las que puede elegir la aplicación. Cada una funciona por sí sola y admite **negritas** y *cursivas*.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -3609,7 +3600,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'GREETING ${i + 1}',
+                                  'SALUDO ${i + 1}',
                                   style: TextStyle(
                                     color: EmberColors.primary.withValues(
                                       alpha: 0.8,
@@ -3626,7 +3617,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                                   size: 18,
                                 ),
                                 color: EmberColors.textMid,
-                                tooltip: 'Remove this greeting',
+                                tooltip: 'Quitar este saludo',
                                 onPressed: controllers.length > 1
                                     ? () {
                                         setLocal(() {
@@ -3649,8 +3640,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                             ),
                             decoration: InputDecoration(
                               hintText:
-                                  '*She glances up from the counter.* '
-                                  '**"Back again?"**',
+                                  '*Levanta la mirada del mostrador.* **"¿Otra vez tú?"**',
                               hintStyle: TextStyle(
                                 color: EmberColors.textDim,
                                 fontSize: 12,
@@ -3695,7 +3685,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.add, size: 18),
-                      label: const Text('Add greeting'),
+                      label: const Text('Añadir saludo'),
                       onPressed: () {
                         setLocal(() {
                           controllers.add(TextEditingController());
@@ -3711,12 +3701,12 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     children: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text('Cancel'),
+                        child: const Text('Cancelar'),
                       ),
                       const SizedBox(width: 4),
                       ElevatedButton(
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Save'),
+                        child: const Text('Guardar'),
                       ),
                     ],
                   ),
@@ -3894,7 +3884,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             if (canRetry)
               ListTile(
                 leading: Icon(Icons.refresh, color: EmberColors.primary),
-                title: const Text('Retry (regenerate this reply)'),
+                title: const Text('Reintentar (regenerar esta respuesta)'),
                 onTap: () {
                   Navigator.pop(sheet);
                   _retry();
@@ -3902,21 +3892,21 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.copy),
-              title: const Text('Copy text'),
+              title: const Text('Copiar texto'),
               onTap: () async {
                 Navigator.pop(sheet);
                 await Clipboard.setData(ClipboardData(text: m.content));
                 messenger.showSnackBar(
-                  const SnackBar(content: Text('Copied.')),
+                  const SnackBar(content: Text('Copiado.')),
                 );
               },
             ),
             if (isUser)
               ListTile(
                 leading: const Icon(Icons.edit_outlined),
-                title: const Text('Edit + re-run from here'),
+                title: const Text('Editar y volver a generar desde aquí'),
                 subtitle: Text(
-                  'Replaces your message and drops everything that came after — the assistant generates a fresh reply.',
+                  'Sustituye tu mensaje y elimina lo posterior. El asistente genera una respuesta nueva.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                 ),
                 onTap: () {
@@ -3939,7 +3929,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   ),
                   subtitle: cascade
                       ? Text(
-                          'Chat Settings → Delete behavior is on "This and after".',
+                          'Ajustes del chat → La eliminación está configurada como "Este y posteriores".',
                           style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 11,
@@ -3951,9 +3941,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     if (cascade) {
                       final ok = await confirmDelete(
                         context,
-                        title: 'Delete this and all messages after?',
+                        title: '¿Eliminar este mensaje y todos los siguientes?',
                         message:
-                            'You\'ll lose this message and every reply that came after it.',
+                            'Perderás este mensaje y todas las respuestas posteriores.',
                       );
                       if (!ok) return;
                     }
@@ -3979,7 +3969,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Edit your message'),
+        title: const Text('Editar tu mensaje'),
         content: TextField(
           controller: ctl,
           autofocus: true,
@@ -3990,11 +3980,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Save & re-run'),
+            child: const Text('Guardar y regenerar'),
           ),
         ],
       ),
@@ -4313,7 +4303,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'Nothing to save yet — build the card first (tell me when you\'re ready, or type /build).',
+            'Aún no hay nada que guardar. Crea primero la tarjeta con /build.',
           ),
         ),
       );
@@ -4441,7 +4431,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final messenger = ScaffoldMessenger.of(context);
     if (entries.isEmpty) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Add at least one lore entry first.')),
+        const SnackBar(content: Text('Añade primero al menos una entrada.')),
       );
       return;
     }
@@ -4460,7 +4450,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Updated ${target.name}.'),
+          content: Text('${target.name} actualizado.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -4477,7 +4467,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (!mounted) return;
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Saved ${book.name} to Lorebooks.'),
+        content: Text('${book.name} guardado en libros de conocimientos.'),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -4538,24 +4528,22 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Save your edits'),
+        title: const Text('Guardar cambios'),
         content: Text(
-          'You\'re editing an existing $noun. Overwrite the original, or '
-          'save your changes as a new copy and leave the original $noun '
-          'untouched?',
+          'Estás editando un elemento existente ($noun). ¿Quieres sobrescribirlo o guardar una copia nueva y conservar el original?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, _SaveMode.overwrite),
-            child: const Text('Overwrite original'),
+            child: const Text('Sobrescribir original'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, _SaveMode.copy),
-            child: const Text('Save as a copy'),
+            child: const Text('Guardar como copia'),
           ),
         ],
       ),
@@ -4639,7 +4627,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (mounted) Navigator.of(context).pop();
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Saved $name as a new persona.'),
+          content: Text('$name guardado como perfil nuevo.'),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 3),
         ),
@@ -4729,7 +4717,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       c = characterFromCharaCard(cc);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not build card from canvas: $e')),
+        SnackBar(content: Text('No se pudo crear la tarjeta desde el lienzo: $e')),
       );
       return;
     }
@@ -4876,7 +4864,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (mounted) Navigator.of(context).pop();
         messenger.showSnackBar(
           SnackBar(
-            content: Text('Saved ${c.name} to your characters.'),
+            content: Text('${c.name} guardado en tus personajes.'),
             behavior: SnackBarBehavior.floating,
             duration: const Duration(seconds: 3),
           ),
@@ -4891,7 +4879,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (avatarPng == null) {
           messenger.showSnackBar(
             const SnackBar(
-              content: Text('Pick an avatar before exporting as PNG.'),
+              content: Text('Elige un avatar antes de exportar como PNG.'),
             ),
           );
           return;
@@ -4920,7 +4908,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             // Web has no filesystem — trigger a real browser download.
             downloadBytesToBrowser(pngBytes, filename, 'image/png');
             messenger.showSnackBar(
-              SnackBar(content: Text('Downloading $filename')),
+              SnackBar(content: Text('Descargando $filename')),
             );
           } else {
             final dir = await getApplicationDocumentsDirectory();
@@ -4934,13 +4922,13 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               await Share.shareXFiles(
                 [XFile(file.path, mimeType: 'image/png')],
                 subject: '${c.name} — Pyre card',
-                text: 'Character card exported from Pyre.',
+                text: 'Tarjeta de personaje exportada desde Pyre.',
               );
             } catch (e) {
               messenger.showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Share failed: $e — file saved to ${file.path}',
+                    'Error al compartir: $e · archivo guardado en ${file.path}',
                   ),
                 ),
               );
@@ -4948,7 +4936,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('PNG export failed: $e')),
+            SnackBar(content: Text('Error al exportar PNG: $e')),
           );
         }
         break;
@@ -5005,24 +4993,24 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Rename session'),
+        title: const Text('Renombrar sesión'),
         content: TextField(
           controller: ctl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Session title'),
+          decoration: const InputDecoration(hintText: 'Título de sesión'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ''),
-            child: const Text('Reset'),
+            child: const Text('Restablecer'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Save'),
+            child: const Text('Guardar'),
           ),
         ],
       ),
@@ -5037,7 +5025,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   Future<void> _deleteSessionPrompt(CreatorSession s) async {
     final ok = await confirmDelete(
       context,
-      title: 'Delete session?',
+      title: '¿Eliminar sesión?',
       message:
           'This deletes the conversation and the canvas for "${s.derivedTitle()}". Saved characters are NOT removed.',
       confirmLabel: 'Delete',
@@ -5085,7 +5073,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         // and the Sheet/Chat toggle collide into garbled overlapping
         // text on small phones.
         title: const Text(
-          'Character Creator',
+          'Creador de personajes',
           overflow: TextOverflow.ellipsis,
           softWrap: false,
         ),
@@ -5140,7 +5128,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ),
             ),
           IconButton(
-            tooltip: 'Creator help',
+            tooltip: 'Ayuda del creador',
             icon: const Icon(Icons.help_outline, size: 20),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -5327,7 +5315,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                                     ),
                                     icon: const Icon(Icons.refresh, size: 14),
                                     label: const Text(
-                                      'Retry',
+                                      'Reintentar',
                                       style: TextStyle(fontSize: 12),
                                     ),
                                     onPressed: _retry,
@@ -5393,7 +5381,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                             ),
                             SizedBox(width: 6),
                             Text(
-                              'Jump to bottom',
+                              'Ir al final',
                               style: TextStyle(
                                 color: EmberColors.primary,
                                 fontSize: 12,
@@ -5420,7 +5408,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
             child: Text(
-              'Tell me when to build the sheet, or type /build',
+              'Indica cuándo crear la ficha o escribe /build',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 11, color: EmberColors.textDim),
             ),
@@ -5484,7 +5472,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   child: Padding(
                     padding: EdgeInsets.all(32),
                     child: Text(
-                      'The sheet stays empty while we talk — I write every field in one go once you\'re ready to build (say the word, or type /build). It\'ll fill in here then, ready to review before you save.',
+                      'La ficha queda vacía durante la conversación. Escribo todos los campos cuando lo indiques.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: EmberColors.textMid),
                     ),
@@ -5608,7 +5596,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     Expanded(
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.chat_bubble_outline, size: 16),
-                        label: const Text('Keep chatting'),
+                        label: const Text('Seguir conversando'),
                         onPressed: () => setState(() => _showCanvas = false),
                       ),
                     ),
@@ -5698,7 +5686,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                     child: Row(
                       children: [
                         const Text(
-                          'Sessions',
+                          'Sesiones',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -5729,7 +5717,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                   ),
                   TextButton.icon(
                     icon: const Icon(Icons.add, size: 16),
-                    label: const Text('New'),
+                    label: const Text('Nuevo'),
                     onPressed: widget.onNewSession,
                   ),
                 ],
@@ -5742,7 +5730,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                 onChanged: (v) => setState(() => _query = v.trim()),
                 style: const TextStyle(fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Search sessions…',
+                  hintText: 'Buscar sesiones…',
                   hintStyle: const TextStyle(fontSize: 13),
                   prefixIcon: Icon(
                     Icons.search,
@@ -5778,7 +5766,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                         padding: const EdgeInsets.all(24),
                         child: Text(
                           _query.isEmpty
-                              ? 'No sessions yet. Start chatting and one will appear here.'
+                              ? 'Aún no hay sesiones. Inicia una conversación para crear una.'
                               : 'No sessions match "$_query".',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: EmberColors.textDim),
@@ -5822,7 +5810,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                             ),
                           ),
                           trailing: PopupMenuButton<String>(
-                            tooltip: 'Session',
+                            tooltip: 'Sesión',
                             icon: Icon(
                               Icons.more_vert,
                               size: 18,
@@ -5855,11 +5843,11 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                               ),
                               const PopupMenuItem(
                                 value: 'rename',
-                                child: Text('Rename'),
+                                child: Text('Renombrar'),
                               ),
                               const PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text('Eliminar'),
                               ),
                             ],
                           ),
@@ -5939,7 +5927,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
         children: [
           _CanvasField(
             fieldKey: _CharacterAssistantScreenState._canvasLorebookNameKey,
-            label: 'Lorebook name',
+            label: 'Nombre del libro',
             value: name is String && name.trim().isNotEmpty
                 ? name
                 : 'New lorebook',
@@ -5954,7 +5942,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
-              'ENTRIES',
+              'ENTRADAS',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -5972,7 +5960,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
                 border: Border.all(color: EmberColors.stroke),
               ),
               child: Text(
-                'No entries yet. Chat about the world, then type /entry when one is ready.',
+                'Aún no hay entradas. Habla del mundo y escribe /entry cuando quieras crear una.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 13),
               ),
             )
@@ -6079,7 +6067,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'ADVANCED SETTINGS',
+                    'AJUSTES AVANZADOS',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontWeight: FontWeight.w700,
@@ -6276,7 +6264,7 @@ class _CanvasField extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'GREETING ${i + 1}',
+                            'SALUDO ${i + 1}',
                             style: TextStyle(
                               color: EmberColors.primary.withValues(alpha: 0.8),
                               fontWeight: FontWeight.w700,
@@ -6474,9 +6462,9 @@ class _LorebookEntryCanvasCard extends StatelessWidget {
                         '${_logicLabel(entry.selectiveLogic)}: ${entry.secondaryKeys.take(4).join(', ')}',
                   ),
                 if (entry.order != 0)
-                  _LoreMetaPill(text: 'order ${entry.order}'),
+                  _LoreMetaPill(text: 'orden ${entry.order}'),
                 if (entry.useProbability)
-                  _LoreMetaPill(text: 'chance ${entry.probability}%'),
+                  _LoreMetaPill(text: 'probabilidad ${entry.probability}%'),
                 if (entry.caseSensitive != null)
                   _LoreMetaPill(
                     text: entry.caseSensitive!
@@ -6559,7 +6547,7 @@ class _ModeChoiceRow extends StatelessWidget {
         children: [
           ElevatedButton.icon(
             icon: const Icon(Icons.person_outline, size: 18),
-            label: const Text('Build a character'),
+            label: const Text('Crear un personaje'),
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -6567,7 +6555,7 @@ class _ModeChoiceRow extends StatelessWidget {
           ),
           OutlinedButton.icon(
             icon: const Icon(Icons.menu_book_outlined, size: 18),
-            label: const Text('Build a scenario'),
+            label: const Text('Crear un escenario'),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -6694,7 +6682,7 @@ class _InputBar extends StatelessWidget {
                 // Single `+` button — popup with named attach options. Mirrors
                 // the ChatGPT mobile pattern.
                 PopupMenuButton<String>(
-                  tooltip: 'Attach',
+                  tooltip: 'Adjuntar',
                   icon: Icon(
                     Icons.add_circle_outline,
                     color: EmberColors.textMid,
@@ -6721,7 +6709,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.image_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach image'),
+                          Text('Adjuntar imagen'),
                         ],
                       ),
                     ),
@@ -6731,7 +6719,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.badge_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach card / persona / lorebook'),
+                          Text('Adjuntar tarjeta, perfil o libro'),
                         ],
                       ),
                     ),
@@ -6741,7 +6729,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.description_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach document'),
+                          Text('Adjuntar documento'),
                         ],
                       ),
                     ),
@@ -6781,7 +6769,7 @@ class _InputBar extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: modeLocked
                             ? 'Pick what to build above to begin…'
-                            : 'Reply to the assistant…',
+                            : 'Responder al asistente…',
                         isDense: true,
                       ),
                     ),
@@ -6799,7 +6787,7 @@ class _InputBar extends StatelessWidget {
                       backgroundColor: EmberColors.danger,
                     ),
                     icon: const Icon(Icons.stop, color: Colors.white),
-                    tooltip: 'Stop generating',
+                    tooltip: 'Detener generación',
                   )
                 else
                   IconButton.filled(
@@ -7729,7 +7717,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
       setState(() => _avatar = bytes);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not pick image: $e')),
+        SnackBar(content: Text('No se pudo elegir la imagen: $e')),
       );
     }
   }
@@ -7864,7 +7852,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$filledFields fields filled'
+                          '$filledFields campos completados'
                           '${tags.isNotEmpty ? ' · ${tags.length} tags' : ''}',
                           style: TextStyle(
                             color: EmberColors.textDim,
@@ -7919,7 +7907,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                     : 'Linked lorebooks',
                 sublabel:
                     'Bind a world so it travels with this ${widget.personaMode ? 'persona' : 'card'} '
-                    '(optional — you can change this later in the editor).',
+                    'Opcional. Puedes cambiarlo después en el editor.',
                 onChanged: (ids) => setState(() => _lorebookIds = ids),
               ),
             ),
@@ -7938,7 +7926,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           width: double.infinity,
                           child: ElevatedButton.icon(
                             icon: const Icon(Icons.person_outline, size: 16),
-                            label: const Text('Save persona'),
+                            label: const Text('Guardar perfil'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.library),
@@ -7948,8 +7936,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Text(
-                            'The avatar is optional — you can pick one now '
-                            'or add it later from the Personas list.',
+                            'El avatar es opcional. Puedes elegirlo ahora o añadirlo después desde la lista de perfiles.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: EmberColors.textDim,
@@ -7973,7 +7960,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                               Icons.chat_bubble_outline,
                               size: 16,
                             ),
-                            label: const Text('Save & start chat'),
+                            label: const Text('Guardar e iniciar chat'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.startChat),
@@ -8007,7 +7994,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                             // after finishing the card via Creator is
                             // busywork. New action just saves and goes
                             // back to Characters.
-                            label: const Text('Just save it'),
+                            label: const Text('Solo guardar'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.library),
@@ -8018,8 +8005,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Text(
                             !_hasAvatarForExport
-                                ? 'PNG export needs an avatar image so the chara_card_v2 metadata can be embedded.'
-                                : 'PNG is saved to PyreExports and opened in your share sheet.',
+                                ? 'La exportación PNG necesita un avatar para incluir los metadatos chara_card_v2.'
+                                : 'El PNG se guarda en PyreExports y se abre en el menú para compartir.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: EmberColors.textDim,

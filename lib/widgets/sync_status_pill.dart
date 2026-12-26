@@ -116,7 +116,7 @@ class SyncStatusPill extends StatelessWidget {
           label = 'Update app';
           color = EmberColors.primary;
           tooltip =
-              'The PC is running a newer Pyre. Update this app to stay in sync.';
+              'La PC usa una versión más reciente de Pyre. Actualiza esta aplicación para sincronizar.';
         } else if (eng.lastSuccessAt != null) {
           icon = Icons.check_circle_outline;
           label = 'Synced ${relativeSyncTime(DateTime.now(), eng.lastSuccessAt!)}';

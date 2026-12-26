@@ -1,3 +1,4 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'dart:io' show Platform, exit;
 import 'dart:typed_data';
 
@@ -80,6 +81,9 @@ Future<void> main() async {
       await PyreNative.initialize();
     } catch (_) {
       runApp(const MaterialApp(
+            locale: const Locale('es', 'MX'),
+            supportedLocales: const [Locale('es', 'MX')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(body: Center(
           child: Text('No se pudo iniciar el núcleo nativo de Pyre. Reinstala la aplicación.'),
         )),
@@ -314,8 +318,7 @@ Future<void> _scheduleUpdateCheck(AppStore store) async {
   final controller = messenger.showSnackBar(
     SnackBar(
       content: Text(
-        'Pyre ${info.latestVersion} is out'
-        '${info.notes.isNotEmpty ? " — ${info.notes}" : ""}',
+        'Pyre ${info.latestVersion} está disponible${info.notes.isNotEmpty ? " — ${info.notes}" : ""}',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -326,7 +329,7 @@ Future<void> _scheduleUpdateCheck(AppStore store) async {
       action: info.url.isEmpty
           ? null
           : SnackBarAction(
-              label: 'View',
+              label: 'Ver',
               onPressed: () async {
                 store.dismissUpdate(info.latestVersion);
                 final uri = Uri.tryParse(info.url);
@@ -516,17 +519,17 @@ Future<http.Response> _fetchCardCapped(Uri target) async {
     final request = http.Request('GET', target)..followRedirects = false;
     final streamed = await client.send(request);
     if (streamed.statusCode >= 300 && streamed.statusCode < 400) {
-      throw "Couldn't import — the link redirected to another address.";
+      throw "No se pudo importar: el enlace redirigió a otra dirección.";
     }
     final declared = streamed.contentLength;
     if (declared != null && declared > _kMaxImportCardBytes) {
-      throw "Couldn't import — file is too large.";
+      throw "No se pudo importar: el archivo es demasiado grande.";
     }
     final builder = BytesBuilder(copy: false);
     await for (final chunk in streamed.stream) {
       builder.add(chunk);
       if (builder.length > _kMaxImportCardBytes) {
-        throw "Couldn't import — file is too large.";
+        throw "No se pudo importar: el archivo es demasiado grande.";
       }
     }
     return http.Response.bytes(
@@ -624,6 +627,9 @@ class _PyreAppState extends State<PyreApp>
       child: Consumer<AppStore>(
         builder: (context, store, _) {
           return MaterialApp(
+            locale: const Locale('es', 'MX'),
+            supportedLocales: const [Locale('es', 'MX')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
             title: 'Pyre',
             debugShowCheckedModeBanner: false,
             // Wave CY.18.1.3: re-evaluated on every rebuild. EmberColors.*
@@ -1089,9 +1095,7 @@ class _RootShellState extends State<RootShell> {
           const SnackBar(
             duration: Duration(seconds: 8),
             content: Text(
-                "Couldn't save your changes — check that the device isn't "
-                'out of storage. Your work is still here for now, but it '
-                'may not survive a restart until a save succeeds.'),
+                'No se pudieron guardar los cambios. Revisa el espacio disponible en el dispositivo. Tu trabajo sigue aquí por ahora, pero podría perderse al reiniciar hasta que se guarde correctamente.'),
           ),
         );
       });
@@ -1179,9 +1183,9 @@ class _SystemTray extends WindowListener with tray.TrayListener {
       await tray.trayManager.setIcon(iconAsset, isTemplate: false);
       await tray.trayManager.setToolTip('Pyre');
       await tray.trayManager.setContextMenu(tray.Menu(items: [
-        tray.MenuItem(key: 'show', label: 'Show Pyre'),
+        tray.MenuItem(key: 'show', label: 'Mostrar Pyre'),
         tray.MenuItem.separator(),
-        tray.MenuItem(key: 'quit', label: 'Quit'),
+        tray.MenuItem(key: 'quit', label: 'Salir'),
       ]));
       tray.trayManager.addListener(instance);
       return true;

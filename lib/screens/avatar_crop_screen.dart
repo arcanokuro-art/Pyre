@@ -42,14 +42,14 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
       final image = await boundary.toImage(pixelRatio: 2);
       final bytes =
           await image.toByteData(format: ui.ImageByteFormat.png);
-      if (bytes == null) throw 'failed to encode';
+      if (bytes == null) throw 'No se pudo codificar';
       final data = bytes.buffer.asUint8List();
       if (!mounted) return;
       Navigator.of(context).pop(data);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Crop failed: $e')));
+          .showSnackBar(SnackBar(content: Text('Error al recortar: $e')));
       setState(() => _saving = false);
     }
   }
@@ -59,11 +59,11 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
     return Scaffold(
       backgroundColor: EmberColors.bgDeep,
       appBar: AppBar(
-        title: const Text('Crop avatar'),
+        title: const Text('Recortar avatar'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: 'Reset',
+            tooltip: 'Restablecer',
             onPressed: () => _tx.value = Matrix4.identity(),
           ),
         ],
@@ -74,7 +74,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
           children: [
             const SizedBox(height: 16),
             Text(
-              'Pinch to zoom · drag to position',
+              'Pellizca para ampliar y arrastra para colocar',
               style: TextStyle(color: EmberColors.textMid),
             ),
             const SizedBox(height: 16),
@@ -109,12 +109,12 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
                   onPressed: _saving
                       ? null
                       : () => Navigator.of(context).pop(null),
-                  child: const Text('Cancel'),
+                  child: const Text('Cancelar'),
                 ),
                 const SizedBox(width: 16),
                 ElevatedButton.icon(
                   icon: const Icon(Icons.check),
-                  label: const Text('Use this crop'),
+                  label: const Text('Usar este recorte'),
                   onPressed: _saving ? null : _save,
                 ),
               ],

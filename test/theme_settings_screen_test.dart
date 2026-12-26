@@ -140,7 +140,7 @@ void main() {
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      expect(find.text('Match theme'), findsOneWidget);
+      expect(find.text('Coincidir con el tema'), findsOneWidget);
 
       await store.flushPersist();
     });
@@ -181,7 +181,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the "Match theme" ChoiceChip.
-      await tester.tap(find.text('Match theme'));
+      await tester.tap(find.text('Coincidir con el tema'));
       await tester.pumpAndSettle();
 
       expect(store.uiPrefs.accentArgb, isNull);

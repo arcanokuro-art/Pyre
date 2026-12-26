@@ -437,7 +437,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
       store.saveDraft(composed);
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text(
-            'Draft saved. Resume from Create → Resume draft.'),
+            'Borrador guardado. Continúa desde Crear → Reanudar borrador.'),
         duration: Duration(seconds: 2),
       ));
     } else {
@@ -474,7 +474,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
       appBar: AppBar(
         title: Text(
           isOverride
-              ? 'Edit (this chat only)'
+              ? 'Editar (solo este chat)'
               : isDraft
                   ? 'New character'
                   : 'Edit character',
@@ -491,12 +491,12 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 isLabelVisible: draftCount > 1,
                 child: const Icon(Icons.drafts_outlined),
               ),
-              tooltip: 'Drafts',
+              tooltip: 'Borradores',
               onPressed: _showDraftsSheet,
             ),
           IconButton(
             icon: const Icon(Icons.save),
-            tooltip: 'Save',
+            tooltip: 'Guardar',
             onPressed: _save,
           ),
         ],
@@ -530,7 +530,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                   children: [
                     ElevatedButton.icon(
                       icon: const Icon(Icons.image_outlined, size: 14),
-                      label: const Text('Change avatar'),
+                      label: const Text('Cambiar avatar'),
                       onPressed: _pickAndCropAvatar,
                     ),
                     TextButton(
@@ -540,7 +540,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                       onPressed: _avatar != null && _avatar!.isNotEmpty
                           ? _recropAvatar
                           : null,
-                      child: const Text('Recrop'),
+                      child: const Text('Recortar de nuevo'),
                     ),
                   ],
                 ),
@@ -549,7 +549,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 // this character's chat-bubble tint — group chats tell
                 // speakers apart at a glance. Default = the global AI bubble
                 // color from Customize Chat. Same palette/row as there.
-                Text('Chat bubble color',
+                Text('Color de la burbuja del chat',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 13)),
                 const SizedBox(height: 6),
@@ -568,7 +568,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
-                      'Card weight: $label',
+                      'Peso de la tarjeta: $label',
                       style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 11,
@@ -590,13 +590,13 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // builds with the AI and then opens the manual editor sees
           // the same field flow they just lived through.
           _sectionHeader('Identity'),
-          _LabeledField(label: 'Name', controller: name),
+          _LabeledField(label: 'Nombre', controller: name),
 
           // ---- Description & World ----
           _sectionHeader('Description & World'),
           _LabeledField(
-              label: 'Description', controller: description, maxLines: 6),
-          _LabeledField(label: 'Scenario', controller: scenario, maxLines: 4),
+              label: 'Descripción', controller: description, maxLines: 6),
+          _LabeledField(label: 'Escenario', controller: scenario, maxLines: 4),
 
           // ---- Greeting ----
           // Wave BI: alternate greetings MOVED to Advanced to match
@@ -604,22 +604,22 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // and the field clutters the main flow.
           _sectionHeader('Greeting'),
           _LabeledField(
-            label: 'First message',
+            label: 'Primer mensaje',
             controller: firstMes,
             maxLines: 6,
           ),
           _LabeledField(
-              label: 'Example dialogue', controller: mesExample, maxLines: 6),
+              label: 'Diálogo de ejemplo', controller: mesExample, maxLines: 6),
 
           // ---- Card metadata ----
           // Wave BI: tags, tagline, creator_notes grouped together.
           // These three are what surface in card lists / discovery,
           // not in-character content. Order matches Creator Sheet.
           _sectionHeader('Card metadata'),
-          _LabeledField(label: 'Tags (comma-separated)', controller: tagsCsv),
-          _LabeledField(label: 'Tagline', controller: tagline),
+          _LabeledField(label: 'Etiquetas (separadas por comas)', controller: tagsCsv),
+          _LabeledField(label: 'Frase breve', controller: tagline),
           _LabeledField(
-              label: 'Creator notes',
+              label: 'Notas del creador',
               controller: creatorNotes,
               maxLines: 4),
 
@@ -670,7 +670,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
               tilePadding: EdgeInsets.zero,
               childrenPadding: EdgeInsets.zero,
               title: Text(
-                'ADVANCED',
+                'AVANZADO',
                 style: TextStyle(
                   color: EmberColors.primary,
                   fontWeight: FontWeight.w700,
@@ -679,9 +679,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 ),
               ),
               subtitle: Text(
-                'Personality (kept empty by spec), system prompts, '
-                'alternate greetings, talkativeness, depth prompt, '
-                'raw extensions.',
+                'Personalidad (vacía según la especificación), instrucciones del sistema, saludos alternativos, locuacidad, instrucción de profundidad y extensiones sin procesar.',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 11, height: 1.4),
               ),
@@ -693,15 +691,15 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 // who import an existing card may have legacy content
                 // here — preserve it but don't surface in the main flow.
                 _LabeledField(
-                    label: 'Personality (legacy field — usually empty)',
+                    label: 'Personalidad (campo anterior, normalmente vacío)',
                     controller: personality,
                     maxLines: 4),
                 _LabeledField(
-                    label: 'System prompt override',
+                    label: 'Sustitución del mensaje del sistema',
                     controller: systemPrompt,
                     maxLines: 4),
                 _LabeledField(
-                    label: 'Post-history instructions',
+                    label: 'Instrucciones posteriores al historial',
                     controller: postHistory,
                     maxLines: 4),
                 // Wave BI: alternate greetings moved here from main
@@ -711,9 +709,9 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                   controllers: _greetingCtls,
                   onChanged: () => setState(() {}),
                 ),
-                _LabeledField(label: 'Creator', controller: creator),
+                _LabeledField(label: 'Creador', controller: creator),
                 _LabeledField(
-                    label: 'Character version', controller: characterVersion),
+                    label: 'Versión del personaje', controller: characterVersion),
                 // Wave BJ: Talkativeness slider, Depth prompt fields,
                 // and Extensions raw-JSON were removed. Niche fields
                 // that almost nobody used and that added a wall of
@@ -728,7 +726,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                'Edits here only affect this chat. They do not touch the global character.',
+                'Estos cambios solo afectan a este chat. No modifican el personaje global.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -762,7 +760,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Drafts',
+                    'Borradores',
                     style: TextStyle(
                       color: EmberColors.textHigh,
                       fontSize: 17,
@@ -776,8 +774,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'In-progress cards saved automatically as you type. '
-                    'Tap to switch; long-press to delete.',
+                    'Los borradores se guardan mientras escribes. Pulsa para cambiar o mantén pulsado para eliminar.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -825,7 +822,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                           : null,
                       trailing: isCurrent
                           ? Text(
-                              'editing',
+                              'editando',
                               style: TextStyle(
                                 color: EmberColors.primary,
                                 fontSize: 11,
@@ -855,14 +852,13 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                           context: context,
                           builder: (ctx) => AlertDialog(
                             backgroundColor: EmberColors.bgPanel,
-                            title: const Text('Delete draft?'),
+                            title: const Text('¿Eliminar el borrador?'),
                             content: Text(
-                                'Permanently discard "$title"? '
-                                'This cannot be undone.'),
+                                '¿Descartar permanentemente "$title"? Esta acción no se puede deshacer.'),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(ctx),
-                                child: const Text('Cancel'),
+                                child: const Text('Cancelar'),
                               ),
                               ElevatedButton(
                                 style: ElevatedButton.styleFrom(
@@ -878,7 +874,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                                     Navigator.of(context).pop();
                                   }
                                 },
-                                child: const Text('Delete'),
+                                child: const Text('Eliminar'),
                               ),
                             ],
                           ),
@@ -892,7 +888,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                 Padding(
                   padding: EdgeInsets.all(20),
                   child: Text(
-                    'No drafts yet.',
+                    'Aún no hay borradores.',
                     style: TextStyle(
                         color: EmberColors.textDim, fontSize: 13),
                   ),
@@ -974,7 +970,7 @@ class _GreetingsEditor extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(bottom: 6, left: 4),
             child: Text(
-              'Alternate greetings',
+              'Saludos alternativos',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -998,7 +994,7 @@ class _GreetingsEditor extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'GREETING ${i + 1}',
+                            'SALUDO ${i + 1}',
                             style: TextStyle(
                               color:
                                   EmberColors.primary.withValues(alpha: 0.8),
@@ -1011,7 +1007,7 @@ class _GreetingsEditor extends StatelessWidget {
                         IconButton(
                           icon: const Icon(Icons.delete_outline, size: 18),
                           color: EmberColors.textMid,
-                          tooltip: 'Remove this greeting',
+                          tooltip: 'Quitar este saludo',
                           onPressed: controllers.length > 1
                               ? () {
                                   // H-2: drop any autosave listener before
@@ -1034,7 +1030,7 @@ class _GreetingsEditor extends StatelessWidget {
                         height: 1.4,
                       ),
                       decoration: const InputDecoration(
-                        hintText: '*She glances up.* **"Back again?"**',
+                        hintText: '*Levanta la mirada del mostrador.* **"¿Otra vez tú?"**',
                         border: OutlineInputBorder(),
                         isDense: true,
                       ),
@@ -1047,7 +1043,7 @@ class _GreetingsEditor extends StatelessWidget {
             width: double.infinity,
             child: OutlinedButton.icon(
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('Add greeting'),
+              label: const Text('Añadir saludo'),
               onPressed: () {
                 controllers.add(TextEditingController());
                 onChanged();

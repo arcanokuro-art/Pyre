@@ -49,7 +49,7 @@ Future<bool?> showSyncConflictDialog(
     barrierDismissible: true,
     builder: (ctx) {
       return AlertDialog(
-        title: const Text('Sync conflict'),
+        title: const Text('Conflicto de sincronización'),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 360, maxWidth: 420),
           child: Column(
@@ -99,15 +99,15 @@ Future<bool?> showSyncConflictDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(null),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Keep this device'),
+            child: const Text('Conservar este dispositivo'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Take other device'),
+            child: const Text('Usar el otro dispositivo'),
           ),
         ],
       );

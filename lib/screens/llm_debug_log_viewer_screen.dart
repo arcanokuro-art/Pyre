@@ -58,7 +58,7 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
       SnackBar(
         content: Text(bytes == 0
             ? 'Nothing logged yet.'
-            : 'Copied $bytes B of diagnostics to clipboard.'),
+            : 'Se copiaron $bytes B de diagnósticos al portapapeles.'),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -70,18 +70,17 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Clear diagnostics log?'),
+        title: const Text('¿Borrar registro de diagnóstico?'),
         content: const Text(
-            'Deletes every captured request/response on this device. This '
-            "can't be undone."),
+            'Elimina todas las solicitudes y respuestas capturadas en este dispositivo. No se puede deshacer.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Quitar'),
           ),
         ],
       ),
@@ -90,7 +89,7 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
     await LlmDebugLog.instance.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('Diagnostics log cleared.')),
+      const SnackBar(content: Text('Registro de diagnóstico borrado.')),
     );
     await _load();
   }
@@ -99,21 +98,21 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LLM diagnostics'),
+        title: const Text('Diagnóstico de IA'),
         actions: [
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: 'Actualizar',
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _load,
           ),
           if (_entries.isNotEmpty) ...[
             IconButton(
-              tooltip: 'Copy all',
+              tooltip: 'Copiar todo',
               icon: const Icon(Icons.copy_all_outlined),
               onPressed: _copyAll,
             ),
             IconButton(
-              tooltip: 'Clear',
+              tooltip: 'Quitar',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _clear,
             ),
@@ -127,11 +126,9 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
                   padding: const EdgeInsets.all(24),
                   child: EmptyState(
                     icon: Icons.bug_report_outlined,
-                    title: 'No diagnostics yet',
+                    title: 'Aún no hay diagnósticos',
                     subtitle:
-                        'Turn on "Log raw LLM calls" in Storage → Developer, '
-                        'reproduce the issue, then come back here to see '
-                        'exactly what Pyre sent and got back.',
+                        'Activa "Registrar llamadas de IA sin procesar" en Almacenamiento → Desarrollador, reproduce el problema y vuelve aquí para ver las solicitudes y respuestas.',
                   ),
                 )
               : ListView.separated(
@@ -377,13 +374,13 @@ class _CallDetailScreen extends StatelessWidget {
         title: Text(record.feature.isEmpty ? 'Call' : record.feature),
         actions: [
           IconButton(
-            tooltip: 'Copy all',
+            tooltip: 'Copiar todo',
             icon: const Icon(Icons.copy_all_outlined),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: _fullText));
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Copied this call to clipboard.'),
+                  content: Text('Llamada copiada al portapapeles.'),
                   duration: Duration(seconds: 2),
                 ),
               );
@@ -410,7 +407,7 @@ class _CallDetailScreen extends StatelessWidget {
               if (record.finishReason != null &&
                   record.finishReason!.isNotEmpty)
                 _MetaChip(
-                    label: 'finish: ${record.finishReason}',
+                    label: 'finalización: ${record.finishReason}',
                     color: record.finishReason == 'length'
                         ? const Color(0xFFE0A54B)
                         : EmberColors.textMid),
@@ -426,17 +423,17 @@ class _CallDetailScreen extends StatelessWidget {
           if (record.parseOutcome != null && record.parseOutcome!.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('parse: ${record.parseOutcome}',
+              child: Text('análisis: ${record.parseOutcome}',
                   style:
                       TextStyle(color: EmberColors.textMid, fontSize: 12)),
             ),
           const SizedBox(height: 16),
-          _Section(title: 'Request messages', body: _safe(record.messages)),
+          _Section(title: 'Mensajes de solicitud', body: _safe(record.messages)),
           const SizedBox(height: 12),
-          _Section(title: 'Sampling', body: _safe(record.sampling)),
+          _Section(title: 'Muestreo', body: _safe(record.sampling)),
           const SizedBox(height: 12),
           _Section(
-            title: 'Response',
+            title: 'Respuesta',
             body: record.response.isEmpty ? '(empty)' : record.response,
           ),
         ],
@@ -489,7 +486,7 @@ class _Section extends StatelessWidget {
             ),
             const Spacer(),
             IconButton(
-              tooltip: 'Copy',
+              tooltip: 'Copiar',
               visualDensity: VisualDensity.compact,
               icon: Icon(Icons.copy_outlined,
                   size: 16, color: EmberColors.textMid),
@@ -497,7 +494,7 @@ class _Section extends StatelessWidget {
                 Clipboard.setData(ClipboardData(text: body));
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Copied $title.'),
+                    content: Text('$title copiado.'),
                     duration: const Duration(seconds: 2),
                   ),
                 );

@@ -197,7 +197,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           size: 18, color: EmberColors.primary),
                       SizedBox(width: 8),
                       Text(
-                        'Edit checkpoint',
+                        'Editar punto de control',
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w600),
                       ),
@@ -205,8 +205,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Fix typos or small mistakes without regenerating. '
-                    'Anchor and branch validity stay the same.',
+                    'Corrige erratas o errores pequeños sin regenerar. Se conservan el mensaje de anclaje y la validez de la rama.',
                     style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -234,7 +233,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       const Spacer(),
                       TextButton(
                         onPressed: () => Navigator.pop(d),
-                        child: const Text('Cancel'),
+                        child: const Text('Cancelar'),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
@@ -243,7 +242,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           backgroundColor: EmberColors.primary,
                           foregroundColor: Colors.white,
                         ),
-                        child: const Text('Save'),
+                        child: const Text('Guardar'),
                       ),
                     ],
                   ),
@@ -331,7 +330,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                               size: 20, color: EmberColors.primary),
                           const SizedBox(width: 8),
                           const Text(
-                            'Write a checkpoint',
+                            'Escribir punto de control',
                             style: TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.w600),
                           ),
@@ -339,8 +338,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Your own summary, no AI involved. It covers the '
-                        'story up to the message you pick below.',
+                        'Escribe tu propio resumen. Cubre la historia hasta el mensaje que elijas.',
                         style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 12,
@@ -359,15 +357,14 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           decoration: const InputDecoration(
                             border: OutlineInputBorder(),
                             hintText:
-                                'What has happened so far, in your words…',
+                                'Qué ha pasado hasta ahora, con tus palabras…',
                             alignLabelWithHint: true,
                           ),
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Covers up to message ${anchor + 1} of '
-                        '${chat.messages.length}',
+                        'Cubre hasta el mensaje ${anchor + 1} de ${chat.messages.length}',
                         style: const TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w600),
                       ),
@@ -397,7 +394,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           const Spacer(),
                           TextButton(
                             onPressed: () => Navigator.pop(d),
-                            child: const Text('Cancel'),
+                            child: const Text('Cancelar'),
                           ),
                           const SizedBox(width: 8),
                           ElevatedButton(
@@ -406,7 +403,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                               backgroundColor: EmberColors.primary,
                               foregroundColor: Colors.white,
                             ),
-                            child: const Text('Save'),
+                            child: const Text('Guardar'),
                           ),
                         ],
                       ),
@@ -462,23 +459,21 @@ class _MemoryScreenState extends State<MemoryScreen> {
           context: context,
           builder: (d) => AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: const Text('Delete checkpoint?'),
+            title: const Text('¿Eliminar punto de control?'),
             content: Text(
-              'This summary will be removed from the chain. The next '
-              'auto-summarisation will re-summarise the same range from '
-              'scratch.',
+              'Este resumen se quitará de la cadena. El siguiente resumen automático volverá a resumir el mismo tramo.',
               style: TextStyle(color: EmberColors.textMid),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(d, false),
-                child: const Text('Cancel'),
+                child: const Text('Cancelar'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(d, true),
                 style:
                     TextButton.styleFrom(foregroundColor: EmberColors.danger),
-                child: const Text('Delete'),
+                child: const Text('Eliminar'),
               ),
             ],
           ),
@@ -507,23 +502,21 @@ class _MemoryScreenState extends State<MemoryScreen> {
           context: context,
           builder: (d) => AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: const Text('Wipe all checkpoints?'),
+            title: const Text('¿Borrar todos los puntos de control?'),
             content: Text(
-              'Every checkpoint on every branch of this chat will be '
-              'erased. The model will lose its recap until you '
-              're-summarise.',
+              'Se borrarán todos los puntos de control de todas las ramas de este chat. El modelo perderá el resumen hasta que vuelvas a crearlo.',
               style: TextStyle(color: EmberColors.textMid),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(d, false),
-                child: const Text('Cancel'),
+                child: const Text('Cancelar'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(d, true),
                 style:
                     TextButton.styleFrom(foregroundColor: EmberColors.danger),
-                child: const Text('Wipe'),
+                child: const Text('Borrar'),
               ),
             ],
           ),
@@ -557,7 +550,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     final chat = _liveChat(store);
     if (chat == null) {
       return const Scaffold(
-        body: Center(child: Text('Chat not found.')),
+        body: Center(child: Text('Chat no encontrado.')),
       );
     }
     final valid = ltm.findValidCheckpoints(chat);
@@ -565,11 +558,11 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkpoints'),
+        title: const Text('Puntos de control'),
         actions: [
           if (chat.memoryCheckpoints.isNotEmpty)
             IconButton(
-              tooltip: 'Wipe all',
+              tooltip: 'Borrar todos',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _wipeAll,
             ),
@@ -580,11 +573,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Branch-aware checkpoints — each one summarises a chunk '
-              'of the conversation and gets fed back into the model so '
-              'it remembers past the rolling window. Re-rolling old '
-              'messages branches the chat, and checkpoints stay tied to '
-              'the branch where they were taken.',
+              'Los puntos de control resumen fragmentos de cada rama y se envían al modelo para conservar el contexto anterior.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -593,10 +582,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
             ),
           ),
           SwitchListTile(
-            title: const Text('Auto-summariser'),
+            title: const Text('Resumen automático'),
             subtitle: Text(
-              'Off = no auto-checkpoints fire and existing ones are not '
-              'fed to the model. "Summarise now" still works.',
+              'Desactivado: no se crean puntos automáticos ni se envían los existentes. Aún puedes resumir manualmente.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 11, height: 1.4),
             ),
@@ -622,13 +610,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   const EdgeInsets.fromLTRB(16, 8, 16, 8),
               color: EmberColors.primary.withValues(alpha: 0.10),
               child: Text(
-                'Only the ${ltm.kMaxCheckpointsInPrompt} most recent '
-                'checkpoints are fed to the model on each turn — the '
-                '${valid.length - ltm.kMaxCheckpointsInPrompt} older '
-                'one${valid.length - ltm.kMaxCheckpointsInPrompt == 1 ? "" : "s"} '
-                'still appear here but no longer shape the recap. '
-                'Consider editing or deleting old ones if the story has '
-                'moved past them.',
+                'Solo los ${ltm.kMaxCheckpointsInPrompt} puntos más recientes se envían al modelo en cada turno. Los anteriores permanecen guardados.',
                 style: TextStyle(
                     color: EmberColors.primary,
                     fontSize: 11,
@@ -654,10 +636,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '$orphanedCount checkpoint${orphanedCount == 1 ? "" : "s"} '
-                      'live on other branches of this chat and aren\'t shown '
-                      'here. They\'re safe on disk — re-open the branch where '
-                      'they were taken (via the chat tree) to see them again.',
+                      '${orphanedCount} puntos de control pertenecen a otras ramas de este chat y no se muestran aquí. Siguen guardados.',
                       style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 11,
@@ -679,9 +658,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       title: orphanedCount > 0
                           ? 'No checkpoints on this branch'
                           : 'No checkpoints yet',
-                      subtitle: 'The auto-summariser writes a new checkpoint '
-                          'every 20 or so messages. You can also tap '
-                          '"Summarise now" below to force one.',
+                      subtitle: 'El resumen automático crea puntos de control periódicamente. Pulsa "Resumir ahora" para crear uno de inmediato.',
                     ),
                   )
                 : ListView.separated(
@@ -755,7 +732,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                     icon: Icon(Icons.edit_note,
                         size: 18, color: EmberColors.textMid),
                     label: Text(
-                      'Write one yourself',
+                      'Escribir uno manualmente',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 13),
                     ),
@@ -818,7 +795,7 @@ class _CheckpointCard extends StatelessWidget {
                       size: 16, color: EmberColors.primary),
                   const SizedBox(width: 6),
                   Text(
-                    'Checkpoint $index of $total',
+                    'Punto de control $index de $total',
                     style: const TextStyle(
                         fontSize: 13, fontWeight: FontWeight.w600),
                   ),
@@ -852,7 +829,7 @@ class _CheckpointCard extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  'Tap to read · edit · retry',
+                  'Pulsa para leer, editar o reintentar',
                   style: TextStyle(
                       color: EmberColors.textDim, fontSize: 10),
                 ),
@@ -920,13 +897,13 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
     final ckpt = _resolve(store);
     if (ckpt == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Checkpoint')),
-        body: const Center(child: Text('Checkpoint no longer exists.')),
+        appBar: AppBar(title: const Text('Punto de control')),
+        body: const Center(child: Text('El punto de control ya no existe.')),
       );
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text('Checkpoint ${widget.index} of ${widget.total}'),
+        title: Text('Punto de control ${widget.index} de ${widget.total}'),
       ),
       body: Column(
         children: [
@@ -995,7 +972,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => widget.onEdit(ckpt),
                       icon: const Icon(Icons.edit_outlined, size: 16),
-                      label: const Text('Edit'),
+                      label: const Text('Editar'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: EmberColors.primary,
                       ),
@@ -1012,7 +989,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                           Navigator.of(btnCtx).pop();
                         },
                         icon: const Icon(Icons.delete_outline, size: 16),
-                        label: const Text('Delete'),
+                        label: const Text('Eliminar'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: EmberColors.danger,
                         ),

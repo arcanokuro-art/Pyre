@@ -95,14 +95,12 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                 ),
               ),
               const Text(
-                'Chat info',
+                'Información del chat',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               Text(
-                'Approximate token weight of every component sent to the '
-                'model on the next turn. Counts use the chars/4 heuristic '
-                '(close enough for the "is this big or small" question).',
+                'Peso aproximado en tokens de cada componente enviado al modelo en el próximo turno. Se estima con un token por cada cuatro caracteres.',
                 style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -127,7 +125,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Total context',
+                        'Contexto total',
                         style: TextStyle(
                             color: EmberColors.textHigh,
                             fontWeight: FontWeight.w600),
@@ -325,7 +323,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
             const SizedBox(width: 5),
             Expanded(
               child: Text(
-                'Lore active: $fired of $total ${total == 1 ? 'entry' : 'entries'}',
+                'Libros activos: $fired de $total'entry' : 'entries'}',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11,
@@ -342,8 +340,8 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
         padding: const EdgeInsets.fromLTRB(31, 0, 0, 8),
         child: Text(
           total == 0
-              ? 'no enabled entries in the attached lorebooks'
-              : 'no entries matched the recent conversation yet',
+              ? 'no hay entradas activadas en los libros vinculados'
+              : 'ninguna entrada coincide todavía con la conversación reciente',
           style: TextStyle(
             color: EmberColors.textMid,
             fontSize: 11,
@@ -812,7 +810,7 @@ class _ContextWindowRow extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 2),
         child: Text(
-          'Checking model context window…',
+          'Comprobando la ventana de contexto del modelo…',
           style: TextStyle(color: EmberColors.textDim, fontSize: 11),
         ),
       );
@@ -821,8 +819,7 @@ class _ContextWindowRow extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 2),
         child: Text(
-          'Context window: unknown — set it manually in More → API '
-          'Connections if you want the usage bar.',
+          'Ventana de contexto desconocida. Configúrala en Más → Conexiones API para ver la barra de uso.',
           style: TextStyle(color: EmberColors.textDim, fontSize: 11),
         ),
       );
@@ -843,7 +840,7 @@ class _ContextWindowRow extends StatelessWidget {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                '${_compact(used)} of ~${_compact(window!)} window',
+                '${_compact(used)} de ~${_compact(window!)} de contexto',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12),
               ),

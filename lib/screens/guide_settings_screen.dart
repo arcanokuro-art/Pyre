@@ -45,74 +45,44 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Guide')),
+      appBar: AppBar(title: const Text('Guía')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How Guide works',
-            subtitle: 'Steer one reply, or draft your own message.',
+            title: 'Cómo funciona la guía',
+            subtitle: 'Orienta una respuesta o redacta tu propio mensaje.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'Guide lets you **steer a single reply on the fly** — a '
-                    'one-shot instruction for the very next generation. It is '
-                    '**ephemeral**: it is never saved to the chat, never shows '
-                    'up in history, and never syncs. It nudges one reply, then '
-                    'it\'s gone.'),
+                    'La **guía** orienta una sola respuesta mediante una instrucción puntual que no se guarda en el chat.'),
                 HowItWorksBlock.paragraph(
-                    'This is different from an OOC message (which is a real, '
-                    'saved message) and from the Script (which plants '
-                    'persistent beats). A guide leaves no trace.'),
+                    'Una nota fuera de personaje se guarda en el historial y el guion conserva sus hitos. La guía se descarta tras su uso.'),
               ]),
-              HowItWorksSection('The three actions', [
+              HowItWorksSection('Las tres acciones', [
                 HowItWorksBlock.bullet(
-                    '**Guide the reply** — type a quick instruction for how '
-                    'the next reply should go (a tone, a beat, a detail). It '
-                    'steers ONLY that reply and is then discarded — it never '
-                    'becomes part of the conversation.'),
+                    '**Guiar la respuesta** · escribe una instrucción breve sobre el tono, los acontecimientos o los detalles del siguiente mensaje.'),
                 HowItWorksBlock.bullet(
-                    '**Regenerate with a guide** — re-roll the current reply '
-                    'into a new variant with a guide applied, when a swipe '
-                    'just needs a little direction.'),
+                    '**Regenerar con una guía** · crea una variante de la respuesta actual con una indicación.'),
                 HowItWorksBlock.bullet(
-                    '**Guide my message** — give a short outline or rough '
-                    'draft and Pyre expands it into a full message in your '
-                    'persona\'s voice. The result lands in the input box for '
-                    'you to review and edit before sending.'),
+                    '**Guiar mi mensaje** · escribe un esquema para que Pyre redacte un mensaje con la voz de tu perfil.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Ajustes', [
                 HowItWorksBlock.bullet(
-                    '**Enable Guide** — turns the in-chat Guide actions on or '
-                    'off. When on, they live in the input menu and the message '
-                    'menu; when off, they\'re hidden.'),
+                    '**Activar guía** · muestra u oculta las acciones de guía en los menús del chat.'),
                 HowItWorksBlock.bullet(
-                    '**Where the guide goes** — whether the one-shot note is '
-                    'placed as a system note at the end of the prompt, or just '
-                    'before your last message. End-of-prompt keeps it closest '
-                    'to what the model writes next; before-your-message lets '
-                    'the model read the guidance then the message it answers.'),
+                    '**Ubicación de la guía** · coloca la nota al final de las instrucciones o antes de tu último mensaje.'),
                 HowItWorksBlock.bullet(
-                    '**Default perspective** — the point of view "Guide my '
-                    'message" writes in (first, second, or third person). Most '
-                    'roleplay is second person ("you"). You can still override '
-                    'it per message.'),
+                    '**Perspectiva predeterminada** · primera, segunda o tercera persona para redactar tu mensaje.'),
               ]),
-              HowItWorksSection('Honest note', [
+              HowItWorksSection('Nota', [
                 HowItWorksBlock.paragraph(
-                    'A guide is **soft, one-shot direction** — it steers the '
-                    'next generation but the model still writes the reply. '
-                    'Because it\'s never saved, its effect doesn\'t carry over '
-                    'to later turns on its own.'),
+                    'La guía orienta la siguiente generación. El modelo escribe la respuesta y su efecto no se conserva en turnos posteriores.'),
               ]),
-              HowItWorksSection('Where to find them', [
+              HowItWorksSection('Dónde encontrarla', [
                 HowItWorksBlock.paragraph(
-                    'With Guide enabled below, the actions live in the chat: '
-                    'long-press a reply to **steer the next reply** or '
-                    '**regenerate with a guide**, and use **Guide my message** '
-                    'from the input bar to draft your own next message. These '
-                    'settings tune how they behave.'),
+                    'Con la guía activada, mantén pulsada una respuesta para orientarla o regenerarla. Usa la barra de entrada para guiar tu mensaje.'),
               ]),
             ],
           ),
@@ -121,12 +91,10 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Enable Guide',
+              title: const Text('Activar guía',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Show the in-chat Guide actions (steer the next reply, '
-                'regenerate with a guide, guide my message). Guides are '
-                'never saved to history.',
+                'Muestra las acciones de guía en el chat. Las guías nunca se guardan en el historial.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: _draft.enabled,
@@ -145,11 +113,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Where the guide goes',
+                  const Text('Ubicación de la guía',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'Where the one-shot guidance note is placed in the prompt.',
+                    'Dónde se coloca la instrucción puntual en el mensaje al modelo.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -158,11 +126,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: GuideInjectionPosition.systemNoteAtEnd,
-                        label: Text('System note at end'),
+                        label: Text('Nota del sistema al final'),
                       ),
                       ButtonSegment(
                         value: GuideInjectionPosition.beforeLastUserTurn,
-                        label: Text('Before my last message'),
+                        label: Text('Antes de mi último mensaje'),
                       ),
                     ],
                     selected: {_draft.injectionPosition},
@@ -185,12 +153,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Default perspective',
+                  const Text('Perspectiva predeterminada',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'The point of view "Guide my message" writes in. '
-                    'Overridable per message.',
+                    'Punto de vista de "Guiar mi mensaje". Puedes cambiarlo para cada mensaje.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -199,15 +166,15 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: GuidePerspective.first,
-                        label: Text('First'),
+                        label: Text('Primera'),
                       ),
                       ButtonSegment(
                         value: GuidePerspective.second,
-                        label: Text('Second'),
+                        label: Text('Segunda'),
                       ),
                       ButtonSegment(
                         value: GuidePerspective.third,
-                        label: Text('Third'),
+                        label: Text('Tercera'),
                       ),
                     ],
                     selected: {_draft.defaultPerspective},

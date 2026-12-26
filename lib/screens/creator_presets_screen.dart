@@ -28,11 +28,11 @@ class CreatorPresetsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Architect Prompts'),
+        title: const Text('Instrucciones del arquitecto'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New from scratch',
+            tooltip: 'Crear desde cero',
             onPressed: () => _editCreatorPreset(context, null),
           ),
         ],
@@ -68,11 +68,11 @@ class CreatorPresetsScreen extends StatelessWidget {
                   ),
                   if (active) ...[
                     const SizedBox(width: 6),
-                    const _Pill(label: 'ACTIVE'),
+                    const _Pill(label: 'ACTIVO'),
                   ],
                   if (p.locked) ...[
                     const SizedBox(width: 6),
-                    const _Pill(label: 'DEFAULT'),
+                    const _Pill(label: 'PREDETERMINADO'),
                   ],
                 ],
               ),
@@ -87,7 +87,7 @@ class CreatorPresetsScreen extends StatelessWidget {
               trailing: IconButton(
                 icon: Icon(Icons.more_vert,
                     color: EmberColors.textMid),
-                tooltip: 'Preset actions',
+                tooltip: 'Acciones del preajuste',
                 onPressed: () => _openCreatorPresetKebab(context, p),
               ),
               onTap: () => store.setActiveCreatorPreset(p.id),
@@ -141,12 +141,12 @@ Future<void> _openCreatorPresetKebab(
           ListTile(
             leading: Icon(Icons.check_circle_outline,
                 color: EmberColors.primary),
-            title: const Text('Select (activate now)'),
+            title: const Text('Seleccionar y activar'),
             onTap: () {
               Navigator.pop(sheet);
               store.setActiveCreatorPreset(p.id);
               messenger.showSnackBar(
-                SnackBar(content: Text('"${p.name}" is now active.')),
+                SnackBar(content: Text('"${p.name}" está activo.')),
               );
             },
           ),
@@ -155,7 +155,7 @@ Future<void> _openCreatorPresetKebab(
           // so the original always survives as a known-good reference.
           ListTile(
             leading: const Icon(Icons.visibility_outlined),
-            title: const Text('View details'),
+            title: const Text('Ver detalles'),
             onTap: () {
               Navigator.pop(sheet);
               _showCreatorPresetDetails(context, p);
@@ -163,7 +163,7 @@ Future<void> _openCreatorPresetKebab(
           ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: const Text('Copy (editable)'),
+            title: const Text('Copiar (editable)'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = CreatorPreset(
@@ -176,14 +176,14 @@ Future<void> _openCreatorPresetKebab(
               );
               store.addCreatorPreset(clone);
               messenger.showSnackBar(
-                const SnackBar(content: Text('Copied as editable preset.')),
+                const SnackBar(content: Text('Copiado como preajuste editable.')),
               );
             },
           ),
           if (!p.locked)
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit'),
+              title: const Text('Editar'),
               onTap: () {
                 Navigator.pop(sheet);
                 _editCreatorPreset(context, p);
@@ -193,15 +193,15 @@ Future<void> _openCreatorPresetKebab(
             ListTile(
               leading: Icon(Icons.delete_outline,
                   color: EmberColors.danger),
-              title: Text('Delete',
+              title: Text('Eliminar',
                   style: TextStyle(color: EmberColors.danger)),
               onTap: () async {
                 Navigator.pop(sheet);
                 final ok = await confirmDelete(
                   context,
-                  title: 'Delete "${p.name}"?',
+                  title: '¿Eliminar "${p.name}"?',
                   message:
-                      'The preset will be removed. The Creator will fall back to the default prompts.',
+                      'El preajuste se eliminará. El creador usará las instrucciones predeterminadas.',
                 );
                 if (!ok) return;
                 store.removeCreatorPreset(p.id);
@@ -277,7 +277,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
     final live = _live(store);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Creator preset details'),
+        title: const Text('Detalles del preajuste del creador'),
         actions: [
           if (live.locked)
             Padding(
@@ -290,7 +290,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
-                      'READ-ONLY',
+                      'SOLO LECTURA',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 10,
@@ -325,7 +325,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'DEFAULT',
+                    'PREDETERMINADO',
                     style: TextStyle(
                       color: EmberColors.primary,
                       fontSize: 10,
@@ -339,9 +339,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
           if (live.locked) ...[
             const SizedBox(height: 6),
             Text(
-              'The shipped Creator architect prompts — read-only so they stay '
-              'as a known-good fallback. Use "Copy (editable)" from the kebab '
-              'to fork them into a preset you can modify freely.',
+              'Las instrucciones integradas del creador son de solo lectura. Usa "Copiar (editable)" en el menú para modificarlas.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -410,7 +408,7 @@ Future<void> _editCreatorPreset(
               sectionHeader('Name'),
               TextField(
                 controller: nameCtl,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: const InputDecoration(labelText: 'Nombre'),
               ),
               sectionHeader('Character prompt'),
               promptField(charCtl),
@@ -425,7 +423,7 @@ Future<void> _editCreatorPreset(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         ElevatedButton(
           onPressed: () {

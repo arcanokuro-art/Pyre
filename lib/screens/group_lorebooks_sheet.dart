@@ -64,14 +64,14 @@ class GroupAndLorebooksSheet extends StatelessWidget {
                 ),
               ),
               const Text(
-                'Group chat & Lorebooks',
+                'Chat grupal y libros de conocimientos',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 16),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'Members',
+                  'Miembros',
                   style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: EmberColors.textMid,
@@ -83,7 +83,7 @@ class GroupAndLorebooksSheet extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.person_add_outlined, size: 16),
-                  label: const Text('Add character to chat'),
+                  label: const Text('Añadir personaje al chat'),
                   onPressed: () => _showAddMember(context, chatId),
                 ),
               ),
@@ -95,9 +95,9 @@ class GroupAndLorebooksSheet extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   activeThumbColor: EmberColors.primary,
-                  title: const Text('Party mode'),
+                  title: const Text('Modo grupal'),
                   subtitle: const Text(
-                    'Everyone responds together in one scene.',
+                    'Todos responden juntos en una escena.',
                     style: TextStyle(fontSize: 12),
                   ),
                   value: c.partyMode,
@@ -107,7 +107,7 @@ class GroupAndLorebooksSheet extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'Lorebooks',
+                  'Libros de conocimientos',
                   style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: EmberColors.textMid,
@@ -236,8 +236,7 @@ List<Widget> _buildLorebookSections(
     widgets.add(Padding(
       padding: EdgeInsets.symmetric(vertical: 12),
       child: Text(
-        'No lorebooks created. Add one from the Lorebooks section of the '
-        'Library tab.',
+        'No hay libros creados. Añade uno desde la sección correspondiente de Biblioteca.',
         style: TextStyle(color: EmberColors.textMid, fontSize: 13),
       ),
     ));
@@ -253,7 +252,7 @@ List<Widget> _buildLorebookSections(
       widgets.add(Padding(
         padding: EdgeInsets.only(top: 4, bottom: 4),
         child: Text(
-          'No per-chat lorebooks attached yet.',
+          'Aún no hay libros vinculados a este chat.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
       ));
@@ -272,7 +271,7 @@ List<Widget> _buildLorebookSections(
           trailing: IconButton(
             icon: Icon(Icons.close,
                 size: 16, color: EmberColors.textMid),
-            tooltip: 'Detach from this chat',
+            tooltip: 'Desvincular de este chat',
             onPressed: () {
               // Mega-audit 2026-06-05 (F5): detaching a per-chat lorebook
               // edits chat sub-state that rides a chat sync, but a bare
@@ -293,7 +292,7 @@ List<Widget> _buildLorebookSections(
       padding: const EdgeInsets.only(top: 4),
       child: OutlinedButton.icon(
         icon: const Icon(Icons.add, size: 16),
-        label: const Text('Manage per-chat lorebooks'),
+        label: const Text('Administrar libros del chat'),
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(
@@ -347,8 +346,7 @@ Widget _inheritedTile({
       ),
     ),
     subtitle: Text(
-      '${book.entries.length} entries  ·  inherited from $originLabel'
-      '${enabled ? "" : "  ·  DISABLED for this chat"}',
+      '${book.entries.length} entradas · heredado de $originLabel${enabled ? "" : "  ·  DESACTIVADO para este chat"}',
       style: TextStyle(
         color: enabled ? EmberColors.textMid : EmberColors.textDim,
         fontSize: 12,
@@ -371,7 +369,7 @@ List<Widget> _buildMembers(BuildContext context, AppStore store, Chat chat) {
       Padding(
         padding: EdgeInsets.symmetric(vertical: 8),
         child: Text(
-          'No members yet.',
+          'Aún no hay miembros.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 13),
         ),
       ),
@@ -397,7 +395,7 @@ List<Widget> _buildMembers(BuildContext context, AppStore store, Chat chat) {
           ? IconButton(
               icon: Icon(Icons.remove_circle_outline,
                   color: EmberColors.danger),
-              tooltip: 'Remove from chat',
+              tooltip: 'Quitar del chat',
               onPressed: () => store.removeCharacterFromChat(chat.id, id),
             )
           : null,
@@ -413,8 +411,8 @@ Future<void> _showAddMember(BuildContext context, String chatId) async {
   final picked = await Navigator.of(context).push<String>(
     MaterialPageRoute(
       builder: (_) => CharacterPickerScreen(
-        title: 'Add character to chat',
-        subtitle: 'Pick a character to add as a member of this group chat.',
+        title: 'Añadir personaje al chat',
+        subtitle: 'Elige un personaje para añadirlo al chat grupal.',
         excludeIds: chat.characterIds.toSet(),
       ),
     ),
@@ -433,14 +431,14 @@ Future<void> _showAddMember(BuildContext context, String chatId) async {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text(
-            'Group formed! Party mode makes everyone reply in one scene.'),
+            '¡Grupo creado! El modo grupal hace que todos respondan en una escena.'),
         duration: const Duration(seconds: 6),
         // 2026-07-05 (Gui): see the twin snackbar in chat_picker_screens —
         // an action-carrying snackbar can persist forever under accessible
         // navigation; the close icon guarantees a way out.
         showCloseIcon: true,
         action: SnackBarAction(
-          label: 'Enable',
+          label: 'Activar',
           onPressed: () => store.setChatPartyMode(chatId, true),
         ),
       ),

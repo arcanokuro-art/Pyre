@@ -74,13 +74,13 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkpoints'),
+        title: const Text('Puntos de control'),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             child: OutlinedButton(
               onPressed: _restore,
-              child: const Text('Restore'),
+              child: const Text('Restaurar'),
             ),
           ),
         ],
@@ -94,87 +94,50 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
           // (branch-aware checkpoint chain, story-style recap, auto-
           // continue on truncation, near-top injection).
           const HowItWorksCard(
-            title: 'How Checkpoints work',
-            subtitle: 'What it is, how recaps build, controls.',
+            title: 'Cómo funcionan los puntos de control',
+            subtitle: 'Qué son, cómo se crean los resúmenes y cómo controlarlos.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'A roleplay can run far longer than the model\'s '
-                    'context window can hold. Instead of re-sending the '
-                    'entire history every turn (slow and expensive), Pyre '
-                    'periodically **summarises the older messages into a '
-                    'running, story-style recap** and injects that recap '
-                    'as memory.'),
+                    'Un juego de rol puede superar la ventana de contexto del modelo. Los puntos de control resumen la conversación anterior para conservar la continuidad.'),
                 HowItWorksBlock.paragraph(
-                    'The model keeps continuity — who did what, where '
-                    'things stand — while you spend a fraction of the '
-                    'tokens. Checkpoints are **per chat** and can be toggled '
-                    'off for any single conversation.'),
+                    'El modelo recuerda quién hizo qué y el estado de la historia usando una fracción de los tokens.'),
               ]),
-              HowItWorksSection('How the recap builds', [
+              HowItWorksSection('Cómo se crea el resumen', [
                 HowItWorksBlock.paragraph(
-                    'Every N messages a new **checkpoint** is written. '
-                    'Each checkpoint is the NEXT paragraph of one ongoing '
-                    'narrative — not a dry bullet list of events — so the '
-                    'recap reads like the story so far.'),
+                    'Cada N mensajes se escribe un nuevo **punto de control**. Cada uno añade un párrafo al resumen en curso.'),
                 HowItWorksBlock.bullet(
-                    '**Branch-aware** — each conversation branch keeps its '
-                    'own valid checkpoints. Re-roll or branch off a past '
-                    'message and the checkpoints that no longer fit the '
-                    'new path are set aside (they stay on disk, so your '
-                    'old branch keeps its memory when you navigate back '
-                    'via the chat tree).'),
+                    'Cada rama conserva sus propios puntos de control válidos. Al regenerar o crear una rama se respeta su historial.'),
                 HowItWorksBlock.bullet(
-                    '**Injected near the top of the prompt** — the model '
-                    'sees the recap as established backstory before the '
-                    'recent verbatim messages.'),
+                    'El resumen se inserta cerca del inicio de las instrucciones para que el modelo lo use como antecedente.'),
                 HowItWorksBlock.bullet(
-                    '**Self-healing on truncation** — if a summary comes '
-                    'back cut off mid-sentence, Pyre automatically asks '
-                    'the model to continue it (bounded, so it never loops '
-                    'forever).'),
+                    'Si un resumen termina a mitad de frase, Pyre intenta completarlo automáticamente.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Ajustes', [
                 HowItWorksBlock.bullet(
-                    '**Auto-checkpoint frequency** — how many new messages '
-                    'accumulate before the next checkpoint fires. Set it '
-                    'to 0 to disable auto-summarising across all chats '
-                    '(you can still summarise manually).'),
+                    '**Frecuencia automática** · número de mensajes nuevos antes del siguiente punto de control.'),
                 HowItWorksBlock.bullet(
-                    '**Target words per checkpoint** — a soft cap on each '
-                    'checkpoint\'s length so the recap stays bounded as '
-                    'the chat grows.'),
+                    '**Palabras por punto de control** · límite aproximado de extensión.'),
                 HowItWorksBlock.bullet(
-                    '**Summary Prompt** — the system prompt the summariser '
-                    'runs. Supports the {{words}} placeholder.'),
+                    '**Instrucción de resumen** · admite el marcador {{words}}.'),
               ]),
-              HowItWorksSection('Controls (per chat)', [
+              HowItWorksSection('Controles por chat', [
                 HowItWorksBlock.paragraph(
-                    'Open a chat\'s menu → Checkpoints to manage that '
-                    'conversation\'s recap:'),
+                    'Abre el menú del chat → Puntos de control para administrar su resumen.'),
                 HowItWorksBlock.bullet(
-                    '**Edit a checkpoint** inline — fix anything the model '
-                    'got wrong; your edit is what future turns see.'),
+                    '**Editar** · corrige el resumen que verán los próximos turnos.'),
                 HowItWorksBlock.bullet(
-                    '**Retry a checkpoint** — regenerate just that one '
-                    'over the same slice of conversation.'),
+                    '**Reintentar** · regenera solo ese fragmento de la conversación.'),
                 HowItWorksBlock.bullet(
-                    '**Summarise now** — force a checkpoint immediately '
-                    'instead of waiting for the cadence.'),
+                    '**Resumir ahora** · crea un punto de control sin esperar.'),
                 HowItWorksBlock.bullet(
-                    '**Checkpoints on/off** for this chat — when off, no '
-                    'recap is built or injected (but "Summarise now" still '
-                    'works).'),
+                    '**Activar puntos de control** · al desactivarlos no se crea ni se inserta el resumen automático.'),
               ]),
-              HowItWorksSection('Honest notes', [
+              HowItWorksSection('Notas', [
                 HowItWorksBlock.bullet(
-                    'It\'s an LLM summary, so it can miss nuance or '
-                    'compress something you cared about. If it does, edit '
-                    'the checkpoint — the corrected text is authoritative.'),
+                    'Un resumen de IA puede perder matices. Puedes editarlo para recuperar detalles importantes.'),
                 HowItWorksBlock.bullet(
-                    'A capable model writes far better recaps. If a '
-                    'reasoning model leaks its thinking or a summary keeps '
-                    'truncating, that\'s the provider, not the feature.'),
+                    'Un modelo adecuado mejora los resúmenes. Si el razonamiento se mezcla con el texto o el resumen se corta, revisa el modelo.'),
               ]),
             ],
           ),
@@ -186,23 +149,18 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
                 setState(() => _draft.newChatsEnabled = v);
                 _commit();
               },
-              title: const Text('New chats start with Checkpoints on'),
+              title: const Text('Los chats nuevos empiezan con puntos de control activados'),
               subtitle: const Text(
-                  'When off, a brand-new chat begins with auto-checkpoints '
-                  'disabled. Existing chats and the per-chat toggle are '
-                  'unaffected; manual "Summarise now" always works.'),
+                  'Al desactivarlo, los chats nuevos no generan puntos de control automáticamente. Los chats existentes no cambian y aún puedes resumir manualmente.'),
             ),
           ),
           _SliderCard(
-            label: 'Auto-checkpoint frequency',
+            label: 'Frecuencia automática',
             // 2026-07-04 (Gui: "não dispara quando devia"): honest unit — the
             // counter counts CHARACTER replies, not every message (a run of
             // your own messages/OOC never trips it).
             subtitle:
-                'Drop a new checkpoint every N character replies (your own '
-                'messages don\'t count). Set 0 to turn OFF auto-checkpoints '
-                'across all chats — you can still make them by hand with '
-                '"Summarise now".',
+                'Crea un punto de control cada N respuestas del personaje. Tus mensajes no cuentan. Usa 0 para desactivar el resumen automático.',
             value: _draft.autoEvery.toDouble(),
             min: 0,
             max: 60,
@@ -212,10 +170,9 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
             onChangeEnd: (_) => _commit(),
           ),
           _SliderCard(
-            label: 'Target words per checkpoint',
+            label: 'Palabras objetivo por punto de control',
             subtitle:
-                'Soft cap on each checkpoint\'s length. Interpolated into '
-                'the {{words}} placeholder of the prompt below.',
+                'Límite aproximado de extensión de cada punto de control. Se inserta en el marcador {{words}}.',
             value: _draft.memoryLimit.toDouble(),
             min: 100,
             max: 5000,
@@ -236,13 +193,12 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Summary Prompt',
+                    'Instrucción de resumen',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'System prompt sent to the model when it builds a '
-                    'checkpoint. Supports {{words}}.',
+                    'Instrucción del sistema enviada al modelo para crear el resumen. Admite {{words}}.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),

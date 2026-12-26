@@ -25,7 +25,7 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 | R05–R09 | Formularios y recursos en desarrollo, pendientes de integración y pruebas de paridad |
 | R10–R11 | Historial e intercambio pendientes de integración |
 | R12 | SQLite inicial, falta migración, restauración y bóveda |
-| R13 | Traducción completa pendiente |
+| R13 | Interfaz fijada a es-MX, textos localizados y auditoría de regresión añadida. Validación de compilación en CI pendiente. |
 | R14 | Puente Flutter/Rust y prueba SQLite nativa aprobados en Linux; falta prueba física en Android |
 | R15 | Paquetes de pruebas Linux amd64 y Android ARM64 compilados en CI; instalación física pendiente |
 | R16 | Planificador y pantalla de propuestas disponibles; falta integrar reglas persistentes, herencia de ramas y contexto del chat |
@@ -78,3 +78,9 @@ La [ejecución 16](https://github.com/arcanokuro-art/Pyre/actions/runs/519139614
 - SHA-256 del APK `74372825534b56d1d663d48af2c13bfa477b4254fca04e6e4df14f6a46b606bf`.
 
 Los archivos de CI son artefactos de prueba. El APK usa la firma de depuración cuando no se configura un almacén de claves. No se verificó la instalación en dispositivos físicos ni se publicó una versión oficial. Los resultados no acreditan la aceptación completa de R01–R17. Siguen pendientes la paridad integral de los creadores, la migración de datos anteriores, la traducción completa, la integración de API y memoria con el chat, y las pruebas visuales y funcionales en hardware.
+
+## Localización de la interfaz
+
+La interfaz utiliza español de México como único idioma. Las localizaciones de Flutter incluyen los controles del sistema. Se tradujeron las pantallas, los mensajes, las ayudas y los controles de los cuatro creadores sin modificar sus identificadores ni sus campos guardados. Se conservaron los formatos de intercambio, las instrucciones internas para modelos y los nombres propios. Los textos proporcionados por usuarios o servicios externos se conservan tal como se reciben.
+
+La comprobación de regresión se ejecuta con `python3 tool/auditar_es_mx.py`. La validación de Flutter y los instaladores de prueba se ejecuta en el flujo de CI de esta rama.

@@ -25,41 +25,30 @@ class SmartFallbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart provider fallback')),
+      appBar: AppBar(title: const Text('Cambio inteligente de proveedor')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How smart provider fallback works',
-            subtitle: 'What it does, and how to opt out.',
+            title: 'Cómo funciona el cambio de proveedor',
+            subtitle: 'Qué hace y cómo desactivarlo.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'If the provider you\'re using **fails or refuses** a '
-                    'reply, Pyre offers to retry it on the **next configured '
-                    'provider** — so a single flaky or strict endpoint '
-                    'doesn\'t stop your story.'),
+                    'Si el proveedor falla o rechaza una respuesta, Pyre ofrece reintentar con el siguiente proveedor disponible.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cómo funciona', [
                 HowItWorksBlock.bullet(
-                    '**Always user-confirmed, never silent** — Pyre asks '
-                    'before switching, so it never spends a different '
-                    'provider\'s budget behind your back.'),
+                    '**Siempre lo confirmas** · Pyre pregunta antes de cambiar de proveedor.'),
                 HowItWorksBlock.bullet(
-                    '**The order is the provider list** on API Connections. '
-                    'Drag to reorder; your active chat provider is always '
-                    'tried first.'),
+                    '**El orden es el de la lista de proveedores** en Conexiones API. Arrastra para reordenar.'),
                 HowItWorksBlock.bullet(
-                    '**It learns which providers refuse** — a refusal is a '
-                    'short, unformatted, English brush-off. Pyre remembers '
-                    'which providers tend to give them and suggests the '
-                    'cleanest one (no refusals on record) to switch to.'),
+                    'Pyre aprende qué proveedores rechazan respuestas y recuerda ese comportamiento.'),
               ]),
-              HowItWorksSection('Opting out', [
+              HowItWorksSection('Desactivar', [
                 HowItWorksBlock.paragraph(
-                    'Turn the toggle below **off** and Pyre will never offer '
-                    'to switch — a failed reply just surfaces the error.'),
+                    'Si desactivas esta opción, Pyre no ofrecerá cambiar de proveedor cuando falle una respuesta.'),
               ]),
             ],
           ),
@@ -71,11 +60,10 @@ class SmartFallbackScreen extends StatelessWidget {
             child: SwitchListTile(
               value: store.uiPrefs.askToSwitchOnFailure,
               onChanged: store.setAskToSwitchOnFailure,
-              title: const Text('Ask to switch providers when one fails',
+              title: const Text('Ofrecer otro proveedor cuando falle uno',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'When a provider errors or refuses, Pyre offers to retry '
-                'the reply on another configured provider. Off: never asks.',
+                'Si un proveedor falla o rechaza la solicitud, Pyre ofrece reintentar con otro. Al desactivarlo, nunca se sugiere cambiar.',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12, height: 1.4),
               ),

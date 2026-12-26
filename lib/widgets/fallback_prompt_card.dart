@@ -77,22 +77,22 @@ class FallbackPromptCard extends StatelessWidget {
               if (isRefusal && cleanName != null && onTryClean != null)
                 ElevatedButton(
                   onPressed: onTryClean,
-                  child: Text('Try $cleanName'),
+                  child: Text('Probar $cleanName'),
                 ),
               // Primary/next action. Demoted to outlined when a clean
               // alternative is leading.
               (isRefusal && cleanName != null)
                   ? OutlinedButton(
                       onPressed: onTryNext,
-                      child: Text('Try $nextName anyway'),
+                      child: Text('Probar $nextName de todos modos'),
                     )
                   : ElevatedButton(
                       onPressed: onTryNext,
-                      child: Text('Try $nextName'),
+                      child: Text('Probar $nextName'),
                     ),
               TextButton(
                 onPressed: onKeep,
-                child: const Text('Keep'),
+                child: const Text('Conservar'),
               ),
             ],
           ),

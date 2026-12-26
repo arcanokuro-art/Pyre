@@ -48,34 +48,26 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Behaviors')),
+      appBar: AppBar(title: const Text('Comportamiento')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How behaviors work',
-            subtitle: 'What each toggle controls.',
+            title: 'Cómo funciona el comportamiento',
+            subtitle: 'Qué controla cada opción.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Qué es', [
                 HowItWorksBlock.paragraph(
-                    'These settings control how a chat **behaves** during '
-                    'use — what deleting a message does, whether new chats '
-                    'ask for a persona, and how replies are displayed as '
-                    'they generate.'),
+                    'Estos ajustes controlan qué ocurre al eliminar mensajes y cómo se inicia un chat nuevo.'),
                 HowItWorksBlock.paragraph(
-                    'They\'re **global** — they apply to every chat, not '
-                    'just the one you came from.'),
+                    'Son ajustes **globales** y se aplican a todos los chats.'),
               ]),
-              HowItWorksSection('The toggles', [
+              HowItWorksSection('Opciones', [
                 HowItWorksBlock.bullet(
-                    '**Delete behavior** — choose whether deleting a '
-                    'message removes only that one, or that message and '
-                    'everything after it.'),
+                    '**Eliminación** · elige si se elimina un mensaje o también los posteriores.'),
                 HowItWorksBlock.bullet(
-                    '**Ask persona on new chat** — when on, starting a new '
-                    'chat opens the persona picker first; when off, it uses '
-                    'your default persona automatically.'),
+                    '**Preguntar perfil en chat nuevo** · al activar esta opción se abre el selector de perfil. Al desactivarla se usa el predeterminado.'),
                 // Audit B4(b): the Streaming bullet left with its toggle —
                 // replies always stream; describing a removed switch here
                 // would be stale help text.
@@ -90,11 +82,11 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Delete behavior',
+                  const Text('Comportamiento al eliminar',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'When you delete a message in a chat.',
+                    'Al eliminar un mensaje del chat.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -103,11 +95,11 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: DeleteBehavior.onlyThis,
-                        label: Text('Only this message'),
+                        label: Text('Solo este mensaje'),
                       ),
                       ButtonSegment(
                         value: DeleteBehavior.thisAndAfter,
-                        label: Text('This message and after'),
+                        label: Text('Este mensaje y posteriores'),
                       ),
                     ],
                     selected: {_draft.deleteBehavior},
@@ -139,10 +131,10 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Ask persona on new chat',
+              title: const Text('Preguntar perfil en chat nuevo',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'When ON, starting a new chat with a character opens the persona picker first. When OFF, it uses your default persona automatically.',
+                'Al activarlo, un chat nuevo muestra primero el selector de perfil. Al desactivarlo, usa el perfil predeterminado.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
