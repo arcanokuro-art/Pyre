@@ -200,7 +200,7 @@ List<Widget> _buildLorebookSections(
     // Live-first for the display name too (matches the enumeration above).
     final char =
         store.characterById(entry.key) ?? chat.characterSnapshots[entry.key];
-    final charName = char?.name ?? '(unknown character)';
+    final charName = char?.name ?? '(personaje desconocido)';
     for (final b in entry.value) {
       inheritedBooks[b.id] = b;
       (inheritedSources[b.id] ??= []).add(charName);
@@ -214,7 +214,7 @@ List<Widget> _buildLorebookSections(
     }
   }
   if (inheritedBooks.isNotEmpty) {
-    widgets.add(_subgroupLabel('Inherited'));
+    widgets.add(_subgroupLabel('Heredados'));
     for (final b in inheritedBooks.values) {
       final disabled = chat.disabledInheritedLorebookIds.contains(b.id);
       widgets.add(_inheritedTile(
@@ -241,7 +241,7 @@ List<Widget> _buildLorebookSections(
       ),
     ));
   } else {
-    widgets.add(_subgroupLabel('Per-chat only'));
+    widgets.add(_subgroupLabel('Solo para este chat'));
     // Show currently-attached per-chat books inline (small list,
     // useful at-a-glance). Then a button to add/remove from the
     // full library.

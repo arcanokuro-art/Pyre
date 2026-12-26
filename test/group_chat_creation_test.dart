@@ -147,6 +147,6 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('a regular 1:1 chat'), findsOneWidget);
+    expect(find.textContaining('Un miembro · chat individual'), findsOneWidget);
   });
 }

@@ -41,7 +41,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Aún no hay diagnósticos'), findsOneWidget);
-    expect(find.textContaining('Storage → Developer'), findsOneWidget);
+    expect(find.textContaining('Almacenamiento → Desarrollador'), findsOneWidget);
   });
 
   testWidgets('a captured call renders in the list and opens its detail',

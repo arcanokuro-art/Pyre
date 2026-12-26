@@ -151,7 +151,10 @@ void main() {
       // The default sample contains "fox"; a global fox→CAT rule should show
       // CAT in the live preview WITHOUT saving anything.
       await tester.enterText(
-          find.widgetWithText(TextField, 'Buscar'), '/fox/g');
+          find.widgetWithText(TextField, 'Texto de muestra'),
+          'El zorro marrón salta sobre el perro.');
+      await tester.enterText(
+          find.widgetWithText(TextField, 'Buscar'), '/zorro/g');
       await tester.enterText(
           find.widgetWithText(TextField, 'Reemplazar'), 'CAT');
       await tester.pumpAndSettle();
@@ -161,10 +164,10 @@ void main() {
       // word. (The pure engine is tested elsewhere; here we prove the screen
       // wires the form fields → applyRegexRules → the on-screen Result.)
       final resultText = applyRegexRules(
-        'The quick brown fox jumps over the lazy dog.',
+        'El zorro marrón salta sobre el perro.',
         [
           RegexRule(
-            pattern: 'fox',
+            pattern: 'zorro',
             flags: 'g',
             replacement: 'CAT',
           ),

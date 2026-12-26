@@ -94,7 +94,7 @@ void main() {
 
     // Its subtitle names BOTH origins, joined.
     expect(
-      find.textContaining('inherited from Vesna · The Sunken Gate'),
+      find.textContaining('heredado de Vesna · The Sunken Gate'),
       findsOneWidget,
     );
   });
