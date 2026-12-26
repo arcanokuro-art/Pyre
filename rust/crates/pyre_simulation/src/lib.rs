@@ -331,17 +331,25 @@ pub fn plan(snapshot: &Snapshot, request: &PlanningRequest) -> Result<Advance, D
     // La autorización y el ámbito se comprueban también cuando no hay eventos.
     advance(snapshot, &proposal)?;
     if snapshot.revision != request.base_revision {
-        return Err(DomainError::new("revision_desfasada", "El estado cambió. Actualiza la propuesta."));
+        return Err(DomainError::new(
+            "revision_desfasada",
+            "El estado cambió. Actualiza la propuesta.",
+        ));
     }
     if request.mode == Mode::Classic {
         return Ok(proposal);
     }
     if request.candidates.len() > 4096 {
-        return Err(DomainError::new("presupuesto", "Hay demasiados candidatos para una sola planificación."));
+        return Err(DomainError::new(
+            "presupuesto",
+            "Hay demasiados candidatos para una sola planificación.",
+        ));
     }
     let mut candidates: Vec<&Candidate> = request.candidates.iter().collect();
     candidates.sort_by(|a, b| {
-        a.event.narrative_tick.cmp(&b.event.narrative_tick)
+        a.event
+            .narrative_tick
+            .cmp(&b.event.narrative_tick)
             .then_with(|| b.priority.cmp(&a.priority))
             .then_with(|| a.event.id.cmp(&b.event.id))
     });
@@ -356,7 +364,9 @@ pub fn plan(snapshot: &Snapshot, request: &PlanningRequest) -> Result<Advance, D
         {
             continue;
         }
-        if snapshot.events.contains_key(&candidate.event.id) || !seen.insert(candidate.event.id.clone()) {
+        if snapshot.events.contains_key(&candidate.event.id)
+            || !seen.insert(candidate.event.id.clone())
+        {
             continue;
         }
         proposal.events.push(candidate.event.clone());
@@ -372,23 +382,57 @@ mod planner_tests {
     use super::*;
 
     fn fixture() -> (Snapshot, PlanningRequest) {
-        let scope = StoryScope { story_id: "historia".into(), branch_id: "rama".into() };
+        let scope = StoryScope {
+            story_id: "historia".into(),
+            branch_id: "rama".into(),
+        };
         let snapshot = Snapshot {
-            scope: scope.clone(), revision: 2, narrative_tick: 3, paused: false,
+            scope: scope.clone(),
+            revision: 2,
+            narrative_tick: 3,
+            paused: false,
             actors: BTreeMap::from([
-                ("char".into(), Actor { kind: ProfileKind::CharMujer, activity: None,
-                    known_evidence: BTreeSet::from(["pista".into()]) }),
-                ("user".into(), Actor { kind: ProfileKind::UserHombre, activity: None,
-                    known_evidence: BTreeSet::new() }),
+                (
+                    "char".into(),
+                    Actor {
+                        kind: ProfileKind::CharMujer,
+                        activity: None,
+                        known_evidence: BTreeSet::from(["pista".into()]),
+                    },
+                ),
+                (
+                    "user".into(),
+                    Actor {
+                        kind: ProfileKind::UserHombre,
+                        activity: None,
+                        known_evidence: BTreeSet::new(),
+                    },
+                ),
             ]),
             events: BTreeMap::new(),
         };
-        let event = Event { id: "a".into(), actor_id: "char".into(), participants: vec!["user".into()],
-            narrative_tick: 4, description: "Lee una carta".into(),
-            evidence_ids: vec!["pista".into()], activity: None };
-        let request = PlanningRequest { scope, base_revision: 2, mode: Mode::Dynamic,
-            authorized: true, trigger: Some("pista".into()), max_events: 1,
-            candidates: vec![Candidate { event, priority: 1, trigger: Some("pista".into()) }] };
+        let event = Event {
+            id: "a".into(),
+            actor_id: "char".into(),
+            participants: vec!["user".into()],
+            narrative_tick: 4,
+            description: "Lee una carta".into(),
+            evidence_ids: vec!["pista".into()],
+            activity: None,
+        };
+        let request = PlanningRequest {
+            scope,
+            base_revision: 2,
+            mode: Mode::Dynamic,
+            authorized: true,
+            trigger: Some("pista".into()),
+            max_events: 1,
+            candidates: vec![Candidate {
+                event,
+                priority: 1,
+                trigger: Some("pista".into()),
+            }],
+        };
         (snapshot, request)
     }
 
@@ -425,9 +469,15 @@ mod planner_tests {
     fn rejects_paused_or_stale_requests() {
         let (mut snapshot, mut request) = fixture();
         request.base_revision = 1;
-        assert_eq!(plan(&snapshot, &request).unwrap_err().code, "revision_desfasada");
+        assert_eq!(
+            plan(&snapshot, &request).unwrap_err().code,
+            "revision_desfasada"
+        );
         request.base_revision = 2;
         snapshot.paused = true;
-        assert_eq!(plan(&snapshot, &request).unwrap_err().code, "simulacion_pausada");
+        assert_eq!(
+            plan(&snapshot, &request).unwrap_err().code,
+            "simulacion_pausada"
+        );
     }
 }

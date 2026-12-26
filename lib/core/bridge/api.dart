@@ -64,3 +64,34 @@ Future<String> validMemoryJson({
 
 Future<String> scanLoreJson({required String document}) =>
     RustLib.instance.api.crateApiScanLoreJson(document: document);
+
+Future<String> planPromptJson({required String document}) =>
+    RustLib.instance.api.crateApiPlanPromptJson(document: document);
+
+/// Genera una propuesta sin persistirla. La confirmación usa apply_simulation_json.
+Future<String> planSimulationJson({
+  required String snapshot,
+  required String request,
+}) => RustLib.instance.api.crateApiPlanSimulationJson(
+  snapshot: snapshot,
+  request: request,
+);
+
+Future<String> startApiJson({
+  required String id,
+  required String request,
+  required String key,
+}) => RustLib.instance.api.crateApiStartApiJson(
+  id: id,
+  request: request,
+  key: key,
+);
+
+Future<String> pollApiJson({required String id, required BigInt cursor}) =>
+    RustLib.instance.api.crateApiPollApiJson(id: id, cursor: cursor);
+
+Future<String> cancelApiJson({required String id}) =>
+    RustLib.instance.api.crateApiCancelApiJson(id: id);
+
+Future<String> releaseApiJson({required String id}) =>
+    RustLib.instance.api.crateApiReleaseApiJson(id: id);

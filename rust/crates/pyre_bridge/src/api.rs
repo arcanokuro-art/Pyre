@@ -154,10 +154,16 @@ pub fn plan_prompt_json(document: String) -> String {
         let segments: Vec<pyre_prompt::Segment> =
             serde_json::from_value(input.get("segments").cloned().ok_or_else(invalid_json)?)
                 .map_err(|_| invalid_json())?;
-        let limit = input.get("context_limit").and_then(Value::as_u64)
-            .and_then(|v| usize::try_from(v).ok()).ok_or_else(invalid_json)?;
-        let reserved = input.get("reserved_output").and_then(Value::as_u64)
-            .and_then(|v| usize::try_from(v).ok()).ok_or_else(invalid_json)?;
+        let limit = input
+            .get("context_limit")
+            .and_then(Value::as_u64)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or_else(invalid_json)?;
+        let reserved = input
+            .get("reserved_output")
+            .and_then(Value::as_u64)
+            .and_then(|v| usize::try_from(v).ok())
+            .ok_or_else(invalid_json)?;
         serde_json::to_value(pyre_prompt::plan(&segments, limit, reserved)?)
             .map_err(|_| invalid_json())
     })())
@@ -177,7 +183,8 @@ pub fn plan_simulation_json(snapshot: String, request: String) -> String {
 #[flutter_rust_bridge::frb]
 pub fn start_api_json(id: String, request: String, key: String) -> String {
     response((|| {
-        let request: pyre_api::Request = serde_json::from_str(&request).map_err(|_| invalid_json())?;
+        let request: pyre_api::Request =
+            serde_json::from_str(&request).map_err(|_| invalid_json())?;
         pyre_api::jobs::start(id, request, key)?;
         Ok(Value::Null)
     })())
