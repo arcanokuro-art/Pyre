@@ -520,6 +520,8 @@ class Character {
 
 class Persona {
   String id;
+  /// Documento del creador nativo, conservado en copias e intercambio.
+  Map<String, dynamic>? rebuildProfile;
   String name;
   String? tagline;
   String description;
@@ -557,6 +559,7 @@ class Persona {
 
   Persona({
     required this.id,
+    this.rebuildProfile,
     required this.name,
     this.tagline,
     this.description = '',
@@ -577,6 +580,7 @@ class Persona {
 
   factory Persona.fromJson(Map<String, dynamic> j) => Persona(
         id: j['id'] as String,
+        rebuildProfile: (j['rebuildProfile'] as Map?)?.cast<String, dynamic>(),
         // Wave CY.18.44: defend against empty-string name (hand-edited
         // backups, or a chub.ai export that gave us `name: ""`). Pre-Wave
         // the picker tried to render a 0-width chip and crashed the
@@ -611,6 +615,7 @@ class Persona {
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        if (rebuildProfile != null) 'rebuildProfile': rebuildProfile,
         'name': name,
         'tagline': tagline,
         'description': description,
@@ -3499,3 +3504,4 @@ class CreatorSession {
     return 'Untitled';
   }
 }
+

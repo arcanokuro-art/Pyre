@@ -42,10 +42,11 @@ class CreatorSession extends StatefulWidget {
   final Map<String, Map<String, String>> references;
   final Map<String, String> lorebooks;
   final SaveCreatorProfile? save;
+  final ValueChanged<JsonMap>? onSaved;
   final CreatorSchema? schema;
 
   const CreatorSession({super.key, required this.document,
-    this.references = const {}, this.lorebooks = const {}, this.save, this.schema});
+    this.references = const {}, this.lorebooks = const {}, this.save, this.schema, this.onSaved});
 
   @override
   State<CreatorSession> createState() => _CreatorSessionState();
@@ -74,7 +75,10 @@ class _CreatorSessionState extends State<CreatorSession> {
     try {
       final profile = widget.document.nextProfile(_fields, _metadata);
       final result = await (widget.save ?? PyreNative.saveProfile)(profile, widget.document.revision);
-      if (mounted) Navigator.of(context).pop(result);
+      if (mounted) {
+        widget.onSaved?.call(result);
+        Navigator.of(context).pop(result);
+      }
     } catch (error) {
       if (mounted) setState(() => _error = error.toString());
     } finally {

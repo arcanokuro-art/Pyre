@@ -33,7 +33,7 @@ import '../widgets/confirm_dialog.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/export_snack.dart';
 import '../widgets/menu_sheet.dart';
-import 'character_assistant_screen.dart';
+import '../features/creators/creator_launcher.dart';
 import 'character_details_sheet.dart';
 import 'character_edit_screen.dart';
 import 'chat_picker_screens.dart';
@@ -225,24 +225,8 @@ Future<void> _showLorebookAddSheet(BuildContext context) async {
     context,
     itemsBuilder: (sheet) => [
       ListTile(
-        leading: Icon(Icons.auto_awesome, color: EmberColors.primary),
-        title: const Text('Build with AI assistant'),
-        subtitle: Text(
-          'Describe the world or topic and the AI drafts keyword-'
-          'triggered entries you can review before saving.',
-          style: TextStyle(color: EmberColors.textMid, fontSize: 12),
-        ),
-        onTap: () {
-          Navigator.pop(sheet);
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) =>
-                const CharacterAssistantScreen(lorebookMode: true),
-          ));
-        },
-      ),
-      ListTile(
         leading: Icon(Icons.edit_note, color: EmberColors.primary),
-        title: const Text('Create manually'),
+        title: const Text('Crear manualmente'),
         subtitle: Text(
           'Name the book, then add keyword-triggered entries yourself.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
@@ -277,25 +261,8 @@ Future<void> _showPersonaAddSheet(BuildContext context) async {
     context,
     itemsBuilder: (sheet) => [
       ListTile(
-        leading:
-            Icon(Icons.auto_awesome, color: EmberColors.primary),
-        title: const Text('Build with AI assistant'),
-        subtitle: Text(
-          'Chat with an AI that helps you flesh out your persona — who '
-          'you are in chats — then writes it for you.',
-          style: TextStyle(color: EmberColors.textMid, fontSize: 12),
-        ),
-        onTap: () {
-          Navigator.pop(sheet);
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) =>
-                const CharacterAssistantScreen(personaMode: true),
-          ));
-        },
-      ),
-      ListTile(
         leading: Icon(Icons.edit_note, color: EmberColors.primary),
-        title: const Text('Create manually'),
+        title: const Text('Crear manualmente'),
         subtitle: Text(
           'Fill in the persona fields yourself in the in-app editor.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
@@ -464,24 +431,8 @@ Future<void> _showImportSourceSheet(BuildContext context) async {
     context,
     itemsBuilder: (sheet) => [
       ListTile(
-        leading: Icon(Icons.auto_awesome, color: EmberColors.primary),
-        title: const Text('Build with AI assistant'),
-        onTap: () {
-          Navigator.pop(sheet);
-          Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => const CharacterAssistantScreen(),
-          ));
-        },
-      ),
-      // Wave BL: drafts only live INSIDE the "Create from scratch"
-      // path. They're a feature of the manual editor — the AI
-      // assistant has its own session system, and surfacing drafts
-      // at the Create root mixed the two metaphors. Now: tap Create
-      // from scratch → if drafts exist, show chooser (Resume X /
-      // Start fresh); if none, go straight to new editor.
-      ListTile(
         leading: Icon(Icons.edit_note, color: EmberColors.primary),
-        title: const Text('Create from scratch'),
+        title: const Text('Crear personaje'),
         onTap: () async {
           Navigator.pop(sheet);
           await _createBlankCharacter(context);
@@ -524,15 +475,9 @@ Future<void> _createBlankCharacter(BuildContext context) async {
     await _showResumeOrStartFreshSheet(context);
     return;
   }
-  final draft = Character(
-    id: newId('draft'),
-    name: '',
-  );
-  store.saveDraft(draft);
-  if (!context.mounted) return;
-  await Navigator.of(context).push(MaterialPageRoute(
-    builder: (_) => CharacterEditScreen(draftId: draft.id),
-  ));
+  await openNewCreator(context, store, user: false);
+  return;
+
 }
 
 /// Wave BL: bottom sheet that opens when the user taps "Create from
@@ -3587,3 +3532,4 @@ Future<void> showAddToFolderSheet(
     },
   );
 }
+

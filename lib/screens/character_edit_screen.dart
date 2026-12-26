@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
+import '../features/creators/creator_launcher.dart';
+import '../features/creators/creator_session.dart';
 import '../services/attachment_store.dart';
 import '../services/chat_only_lorebook_binding.dart';
 import '../services/image_pick.dart';
@@ -447,6 +449,15 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.characterId != null && widget.overrideChatId == null && widget.draftId == null) {
+      final store = context.read<AppStore>();
+      final character = store.characterById(widget.characterId!);
+      final profile = character == null ? null : characterCreatorProfile(character);
+      if (character != null && profile != null) {
+        final kind = CreatorDocument.fromProfile(profile).kind;
+        return characterSession(store, kind, existing: character);
+      }
+    }
     final isOverride = widget.overrideChatId != null;
     final isDraft = widget.draftId != null;
     // Wave BG: watch drafts list so the Drafts button badge stays in
@@ -1048,3 +1059,4 @@ class _GreetingsEditor extends StatelessWidget {
     );
   }
 }
+

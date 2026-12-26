@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
+import '../features/creators/creator_launcher.dart';
+import '../features/creators/creator_session.dart';
 import '../services/attachment_store.dart';
 import '../services/image_pick.dart';
 import '../state/app_store.dart';
@@ -320,8 +322,19 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
   }
 }
 
-Future<void> showPersonaEditor(BuildContext context, {Persona? existing}) {
-  return showModalBottomSheet<void>(
+Future<void> showPersonaEditor(BuildContext context, {Persona? existing}) async {
+  final store = context.read<AppStore>();
+  if (existing == null) {
+    await openNewCreator(context, store, user: true);
+    return;
+  }
+  if (existing.rebuildProfile != null) {
+    final kind = CreatorDocument.fromProfile(existing.rebuildProfile!).kind;
+    final session = personaSession(store, kind, existing: existing);
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => session));
+    return;
+  }
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: EmberColors.bgPanel,
@@ -331,3 +344,4 @@ Future<void> showPersonaEditor(BuildContext context, {Persona? existing}) {
     builder: (_) => PersonaEditorSheet(existing: existing),
   );
 }
+
