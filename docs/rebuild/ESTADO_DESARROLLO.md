@@ -26,9 +26,9 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 | R10–R11 | Historial e intercambio pendientes de integración |
 | R12 | SQLite inicial, falta migración, restauración y bóveda |
 | R13 | Traducción completa pendiente |
-| R14 | Estructura inicial y puente preparado, integración pendiente de validación |
-| R15 | Configuración inicial Linux y Android ARM64, empaquetado e instalación pendientes |
-| R16 | Validador de eventos inicial, planificador e integración pendientes |
+| R14 | Puente Flutter/Rust y prueba SQLite nativa aprobados en Linux; falta prueba física en Android |
+| R15 | Paquetes de pruebas Linux amd64 y Android ARM64 compilados en CI; instalación física pendiente |
+| R16 | Planificador y pantalla de propuestas disponibles; falta integrar reglas persistentes, herencia de ramas y contexto del chat |
 | R17 | Matriz y pruebas finales pendientes |
 
 Ningún requisito completo se da por aceptado en este incremento.
@@ -64,3 +64,17 @@ Los bindings se generan localmente o en CI. El workflow de validación no public
 ## Evidencia y límites
 
 Se verificaron localmente los cuatro hashes y la sintaxis de los scripts de empaquetado. La cuarta ejecución aprobó Rust y el análisis Flutter, pero falló en dos pruebas nuevas de interfaz y en Android por la versión de Gradle. Se corrigieron las pruebas y se actualizó Gradle. Las ejecuciones quinta a undécima aprobaron las pruebas Rust y Clippy. Las pruebas Flutter llegaron a completarse en la séptima ejecución, pero Linux requería libnotify-dev. En Android se corrigieron Gradle, el complemento Android y el directorio de trabajo de cargo-ndk. Las ejecuciones posteriores verifican estas correcciones. Consultar el workflow de la revisión actual para conocer el resultado de compilación y empaquetado. No se han realizado pruebas físicas de instalación.
+
+
+### Validación de la revisión 0a92f5c
+
+La [ejecución 16](https://github.com/arcanokuro-art/Pyre/actions/runs/51913961411) aprobó los tres trabajos de CI.
+
+- Rust registró 33 pruebas aprobadas y Clippy terminó correctamente.
+- Flutter registró 2,442 pruebas aprobadas y 2 omitidas. La prueba de integración del puente nativo y las revisiones SQLite se ejecutó por separado y aprobó.
+- Linux amd64 compiló y empaquetó el ejecutable. La extracción del paquete Debian confirmó la presencia de la biblioteca Rust.
+- Android ARM64 compiló el APK y se comprobó la biblioteca Rust dentro del archivo.
+- SHA-256 del Debian `db3b38a86c353626f1d524d02a53110d87788558f5b012ded8865aaf88f74c92`.
+- SHA-256 del APK `74372825534b56d1d663d48af2c13bfa477b4254fca04e6e4df14f6a46b606bf`.
+
+Los archivos de CI son artefactos de prueba. El APK usa la firma de depuración cuando no se configura un almacén de claves. No se verificó la instalación en dispositivos físicos ni se publicó una versión oficial. Los resultados no acreditan la aceptación completa de R01–R17. Siguen pendientes la paridad integral de los creadores, la migración de datos anteriores, la traducción completa, la integración de API y memoria con el chat, y las pruebas visuales y funcionales en hardware.
