@@ -177,7 +177,7 @@ void main() {
           await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
           await tester.pumpAndSettle();
           await tester
-              .tap(find.widgetWithText(ListTile, 'Create from scratch'));
+              .tap(find.widgetWithText(ListTile, 'Crear personaje'));
           await tester.pumpAndSettle();
 
           // (b) "Start fresh" is reachable and its bottom edge stays above
@@ -302,3 +302,4 @@ void main() {
     }
   });
 }
+
