@@ -79,3 +79,46 @@ pub fn apply_simulation_json(path: String, proposal: String) -> String {
         serde_json::to_value(store.advance(&request)?).map_err(|_| invalid_json())
     })())
 }
+
+#[flutter_rust_bridge::frb]
+pub fn create_simulation_json(path: String, snapshot: String) -> String {
+    response((|| {
+        let state: Snapshot = serde_json::from_str(&snapshot).map_err(|_| invalid_json())?;
+        let mut store = pyre_storage::Store::open(std::path::Path::new(&path))?;
+        store.create_snapshot(&state)?;
+        serde_json::to_value(state).map_err(|_| invalid_json())
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn valid_memory_json(story_id: String, messages: String, checkpoints: String) -> String {
+    response((|| {
+        let messages: Vec<pyre_memory::Message> = serde_json::from_str(&messages).map_err(|_| invalid_json())?;
+        let checkpoints: Vec<pyre_memory::Checkpoint> = serde_json::from_str(&checkpoints).map_err(|_| invalid_json())?;
+        serde_json::to_value(pyre_memory::valid_checkpoints(&story_id, &messages, &checkpoints))
+            .map_err(|_| invalid_json())
+    })())
+}
+
+#[flutter_rust_bridge::frb]
+pub fn scan_lore_json(document: String) -> String {
+    response((|| {
+        let input: Value = serde_json::from_str(&document).map_err(|_| invalid_json())?;
+        let entries: Vec<pyre_lore::Entry> =
+            serde_json::from_value(input.get("entries").cloned().ok_or_else(invalid_json)?)
+                .map_err(|_| invalid_json())?;
+        let text = input.get("text").and_then(Value::as_str).ok_or_else(invalid_json)?;
+        let rolls: std::collections::BTreeMap<String, u32> =
+            serde_json::from_value(input.get("rolls").cloned().ok_or_else(invalid_json)?)
+                .map_err(|_| invalid_json())?;
+        if rolls.values().any(|v| *v >= 100) {
+            return Err(invalid_json());
+        }
+        let char_name = input.get("char_name").and_then(Value::as_str).unwrap_or("{{char}}");
+        let user_name = input.get("user_name").and_then(Value::as_str).unwrap_or("{{user}}");
+        let hits = pyre_lore::scan(&entries, text,
+            |s| s.replace("{{char}}", char_name).replace("{{user}}", user_name),
+            |id| rolls.get(id).copied().unwrap_or(100));
+        serde_json::to_value(hits).map_err(|_| invalid_json())
+    })())
+}

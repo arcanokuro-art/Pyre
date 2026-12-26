@@ -7,6 +7,7 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 - Se verificaron los cuatro HTML proporcionados contra tamaños y SHA-256 del Prompt Maestro. Los archivos originales permanecen privados.
 - Se inspeccionaron la navegación Flutter, el chat, los modelos, el almacenamiento de memoria, las huellas de rama, los servicios de API y el ensamblador de prompts de la base.
 - Se introdujo un workspace Rust con dominio, almacenamiento SQLite, simulación y superficie de puente.
+- Se añadieron módulos de memoria con huellas compatibles con Dart y activación contextual de lorebooks. Falta conectarlos al ensamblador del chat.
 - El almacenamiento incluye revisiones de perfil, escritura transaccional y copia de SQLite. Aún falta migrar y restaurar datos de la aplicación original.
 - La simulación valida ámbito, revisión, autorización, conocimiento, cronología, presupuesto de eventos, pausa y control del usuario. La aplicación del lote es atómica. El motor todavía no tiene planificador conectado al chat ni llamadas de API.
 - Se añadió inicialización del puente en Linux y Android y preparación de compilación nativa. La generación de bindings se realiza antes de compilar.
@@ -60,4 +61,4 @@ Los bindings se generan localmente o en CI. El workflow de validación no public
 
 ## Evidencia y límites
 
-La verificación de los cuatro hashes y la sintaxis del script Android se ejecutaron localmente. El entorno de preparación carecía de Rust y Flutter, por lo que las pruebas de compilación se delegan al workflow de la rama. Consultar sus resultados antes de considerar válido el puente o los paquetes. Queda pendiente registrar resultados concretos de CI y pruebas físicas.
+La verificación de los cuatro hashes y la sintaxis de los scripts de empaquetado se ejecutaron localmente. El primer workflow aprobó 9 pruebas Rust y Clippy. Android falló al preparar el SDK y Linux encontró avisos preexistentes durante el análisis Flutter. Se ajustó el workflow para volver a validar ambos sistemas. El entorno de preparación carecía de Rust y Flutter, por lo que las pruebas de compilación se delegan al workflow de la rama. Consultar sus resultados antes de considerar válido el puente o los paquetes. Queda pendiente registrar resultados concretos de CI y pruebas físicas.

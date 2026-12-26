@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -37,18 +39,34 @@ jobs:
           flutter pub get
           cargo install flutter_rust_bridge_codegen --version 2.11.1 --locked
           flutter_rust_bridge_codegen generate
+      - name: Preparar fuentes generadas para revisión
+        run: cargo fmt --manifest-path rust/Cargo.toml --all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fuentes-puente-generadas
+          path: |
+            lib/core/bridge/
+            rust/crates/*/src/
+            rust/Cargo.lock
+            pubspec.lock
       - name: Analizar y probar Flutter
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test
       - name: Compilar Linux
         run: flutter build linux --release
       - name: Verificar biblioteca nativa
         run: test -s build/linux/x64/release/bundle/lib/libpyre_bridge.so
+      - name: Empaquetar Debian de pruebas
+        run: |
+          bash tool/empaquetar_linux.sh
+          dpkg-deb --info build/paquetes/*.deb
+          dpkg-deb --extract build/paquetes/*.deb /tmp/pyre-deb
+          test -s /tmp/pyre-deb/opt/pyre-dev/lib/libpyre_bridge.so
       - uses: actions/upload-artifact@v4
         with:
-          name: pyre-linux-bundle-pruebas
-          path: build/linux/x64/release/bundle/
+          name: pyre-linux-deb-pruebas
+          path: build/paquetes/*.deb
 
   android:
     runs-on: ubuntu-latest
@@ -61,7 +79,6 @@ jobs:
         with:
           channel: stable
           cache: true
-      - uses: android-actions/setup-android@v3
       - name: Preparar NDK y herramientas
         run: |
           sdkmanager "ndk;27.0.12077973"

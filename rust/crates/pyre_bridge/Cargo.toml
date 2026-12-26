@@ -13,3 +13,5 @@ pyre_domain.workspace = true
 pyre_simulation.workspace = true
 pyre_storage = { path = "../pyre_storage" }
 serde_json.workspace = true
+pyre_memory = { path = "../pyre_memory" }
+pyre_lore = { path = "../pyre_lore" }

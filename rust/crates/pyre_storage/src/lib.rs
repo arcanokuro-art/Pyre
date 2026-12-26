@@ -169,4 +169,29 @@ mod tests {
         let other = StoryScope { story_id: "s".into(), branch_id: "otra".into() };
         assert!(db.load_snapshot(&other).unwrap().is_none());
     }
+
+    #[test]
+    fn invalid_simulation_does_not_persist_partial_events() {
+        use pyre_simulation::{Actor, Event, Mode};
+        use std::collections::BTreeSet;
+        let mut db = Store::in_memory().unwrap();
+        let scope = StoryScope { story_id: "s".into(), branch_id: "b".into() };
+        let actors = BTreeMap::from([
+            ("c".into(), Actor { kind: ProfileKind::CharHombre, activity: None, known_evidence: BTreeSet::new() }),
+            ("u".into(), Actor { kind: ProfileKind::UserHombre, activity: None, known_evidence: BTreeSet::new() }),
+        ]);
+        let initial = Snapshot { scope: scope.clone(), revision: 0, narrative_tick: 0,
+            paused: false, actors, events: BTreeMap::new() };
+        db.create_snapshot(&initial).unwrap();
+        let event = Event { id: "e".into(), actor_id: "c".into(), participants: vec![],
+            narrative_tick: 1, description: "Lee".into(), evidence_ids: vec![], activity: Some("leer".into()) };
+        let mut invalid = event.clone();
+        invalid.id = "e2".into();
+        invalid.actor_id = "u".into();
+        let request = Advance { scope: scope.clone(), base_revision: 0, mode: Mode::Autonomous,
+            authorized: true, trigger: None, max_events: 2, events: vec![event, invalid] };
+        assert!(db.advance(&request).is_err());
+        assert_eq!(db.load_snapshot(&scope).unwrap(), Some(initial));
+    }
+
 }
