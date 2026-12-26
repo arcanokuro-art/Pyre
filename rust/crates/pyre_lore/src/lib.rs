@@ -28,12 +28,13 @@ fn matches_key(text: &str, key: &str, sensitive: bool, whole: bool) -> bool {
     if key.is_empty() { return false; }
     let pattern = if sensitive { regex::escape(key) } else { format!("(?i:{})", regex::escape(key)) };
     let Ok(regex) = Regex::new(&pattern) else { return false; };
-    regex.find_iter(text).any(|m| {
+    let matched = regex.find_iter(text).any(|m| {
         if !whole { return true; }
         let bytes = text.as_bytes();
         (m.start() == 0 || !ascii_word(bytes[m.start() - 1]))
             && (m.end() == bytes.len() || !ascii_word(bytes[m.end()]))
-    })
+    });
+    matched
 }
 
 /// `roll` aporta un valor 0..99 por entrada cuando se necesita probabilidad.
