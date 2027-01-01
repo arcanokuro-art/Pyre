@@ -271,7 +271,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               selectedIds: _lorebookIds,
               onChanged: (next) => setState(() => _lorebookIds = next),
               sublabel:
-                  'Estos libros se incorporan a cada chat donde se usa este perfil. 
+                  'Estos libros se incorporan a cada chat donde se usa este perfil. '
                   'Se añaden a los libros del chat y a los del '
                   'personaje.',
             ),
