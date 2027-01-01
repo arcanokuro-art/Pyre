@@ -2870,7 +2870,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final raw = buildCharaCardV2Json(c, lorebook: mergedLorebook);
     final extracted =
         buildCardReferenceExtract('${c.name} (from your library)', raw);
-    await _stageCardAttachment(filename: '${c.name} (library card)',
+    await _stageCardAttachment(filename: '${c.name} (ficha de biblioteca)',
         extracted: extracted);
   }
 
@@ -4135,7 +4135,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     // gets "you appear to be offline" instead of a fully-formatted JSON
     // error block for an exception that didn't have a JSON body.
     final String formatted;
-    if (originalError is ChatApiError &&
+    if (originalError == null) {
+      formatted = '⚠ $message';
+    } else if (originalError is ChatApiError &&
         (originalError.kind == ChatApiErrorKind.offline ||
             originalError.kind == ChatApiErrorKind.timeout)) {
       formatted = originalError.kind == ChatApiErrorKind.offline
@@ -6768,6 +6770,10 @@ class _MessageBodyState extends State<_MessageBody> {
     String trail = '';
     String errDetails = '';
     var mainBody = rawText;
+    const marker = _CharacterAssistantScreenState._embeddedLorebookStartMarker;
+    if (widget.message.role == 'assistant' && mainBody.startsWith(marker)) {
+      mainBody = mainBody.substring(marker.length).replaceFirst(RegExp(r'^\s*\.?\s*'), '');
+    }
     final trailMatch = _trailRegex.firstMatch(mainBody);
     if (trailMatch != null) {
       trail = trailMatch.group(0)!;

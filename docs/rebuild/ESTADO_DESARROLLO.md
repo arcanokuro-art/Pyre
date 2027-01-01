@@ -112,3 +112,11 @@ Se revisaron avisos de almacenamiento, errores de conexión y API, mensajes del 
 La auditoría admite `--clasificar` para separar instrucciones internas, recursos de protocolo, posibles identificadores y candidatos de presentación. La clasificación es orientativa y los candidatos de presentación e identificadores requieren revisión del contexto. Se añadieron pruebas de la auditoría y de los mensajes de error.
 
 La ejecución local de la auditoría detectó 175 candidatos heurísticos. Las pruebas de Python aprobaron 3 casos. El entorno local carece de Flutter y Android, por lo que la compilación y las pruebas de Flutter se ejecutan en GitHub Actions. Las capturas automatizadas cubren tamaños de pantalla simulados. Queda pendiente la revisión de todos los estados en equipos físicos Ubuntu y Android. R13 permanece abierto.
+
+### Validación de errores dinámicos
+
+La [ejecución 53154327867](https://github.com/arcanokuro-art/Pyre/actions/runs/53154327867), revisión `bb13ee4`, aprobó los trabajos de Rust, Linux y Android ARM64. Flutter aprobó 2,495 pruebas y omitió 2. Las 49 pruebas de localización y las 3 pruebas de la auditoría de Python aprobaron. Se generaron los artefactos de prueba `pyre-linux-deb-pruebas`, `pyre-android-arm64-pruebas` y `r13-capturas-widget`.
+
+SHA-256 del Debian `98a220f87cb13148e0224a29a94af5cfd3416839d210487d2e97c08aec984f1f` y del APK `6c85ba037e23117f277e98b3eda3b4d15fc33a1f7a4c3299f8f51ed30772eb75`.
+
+Se corrigió después de esa ejecución la presentación de un marcador interno del creador y de avisos locales sin proveedor. La revisión posterior se valida en el flujo de GitHub Actions de la rama. Las capturas se generaron mediante pruebas de widgets con tamaños simulados. La descarga local del archivo de capturas devolvió HTTP 503, por lo que no se pudo completar su inspección visual en esta revisión. Sigue pendiente la comprobación en dispositivos físicos y de los candidatos heurísticos restantes.
