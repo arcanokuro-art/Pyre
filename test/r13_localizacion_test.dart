@@ -36,6 +36,7 @@ import 'package:pyre/screens/storage_screen.dart';
 import 'package:pyre/services/store_backend.dart';
 import 'package:pyre/state/app_store.dart';
 import 'package:pyre/theme.dart';
+import 'package:pyre/widgets/setting_slider.dart';
 
 class _TestPaths extends PathProviderPlatform with MockPlatformInterfaceMixin {
   _TestPaths(this.path);
@@ -122,6 +123,29 @@ void main() {
   tearDownAll(() async {
     await temporaryDirectory.delete(recursive: true);
   });
+  testWidgets('Control con texto largo y preajuste en pantalla estrecha', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 700);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(_app(
+      AppStore(storage: _Storage()),
+      MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
+        child: Scaffold(body: SliderCard(
+          label: 'Límite de tokens de respuesta',
+          subtitle: 'Cantidad máxima de tokens',
+          value: 0.5, min: 0, max: 1, divisions: 10,
+          display: '0.5', overrideValue: '0.7', onChanged: (_) {},
+        )),
+      ),
+      TargetPlatform.android,
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Límite de tokens de respuesta'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final platform in [TargetPlatform.linux, TargetPlatform.android]) {
     final size = platform == TargetPlatform.linux
         ? const Size(1280, 800)

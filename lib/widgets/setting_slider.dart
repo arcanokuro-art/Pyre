@@ -135,13 +135,15 @@ class SliderCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(label,
                               style: const TextStyle(
                                   fontWeight: FontWeight.w600)),
                           if (isOverridden) ...[
-                            const SizedBox(width: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 6, vertical: 2),
@@ -197,7 +199,7 @@ class SliderCard extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                'era $display',
+                                'Actual: $display',
                                 style: TextStyle(
                                   color: EmberColors.textDim,
                                   fontSize: 10,
