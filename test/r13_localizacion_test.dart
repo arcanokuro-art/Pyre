@@ -13,6 +13,17 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:pyre/features/creators/creator_form.dart';
 import 'package:pyre/features/creators/creator_schema.dart';
 import 'package:pyre/models/models.dart';
+import 'package:pyre/screens/chat_appearance_screen.dart';
+import 'package:pyre/screens/chat_behaviors_screen.dart';
+import 'package:pyre/screens/network_settings_screen.dart';
+import 'package:pyre/screens/presets_screen.dart';
+import 'package:pyre/screens/regex_rules_screen.dart';
+import 'package:pyre/screens/theme_settings_screen.dart';
+import 'package:pyre/screens/creator_presets_screen.dart';
+import 'package:pyre/screens/live_sheet_settings_screen.dart';
+import 'package:pyre/screens/script_settings_screen.dart';
+import 'package:pyre/screens/system_note_settings_screen.dart';
+import 'package:pyre/screens/guide_settings_screen.dart';
 import 'package:pyre/screens/api_connections_screen.dart';
 import 'package:pyre/screens/backup_restore_screen.dart';
 import 'package:pyre/screens/character_creator_screen.dart';
@@ -158,6 +169,17 @@ void main() {
     }
 
     final surfaces = <String, Widget>{
+      'chat-appearance': const ChatAppearanceScreen(),
+      'chat-behaviors': const ChatBehaviorsScreen(),
+      'network-settings': const NetworkSettingsScreen(),
+      'presets': const PresetsScreen(),
+      'regex-rules': const RegexRulesScreen(),
+      'theme-settings': const ThemeSettingsScreen(),
+      'creator-presets': const CreatorPresetsScreen(),
+      'live-sheet-settings': const LiveSheetSettingsScreen(),
+      'script-settings': const ScriptSettingsScreen(),
+      'system-note-settings': const SystemNoteSettingsScreen(),
+      'guide-settings': const GuideSettingsScreen(),
       'conversaciones': const ChatsScreen(),
       'mas': const MoreScreen(),
       'ajustes-chat': const ChatSettingsScreen(),
@@ -175,6 +197,10 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.byType(Scaffold), findsWidgets);
+        if (entry.key == 'conversaciones') {
+          expect(find.text('Aún no hay conversaciones'), findsOneWidget);
+          expect(find.text('Nueva conversación'), findsWidgets);
+        }
         await _captureScreen(tester, '${platform.name}-${entry.key}');
       });
     }

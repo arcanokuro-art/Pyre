@@ -74,10 +74,10 @@ int _findNull(Uint8List bytes, int start) {
 }
 
 List<PngChunk> parsePngChunks(Uint8List bytes) {
-  if (bytes.length < 8) throw const FormatException('Not a PNG (too short)');
+  if (bytes.length < 8) throw const FormatException('El archivo es demasiado corto para ser un PNG.');
   for (var i = 0; i < 8; i++) {
     if (bytes[i] != _pngSig[i]) {
-      throw const FormatException('Not a PNG (bad signature)');
+      throw const FormatException('La firma del archivo PNG no es válida.');
     }
   }
   final chunks = <PngChunk>[];
@@ -189,7 +189,7 @@ CharaCard parseCharaCardPng(Uint8List bytes) {
 
   if (cardJsonStr == null || cardJsonStr.isEmpty) {
     throw const FormatException(
-      'No "chara" metadata found in PNG (not a Tavern Card?)',
+      'No se encontraron metadatos «chara» en el PNG.',
     );
   }
 
@@ -205,18 +205,16 @@ CharaCard parseCharaCardPng(Uint8List bytes) {
       PngParserErrors.record('PNG chara base64', base64FailureMessage ?? '');
       PngParserErrors.record('PNG chara raw-JSON fallback', e);
       throw FormatException(
-        'PNG metadata could not be decoded. Base64 layer failed '
-        '(${base64FailureMessage ?? "unknown"}) and the raw-text '
-        'fallback is not valid JSON either: $e',
+        'No se pudieron decodificar los metadatos del PNG. El contenido no es un JSON válido.',
       );
     }
     PngParserErrors.record('PNG chara JSON parse', e);
     throw FormatException(
-      'PNG metadata base64-decoded but the result is not valid JSON: $e',
+      'Los metadatos del PNG se decodificaron, pero el resultado no es un JSON válido.',
     );
   }
   if (parsed is! Map<String, dynamic>) {
-    throw const FormatException('chara payload is not a JSON object');
+    throw const FormatException('Los metadatos chara no contienen un objeto JSON.');
   }
   final inner = parsed['data'];
   final card = (inner is Map<String, dynamic>) ? inner : parsed;
@@ -226,7 +224,7 @@ CharaCard parseCharaCardPng(Uint8List bytes) {
 CharaCard parseCharaCardJson(String text) {
   final parsed = jsonDecode(text);
   if (parsed is! Map<String, dynamic>) {
-    throw const FormatException('Not a JSON object');
+    throw const FormatException('El archivo JSON no contiene un objeto.');
   }
   final inner = parsed['data'];
   final card = (inner is Map<String, dynamic>) ? inner : parsed;

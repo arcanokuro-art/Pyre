@@ -125,6 +125,18 @@ def main():
         for label in labels:
             if label not in content:
                 errors.append(f'Falta «{label}» en {file}.')
+    # Textos de presentación que reaparecieron durante la revisión visual.
+    for file, forbidden in {
+        'lib/screens/chat_settings_screen.dart': ("_sectionLabel('Chat experience')",),
+        'lib/screens/chats_screen.dart': ("title: 'Aún no hay chats'", "Text('Nuevo chat')"),
+        'lib/screens/chat_import_flow.dart': ("Pyre JSON (full fidelity)",),
+        'lib/screens/chats_of_character_screen.dart': (" · Party mode",),
+        'lib/screens/customize_chat_sheet.dart': (" · app default",),
+    }.items():
+        content = (ROOT / file).read_text()
+        for literal in forbidden:
+            if literal in content:
+                errors.append(f'Volvió un texto sin traducir en {file}: {literal}')
     found = candidates()
     if args.crear_inventario:
         BASELINE.write_text(json.dumps(found, ensure_ascii=False, indent=2) + '\n')

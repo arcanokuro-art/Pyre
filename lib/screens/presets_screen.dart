@@ -866,23 +866,26 @@ Future<void> _importSillyTavern(BuildContext context) async {
     final imported = parseSillyTavernPreset(text);
     store.addPreset(imported.preset);
     store.setActivePreset(imported.preset.id);
-    final parts = <String>['${imported.promptCount} prompts merged'];
+    final parts = <String>['Instrucciones combinadas: ${imported.promptCount}'];
     if (imported.preset.postHistoryInstructions.trim().isNotEmpty) {
-      parts.add('post-history block captured');
+      parts.add('bloque posterior al historial incluido');
     }
     if (imported.preset.impersonationPrompt != null) {
-      parts.add('impersonate override');
+      parts.add('ajuste de suplantación incluido');
     }
     if (imported.preset.continueNudgePrompt != null) {
-      parts.add('continue override');
+      parts.add('ajuste de continuación incluido');
     }
     if (imported.skipped.isNotEmpty) {
-      parts.add('skipped: ${imported.skipped.join(", ")}');
+      final skipped = imported.skipped.map((s) => s
+          .replaceAll('(unknown)', '(desconocido)')
+          .replaceAll('(unhandled marker)', '(marcador no compatible)'));
+      parts.add('omitidos: ${skipped.join(", ")}');
     }
     messenger.showSnackBar(SnackBar(
       duration: const Duration(seconds: 6),
       content: Text(
-        'Imported "${imported.preset.name}" — ${parts.join(" · ")}',
+        'Se importó «${imported.preset.name}» · ${parts.join(" · ")}',
       ),
     ));
   } catch (e) {

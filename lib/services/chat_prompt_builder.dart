@@ -1840,10 +1840,9 @@ String buildCreatorCanvasStateMessage(
       // so this is a plain conversational note, not a "PARTIAL SHEET update"
       // directive (a protocol the rest of the architect prompt no longer uses).
       warnings.add(
-          'first_mes is filled but lacks ${!hasBold ? "**bold**" : ""}'
-          '${!hasBold && !hasItalic ? " AND " : ""}'
-          '${!hasItalic ? "*italic*" : ""} markdown — '
-          'add some when you next revise it');
+          'El primer mensaje (first_mes) necesita ${!hasBold ? " **negritas**" : ""}'
+          '${!hasBold && !hasItalic ? " y" : ""}${!hasItalic ? " *cursivas*" : ""}. '
+          'Agrégalas cuando vuelvas a editarlo.');
     }
   }
 

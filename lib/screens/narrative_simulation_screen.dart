@@ -76,7 +76,7 @@ class _NarrativeSimulationScreenState extends State<NarrativeSimulationScreen> {
         _actor = ((_snapshot!['actors'] as Map).keys.cast<String>()).firstOrNull;
       });
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = 'No se pudo completar la operación de simulación. Revisa los datos e inténtalo de nuevo.');
     }
   }
 
@@ -112,7 +112,7 @@ class _NarrativeSimulationScreenState extends State<NarrativeSimulationScreen> {
         if ((proposal['events'] as List).isEmpty) _error = 'No hay acontecimientos aplicables.';
       });
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = 'No se pudo completar la operación de simulación. Revisa los datos e inténtalo de nuevo.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -129,7 +129,7 @@ class _NarrativeSimulationScreenState extends State<NarrativeSimulationScreen> {
       final next = await PyreSimulation.confirm(_path!, _proposal!);
       if (mounted) setState(() { _snapshot = next; _proposal = null; _description.clear(); });
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = 'No se pudo completar la operación de simulación. Revisa los datos e inténtalo de nuevo.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -58,19 +58,6 @@ jobs:
           flutter test
       - name: Capturas de localización en tamaños Linux y Android simulados
         run: flutter test test/r13_localizacion_test.dart --dart-define=R13_CAPTURAS=true
-      - name: Preparar revisión visual de capturas de prueba
-        run: |
-          python3 - <<'PY'
-          import base64
-          from pathlib import Path
-          for path in sorted(Path('build/r13-capturas').glob('*.png')):
-              if path.name not in {'linux-biblioteca.png', 'android-charMujer.png', 'android-conversaciones.png', 'android-conexiones.png'}: continue
-              print('R13_IMAGE_BEGIN ' + path.name)
-              data = base64.b64encode(path.read_bytes()).decode()
-              for offset in range(0, len(data), 4000):
-                  print('R13_IMAGE_DATA ' + data[offset:offset + 4000])
-              print('R13_IMAGE_END')
-          PY
       - uses: actions/upload-artifact@v4
         with:
           name: r13-capturas-widget

@@ -25,7 +25,7 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 | R05–R09 | Formularios y recursos en desarrollo, pendientes de integración y pruebas de paridad |
 | R10–R11 | Historial e intercambio pendientes de integración |
 | R12 | SQLite inicial, falta migración, restauración y bóveda |
-| R13 | Correcciones de localización en revisión. La aceptación visual completa sigue pendiente. |
+| R13 | Correcciones y pruebas automatizadas aprobadas en CI. La aceptación visual completa sigue pendiente. |
 | R14 | Puente Flutter/Rust y prueba SQLite nativa aprobados en Linux; falta prueba física en Android |
 | R15 | Paquetes de pruebas Linux amd64 y Android ARM64 compilados en CI; instalación física pendiente |
 | R16 | Planificador y pantalla de propuestas disponibles; falta integrar reglas persistentes, herencia de ramas y contexto del chat |
@@ -81,10 +81,18 @@ Los archivos de CI son artefactos de prueba. El APK usa la firma de depuración 
 
 ## Localización de la interfaz
 
-R13 fija es-MX como único idioma de la interfaz, incluidos los controles de Flutter. Se corrigieron las etiquetas «Personajes», «Buscar personaje», «Etiquetas» y «Conversaciones», además de diálogos, ajustes, ayudas, errores y estados alternativos. Las opciones de los creadores se traducen al mostrarse y conservan sus valores originales. Se mantienen las claves JSON, los datos guardados y las instrucciones internas del modelo.
+R13 fija es-MX como único idioma de la interfaz, incluidos los controles de Flutter. Se corrigieron «Personajes», «Buscar personaje», «Etiquetas» y «Conversaciones», además de diálogos, ajustes, ayudas, errores y estados alternativos. Las opciones de los creadores se traducen al mostrarse y conservan sus valores originales. Se mantienen las claves JSON, los datos guardados y las instrucciones internas del modelo.
 
-La auditoría se ejecuta con `python3 tool/auditar_es_mx.py`. Con `--informe` muestra candidatos detectados mediante reglas de contexto y vocabulario en Dart y Rust. El inventario permite detectar candidatos nuevos. Incluye falsos positivos de protocolos, instrucciones internas, nombres y datos. El análisis heurístico no identifica todas las interpolaciones ni acredita por sí solo una interfaz completamente traducida. `--estricto` informa mediante un código de salida distinto de cero si quedan candidatos, incluidos los falsos positivos.
+La auditoría se ejecuta con `python3 tool/auditar_es_mx.py`. Con `--informe` muestra candidatos detectados mediante reglas de contexto y vocabulario en Dart y Rust. El inventario detecta candidatos nuevos y se comprueban regresiones específicas de la revisión visual. Incluye falsos positivos de protocolos, instrucciones internas, nombres y datos. `--estricto` falla si queda cualquier candidato, incluidos los falsos positivos. El análisis heurístico no identifica todas las interpolaciones ni acredita por sí solo una interfaz completamente traducida.
 
-Las pruebas `test/r13_localizacion_test.dart` ejercitan las etiquetas de biblioteca, los cuatro formularios y pantallas de ajustes, conexiones, memoria, respaldo y almacenamiento. Se generan capturas de widgets en tamaños Linux y Android simulados mediante `--dart-define=R13_CAPTURAS=true`. La matriz existente comprueba también menús en orientación horizontal y texto ampliado. Estas pruebas no equivalen a instalar y recorrer los paquetes en Ubuntu y Android reales. Las pantallas de chat con datos y simulación nativa, los menús secundarios y los recursos de cada perfil necesitan revisión visual adicional en dispositivos.
+### Evidencia de localización
 
-El workflow de esta rama ejecuta las pruebas, guarda capturas y compila paquetes de prueba para Linux y Android ARM64. Los resultados de la revisión actual se consultan en GitHub Actions. No se publica una versión oficial ni se modifica main.
+La [ejecución 32](https://github.com/arcanokuro-art/Pyre/actions/runs/53116267581), revisión `689febe`, aprobó Rust, Linux y Android ARM64. Flutter registró 2,468 pruebas aprobadas y 2 omitidas. Las 26 pruebas de capturas iniciales aprobaron. Se revisaron visualmente capturas de biblioteca en tamaño Linux y de conversaciones, creador de personaje mujer y conexiones en tamaño Android. Las capturas usan el tema de Pyre y una fuente de revisión en Linux.
+
+El Debian y el APK de esa ejecución se generaron como artefactos de prueba. Sus SHA-256 fueron `60040bf485998185f20716fe5bb830888565995e46d5ae3c7dd0696124830f15` y `1806b7c9188ff8d5d917e1a7a9778f981676ef420c54c16753e183badd382028`, respectivamente. La revisión posterior amplía las capturas a más pantallas y corrige textos adicionales de importación y simulación.
+
+### Alcance y pendientes
+
+Las pruebas de widgets simulan tamaños y temas de plataforma. No se instalaron los paquetes en una laptop Ubuntu ni en un dispositivo Android físico. La revisión visual de todos los estados, menús secundarios, diálogos, perfiles con datos reales y la simulación con el núcleo nativo sigue pendiente. Los textos de excepciones de bibliotecas externas y las interpolaciones dinámicas requieren revisión adicional. Los candidatos heurísticos deben clasificarse antes de aceptar R13.
+
+El workflow guarda capturas y compila paquetes de prueba. No publica una versión oficial ni modifica main.

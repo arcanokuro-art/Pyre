@@ -272,10 +272,10 @@ class PyreServer {
     required AppStore store,
   }) async {
     if (!_supportsServer) {
-      throw StateError('PyreServer is desktop-only');
+      throw StateError('El servidor de Pyre solo está disponible en computadoras.');
     }
     if (_http != null) {
-      throw StateError('PyreServer already running on port $_port');
+      throw StateError('El servidor de Pyre ya está activo en el puerto $_port.');
     }
     final address = bind == BindMode.localhostOnly
         ? InternetAddress.loopbackIPv4
@@ -1786,7 +1786,7 @@ class PyreServer {
     // Unknown / less common errors: include both a short prefix and
     // the raw message. The raw text may be locale-specific, but
     // there's no clean fallback for the long tail of platform errors.
-    return 'No se pudo abrir el puerto $port. ${e.osError?.message ?? e.message}';
+    return 'No se pudo abrir el puerto $port. Revisa la configuración de red y los permisos.';
   }
 
   /// Collections the server knows how to sync. Used as the default
