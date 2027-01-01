@@ -41,7 +41,7 @@ void main() {
       expect(conflicts.single.id, 'a');
       expect(conflicts.single.kind, 'character');
       expect(conflicts.single.remoteIsNewer, isTrue);
-      expect(conflicts.single.newerSideLabel, 'Other device');
+      expect(conflicts.single.newerSideLabel, 'Otro dispositivo');
     });
 
     test('both changed but remote older → still a conflict, local newer', () {
@@ -50,7 +50,7 @@ void main() {
       final conflicts = detectSyncConflicts(local, remote, since);
       expect(conflicts, hasLength(1));
       expect(conflicts.single.remoteIsNewer, isFalse);
-      expect(conflicts.single.newerSideLabel, 'This device');
+      expect(conflicts.single.newerSideLabel, 'Este dispositivo');
     });
 
     test('record present on only one side is never a conflict', () {
