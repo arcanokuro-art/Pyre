@@ -6,6 +6,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:pyre/features/creators/creator_form.dart';
 import 'package:pyre/features/creators/creator_schema.dart';
 import 'package:pyre/models/models.dart';
@@ -20,6 +22,17 @@ import 'package:pyre/screens/more_screen.dart';
 import 'package:pyre/screens/storage_screen.dart';
 import 'package:pyre/services/store_backend.dart';
 import 'package:pyre/state/app_store.dart';
+
+class _TestPaths extends PathProviderPlatform with MockPlatformInterfaceMixin {
+  _TestPaths(this.path);
+  final String path;
+  @override
+  Future<String?> getApplicationDocumentsPath() async => path;
+  @override
+  Future<String?> getApplicationSupportPath() async => path;
+  @override
+  Future<String?> getTemporaryPath() async => path;
+}
 
 class _Storage implements StoreBackend {
   @override
@@ -65,6 +78,15 @@ Widget _app(AppStore store, Widget screen, TargetPlatform platform) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory temporaryDirectory;
+  setUpAll(() async {
+    temporaryDirectory = await Directory.systemTemp.createTemp('pyre-r13-');
+    PathProviderPlatform.instance = _TestPaths(temporaryDirectory.path);
+  });
+  tearDownAll(() async {
+    await temporaryDirectory.delete(recursive: true);
+  });
   for (final platform in [TargetPlatform.linux, TargetPlatform.android]) {
     final size = platform == TargetPlatform.linux
         ? const Size(1280, 800)
