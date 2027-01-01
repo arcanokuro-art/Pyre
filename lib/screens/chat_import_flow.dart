@@ -108,25 +108,24 @@ Future<void> _showChatImportSummary(
   BuildContext context,
   ChatImportSummary summary,
 ) async {
-  String plural(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
+  String messages(int n) => '$n ${n == 1 ? 'mensaje' : 'mensajes'}';
 
   final formatLabel = switch (summary.format) {
-    ChatImportFormat.pyreJson => 'Pyre JSON (full fidelity)',
+    ChatImportFormat.pyreJson => 'Pyre JSON (completo)',
     ChatImportFormat.pyreJsonl => 'Pyre JSONL',
     ChatImportFormat.foreignJsonl => 'SillyTavern JSONL',
   };
 
   final lines = <String>[
-    'Imported "${summary.title}" — ${plural(summary.messageCount, 'message')}.',
+    'Se importó «${summary.title}» con ${messages(summary.messageCount)}.',
   ];
   if (summary.variantCount > 0) {
-    lines.add('${plural(summary.variantCount, 'message')} with saved '
-        'alternates restored.');
+    lines.add('Se restauraron las variantes guardadas de ${messages(summary.variantCount)}.');
   }
   lines.add(summary.characterBound
       ? 'Vinculado a su personaje en la biblioteca.'
-      : 'Importado como chat independiente.');
-  lines.add('Format: $formatLabel.');
+      : 'Importado como conversación independiente.');
+  lines.add('Formato: $formatLabel.');
   lines.addAll(summary.warnings);
 
   await showDialog<void>(
@@ -137,7 +136,7 @@ Future<void> _showChatImportSummary(
         children: [
           Icon(Icons.download_done, color: EmberColors.primary, size: 22),
           const SizedBox(width: 10),
-          const Expanded(child: Text('Chat importado')),
+          const Expanded(child: Text('Conversación importada')),
         ],
       ),
       content: SingleChildScrollView(

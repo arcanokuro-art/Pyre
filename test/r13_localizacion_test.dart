@@ -24,6 +24,7 @@ import 'package:pyre/screens/more_screen.dart';
 import 'package:pyre/screens/storage_screen.dart';
 import 'package:pyre/services/store_backend.dart';
 import 'package:pyre/state/app_store.dart';
+import 'package:pyre/theme.dart';
 
 class _TestPaths extends PathProviderPlatform with MockPlatformInterfaceMixin {
   _TestPaths(this.path);
@@ -64,6 +65,16 @@ Future<void> _captureScreen(WidgetTester tester, String name) async {
   });
 }
 
+ThemeData _testTheme(TargetPlatform platform) {
+  final theme = emberTheme();
+  final family = _capture && _reviewFont ? 'R13Review' : null;
+  return theme.copyWith(
+    platform: platform,
+    textTheme: theme.textTheme.apply(fontFamily: family),
+    primaryTextTheme: theme.primaryTextTheme.apply(fontFamily: family),
+  );
+}
+
 Widget _app(AppStore store, Widget screen, TargetPlatform platform) {
   return ChangeNotifierProvider<AppStore>.value(
     value: store,
@@ -74,7 +85,7 @@ Widget _app(AppStore store, Widget screen, TargetPlatform platform) {
         locale: const Locale('es', 'MX'),
         supportedLocales: const [Locale('es', 'MX')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(platform: platform, fontFamily: _capture && _reviewFont ? 'R13Review' : null),
+        theme: _testTheme(platform),
         home: screen,
       ),
     ),

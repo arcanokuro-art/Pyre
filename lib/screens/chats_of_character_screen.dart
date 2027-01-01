@@ -32,7 +32,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'Nuevo chat',
+            tooltip: 'Nueva conversación',
             onPressed: character == null
                 ? null
                 : () => startNewChatWithPersonaPrompt(
@@ -46,7 +46,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
       body: chats.isEmpty
           ? const EmptyState(
               icon: Icons.chat_bubble_outline,
-              title: 'No hay chats con este personaje',
+              title: 'No hay conversaciones con este personaje',
               subtitle: 'Pulsa + para iniciar uno.',
             )
           : Column(
@@ -56,7 +56,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       Text(
-                        'Chats con ${character?.name ?? "este personaje"}',
+                        'Conversaciones con ${character?.name ?? "este personaje"}',
                         style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 12,
@@ -162,7 +162,7 @@ class _ChatRow extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          '${chat.messages.length} ${chat.messages.length == 1 ? "msg" : "msgs"} · ${_relative(chat.updatedAt)}',
+                          '${chat.messages.length} ${chat.messages.length == 1 ? "mensaje" : "mensajes"} · ${_relative(chat.updatedAt)}',
                           style: TextStyle(
                             color: EmberColors.primary,
                             fontSize: 13,
@@ -190,15 +190,15 @@ class _ChatRow extends StatelessWidget {
                               ?.name)
                           .whereType<String>()
                           .toList();
-                      parts.add('Group: ${names.join(', ')}'
-                          '${chat.partyMode ? ' · Party mode' : ''}');
+                      parts.add('Grupo: ${names.join(', ')}'
+                          '${chat.partyMode ? ' · Modo grupal' : ''}');
                     }
                     if (chat.personaIds.length > 1) {
                       final names = chat.personaIds
                           .map((id) => store.personaById(id)?.name)
                           .whereType<String>()
                           .toList();
-                      if (names.isNotEmpty) parts.add('as ${names.join(', ')}');
+                      if (names.isNotEmpty) parts.add('como ${names.join(', ')}');
                     }
                     if (parts.isEmpty) return const SizedBox.shrink();
                     return Padding(
@@ -283,7 +283,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
         children: [
           ListTile(
             leading: const Icon(Icons.open_in_new),
-            title: const Text('Abrir chat'),
+            title: const Text('Abrir conversación'),
             onTap: () {
               Navigator.pop(sheet);
               Navigator.of(context).push(MaterialPageRoute(
@@ -293,7 +293,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
           ),
           ListTile(
             leading: const Icon(Icons.drive_file_rename_outline),
-            title: const Text('Renombrar chat'),
+            title: const Text('Renombrar conversación'),
             onTap: () {
               Navigator.pop(sheet);
               renameChatPrompt(context, store, chat);
@@ -302,13 +302,13 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
           ListTile(
             leading: Icon(Icons.delete_outline,
                 color: EmberColors.danger),
-            title: Text('Eliminar chat',
+            title: Text('Eliminar conversación',
                 style: TextStyle(color: EmberColors.danger)),
             onTap: () async {
               Navigator.pop(sheet);
               final ok = await confirmDelete(
                 context,
-                title: '¿Eliminar el chat?',
+                title: '¿Eliminar la conversación?',
                 message:
                     'Esta conversación y todos sus mensajes se perderán para siempre.',
               );
@@ -333,11 +333,11 @@ Future<void> renameChatPrompt(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Renombrar chat'),
+      title: const Text('Renombrar conversación'),
       content: TextField(
         controller: ctl,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'Título del chat'),
+        decoration: const InputDecoration(hintText: 'Título de la conversación'),
       ),
       actions: [
         TextButton(

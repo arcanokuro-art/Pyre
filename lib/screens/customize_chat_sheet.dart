@@ -567,7 +567,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
               ),
               Text(
                 '${(effectiveOpacity * 100).round()}%'
-                '${chat.backgroundOpacity == null ? "  · app default" : ""}',
+                '${chat.backgroundOpacity == null ? "  · valor de la aplicación" : ""}',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12),
               ),

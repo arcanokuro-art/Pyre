@@ -33,7 +33,7 @@ class ChatsScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: ElevatedButton.icon(
         icon: const Icon(Icons.add, size: 16),
-        label: const Text('Nuevo chat'),
+        label: const Text('Nueva conversación'),
         onPressed: () => startNewChatFlow(context),
       ),
     );
@@ -49,9 +49,9 @@ class ChatsScreen extends StatelessWidget {
         ),
         body: EmptyState(
           icon: Icons.chat_bubble_outline,
-          title: 'Aún no hay chats',
-          subtitle: 'Inicia un chat individual o grupal aquí, o pulsa un personaje en la pestaña Biblioteca.',
-          ctaLabel: 'Nuevo chat',
+          title: 'Aún no hay conversaciones',
+          subtitle: 'Inicia una conversación individual o grupal aquí, o pulsa un personaje en la pestaña Biblioteca.',
+          ctaLabel: 'Nueva conversación',
           ctaIcon: Icons.add,
           onCta: () => startNewChatFlow(context),
         ),
@@ -89,7 +89,7 @@ class ChatsScreen extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'Todos los chats',
+                  'Todas las conversaciones',
                   style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -97,7 +97,7 @@ class ChatsScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  '${chats.length} ${chats.length == 1 ? "chat" : "chats"}',
+                  '${chats.length} ${chats.length == 1 ? "conversación" : "conversaciones"}',
                   style: TextStyle(
                       color: EmberColors.textMid, fontSize: 12),
                 ),
@@ -222,7 +222,7 @@ class _CharacterChatsRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '$count ${count == 1 ? "chat" : "chats"} · ${_relative(latest.updatedAt)}',
+                    '$count ${count == 1 ? "conversación" : "conversaciones"} · ${_relative(latest.updatedAt)}',
                     style: TextStyle(
                       color: EmberColors.primary,
                       fontSize: 12,
@@ -277,7 +277,7 @@ class _CharacterChatsRow extends StatelessWidget {
             if (chats.length > 1 && characterId != null)
               ListTile(
                 leading: const Icon(Icons.list_alt_outlined),
-                title: const Text('Abrir lista de chats'),
+                title: const Text('Abrir lista de conversaciones'),
                 onTap: () {
                   Navigator.pop(sheet);
                   Navigator.of(context).push(MaterialPageRoute(
@@ -289,7 +289,7 @@ class _CharacterChatsRow extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.add_comment_outlined,
                   color: EmberColors.primary),
-              title: const Text('Nuevo chat'),
+              title: const Text('Nueva conversación'),
               onTap: () {
                 Navigator.pop(sheet);
                 if (character == null) return;
@@ -303,7 +303,7 @@ class _CharacterChatsRow extends StatelessWidget {
             if (chats.length == 1)
               ListTile(
                 leading: const Icon(Icons.drive_file_rename_outline),
-                title: const Text('Renombrar chat'),
+                title: const Text('Renombrar conversación'),
                 onTap: () {
                   Navigator.pop(sheet);
                   renameChatPrompt(context, store, chats.first);
@@ -314,7 +314,7 @@ class _CharacterChatsRow extends StatelessWidget {
                   color: EmberColors.danger),
               title: Text(
                 chats.length == 1
-                    ? 'Eliminar chat'
+                    ? 'Eliminar conversación'
                     : 'Eliminar ${chats.length} conversaciones',
                 style: TextStyle(color: EmberColors.danger),
               ),
@@ -323,7 +323,7 @@ class _CharacterChatsRow extends StatelessWidget {
                 final ok = await confirmDelete(
                   context,
                   title: chats.length == 1
-                      ? '¿Eliminar el chat?'
+                      ? '¿Eliminar la conversación?'
                       : '¿Eliminar ${chats.length} conversaciones?',
                   message: chats.length == 1
                       ? 'Esta conversación y todos sus mensajes se perderán para siempre.'

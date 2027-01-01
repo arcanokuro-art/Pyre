@@ -45,7 +45,7 @@ class ChatSettingsScreen extends StatelessWidget {
           // are the same, now grouped so "memory" / "how the model responds" /
           // "how the chat looks" read as distinct intents instead of one flat
           // list. Section labels only — no new screens, no hidden accordions.
-          _sectionLabel('Chat experience'),
+          _sectionLabel('Experiencia de conversación'),
           _HubCard(rows: [
             _HubRow(
               icon: Icons.palette_outlined,

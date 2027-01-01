@@ -20,7 +20,7 @@ String _kindLabel(String kind) {
     case 'persona':
       return 'Perfil';
     case 'chat':
-      return 'Chat';
+      return 'Conversación';
     case 'preset':
       return 'Preajuste';
     case 'lorebook':

@@ -363,24 +363,22 @@ Future<void> _showBackupSummary(
   required int orphanChats,
   required int parseErrors,
 }) async {
-  String plural(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
-
+  String count(int n, String singular, String multiple) => '$n ${n == 1 ? singular : multiple}';
   final lines = <String>[
-    'Imported ${plural(characters, 'character')}, '
-        '${plural(lorebooks, 'lorebook')}, '
-        '${plural(presets, 'preset')}, '
-        '${plural(regexRules, 'regex rule')}, '
-        '${plural(personas, 'persona')}, '
-        'and ${plural(chats, 'chat')}.',
+    'Se importaron ${count(characters, 'personaje', 'personajes')}, '
+        '${count(lorebooks, 'libro de conocimientos', 'libros de conocimientos')}, '
+        '${count(presets, 'preajuste', 'preajustes')}, '
+        '${count(regexRules, 'regla de expresión regular', 'reglas de expresión regular')}, '
+        '${count(personas, 'perfil', 'perfiles')} y '
+        '${count(chats, 'conversación', 'conversaciones')}.',
   ];
   if (orphanChats > 0) {
-    lines.add('${plural(orphanChats, 'chat')} skipped (no matching card or '
-        'empty log).');
+    lines.add('Conversaciones omitidas: $orphanChats. No se encontró una tarjeta correspondiente o el historial estaba vacío.');
   }
   if (parseErrors > 0) {
-    lines.add('${plural(parseErrors, 'file')} could not be parsed.');
+    lines.add('No se pudieron interpretar ${count(parseErrors, 'archivo', 'archivos')}.');
   }
-  lines.add(StBackupPlan.skippedNote);
+  lines.add('Se omiten las claves API, los ajustes, los temas, los fondos, las hojas de sprites y otras carpetas sin compatibilidad.');
 
   await showDialog<void>(
     context: context,
@@ -518,7 +516,7 @@ Future<void> _showSummary(
   BuildContext context,
   List<StRouteResult> results,
 ) async {
-  final summary = summariseStBatch(results);
+  final summary = _resumenImportacion(results);
   await showModalBottomSheet<void>(
     context: context,
     backgroundColor: EmberColors.bgPanel,
@@ -607,6 +605,32 @@ Future<void> _showSummary(
   );
 }
 
+String _resumenImportacion(List<StRouteResult> results) {
+  int count(StArtifact artifact) => results.where((r) => r.ok && r.artifact == artifact).length;
+  final rules = results.where((r) => r.ok && r.artifact == StArtifact.regex)
+      .fold<int>(0, (sum, r) => sum + (r.regexRules?.length ?? 0));
+  final parts = <String>[
+    if (count(StArtifact.card) > 0) '${count(StArtifact.card)} tarjetas',
+    if (count(StArtifact.lorebook) > 0) '${count(StArtifact.lorebook)} libros de conocimientos',
+    if (rules > 0) '$rules reglas de expresión regular',
+    if (count(StArtifact.preset) > 0) '${count(StArtifact.preset)} preajustes',
+  ];
+  final skipped = results.where((r) => !r.ok).length;
+  final imported = parts.isEmpty ? 'No se importó ningún elemento' : 'Se importaron ${parts.join(', ')}';
+  return '$imported${skipped > 0 ? ' · Archivos omitidos: $skipped' : ''}.';
+}
+
+String _detalleImportacion(StRouteResult r) {
+  if (!r.ok) return 'No se pudo importar el archivo.';
+  return switch (r.artifact) {
+    StArtifact.card => 'Tarjeta · ${r.character?.name ?? ''}',
+    StArtifact.lorebook => 'Libro de conocimientos · ${r.lorebook?.name ?? ''}',
+    StArtifact.regex => 'Reglas de expresión regular · ${r.regexRules?.length ?? 0}',
+    StArtifact.preset => 'Preajuste · ${r.preset?.name ?? ''}',
+    StArtifact.unknown => 'Formato desconocido',
+  };
+}
+
 class _ResultRow extends StatelessWidget {
   final StRouteResult r;
   const _ResultRow(this.r);
@@ -643,7 +667,7 @@ class _ResultRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  r.detail,
+                  _detalleImportacion(r),
                   style: TextStyle(
                     color: ok ? EmberColors.textMid : EmberColors.danger,
                     fontSize: 12,
