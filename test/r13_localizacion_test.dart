@@ -132,12 +132,12 @@ void main() {
       AppStore(storage: _Storage()),
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
-        child: Scaffold(body: SliderCard(
+        child: Scaffold(body: SingleChildScrollView(child: SliderCard(
           label: 'Límite de tokens de respuesta',
           subtitle: 'Cantidad máxima de tokens',
           value: 0.5, min: 0, max: 1, divisions: 10,
           display: '0.5', overrideValue: '0.7', onChanged: (_) {},
-        )),
+        ))),
       ),
       TargetPlatform.android,
     ));
