@@ -54,13 +54,13 @@ String relativeSyncTime(DateTime now, DateTime then) {
   final diff = now.difference(then);
   final secs = diff.inSeconds;
   if (secs < 10) return 'ahora mismo';
-  if (secs < 60) return '${secs}s ago';
+  if (secs < 60) return 'hace ${secs} s';
   final mins = diff.inMinutes;
-  if (mins < 60) return '${mins}m ago';
+  if (mins < 60) return 'hace ${mins} min';
   final hours = diff.inHours;
-  if (hours < 24) return '${hours}h ago';
+  if (hours < 24) return 'hace ${hours} h';
   final days = diff.inDays;
-  return '${days}d ago';
+  return 'hace ${days} d';
 }
 
 /// A small pill that reflects the live sync state. Drop it anywhere — it hides

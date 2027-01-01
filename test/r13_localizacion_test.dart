@@ -100,8 +100,10 @@ void main() {
       testWidgets('Creador ${kind.name} ${platform.name}', (tester) async {
         setSize(tester);
         final store = AppStore(storage: _Storage());
+        final schema = await tester.runAsync(() => CreatorSchema.load(kind));
+        expect(schema, isNotNull);
         await tester.pumpWidget(_app(store, Scaffold(
-          body: CreatorForm(kind: kind, initial: const {}, onChanged: (_) {}),
+          body: CreatorForm(kind: kind, schema: schema!, initial: const {}, onChanged: (_) {}),
         ), platform));
         await tester.pumpAndSettle();
         expect(find.text('Nombre *'), findsOneWidget);

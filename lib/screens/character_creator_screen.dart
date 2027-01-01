@@ -61,12 +61,13 @@ class CharacterCreatorScreen extends StatefulWidget {
 
 class _CharacterCreatorScreenState extends State<CharacterCreatorScreen> {
   late final TextEditingController _additionsCtl;
+  late final AppStore _store;
   Timer? _additionsDebounce;
 
   @override
   void initState() {
     super.initState();
-    final store = context.read<AppStore>();
+    final store = _store = context.read<AppStore>();
     _additionsCtl = TextEditingController(
         text: store.modelSettings.creatorPromptAddendum);
   }
@@ -76,12 +77,14 @@ class _CharacterCreatorScreenState extends State<CharacterCreatorScreen> {
     // Flush any pending debounced edits before tearing down so a fast
     // exit doesn't drop the tail keystrokes.
     _additionsDebounce?.cancel();
-    final store = context.read<AppStore>();
+    final store = _store;
     final pendingAdditions = _additionsCtl.text;
     if (store.modelSettings.creatorPromptAddendum != pendingAdditions) {
-      final ms = store.modelSettings;
-      ms.creatorPromptAddendum = pendingAdditions;
-      store.updateModelSettings(ms);
+      scheduleMicrotask(() {
+        final ms = store.modelSettings;
+        ms.creatorPromptAddendum = pendingAdditions;
+        store.updateModelSettings(ms);
+      });
     }
     _additionsCtl.dispose();
     super.dispose();

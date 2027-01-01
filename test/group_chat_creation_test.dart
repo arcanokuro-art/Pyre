@@ -70,7 +70,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Talia'));
     await tester.pump();
-    expect(find.text('3 members'), findsOneWidget);
+    expect(find.text('3 miembros'), findsOneWidget);
 
     await tester.tap(find.text('Crear chat'));
     await tester.pumpAndSettle();

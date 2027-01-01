@@ -23,47 +23,47 @@ void main() {
 
   group('relativeSyncTime', () {
     test('< 10s → "just now"', () {
-      expect(relativeSyncTime(now, ago(seconds: 0)), 'just now');
-      expect(relativeSyncTime(now, ago(seconds: 9)), 'just now');
+      expect(relativeSyncTime(now, ago(seconds: 0)), 'ahora mismo');
+      expect(relativeSyncTime(now, ago(seconds: 9)), 'ahora mismo');
     });
 
     test('a future timestamp (clock skew) clamps to "just now"', () {
       expect(
         relativeSyncTime(now, now.add(const Duration(seconds: 5))),
-        'just now',
+        'ahora mismo',
       );
     });
 
     test('10–59s → "Ns ago"', () {
-      expect(relativeSyncTime(now, ago(seconds: 10)), '10s ago');
-      expect(relativeSyncTime(now, ago(seconds: 42)), '42s ago');
-      expect(relativeSyncTime(now, ago(seconds: 59)), '59s ago');
+      expect(relativeSyncTime(now, ago(seconds: 10)), 'hace 10 s');
+      expect(relativeSyncTime(now, ago(seconds: 42)), 'hace 42 s');
+      expect(relativeSyncTime(now, ago(seconds: 59)), 'hace 59 s');
     });
 
     test('1–59m → "Nm ago"', () {
-      expect(relativeSyncTime(now, ago(minutes: 1)), '1m ago');
-      expect(relativeSyncTime(now, ago(minutes: 2)), '2m ago');
-      expect(relativeSyncTime(now, ago(minutes: 59)), '59m ago');
+      expect(relativeSyncTime(now, ago(minutes: 1)), 'hace 1 min');
+      expect(relativeSyncTime(now, ago(minutes: 2)), 'hace 2 min');
+      expect(relativeSyncTime(now, ago(minutes: 59)), 'hace 59 min');
     });
 
     test('60s boundary rolls into minutes', () {
-      expect(relativeSyncTime(now, ago(seconds: 60)), '1m ago');
+      expect(relativeSyncTime(now, ago(seconds: 60)), 'hace 1 min');
     });
 
     test('1–23h → "Nh ago"', () {
-      expect(relativeSyncTime(now, ago(hours: 1)), '1h ago');
-      expect(relativeSyncTime(now, ago(hours: 5)), '5h ago');
-      expect(relativeSyncTime(now, ago(hours: 23)), '23h ago');
+      expect(relativeSyncTime(now, ago(hours: 1)), 'hace 1 h');
+      expect(relativeSyncTime(now, ago(hours: 5)), 'hace 5 h');
+      expect(relativeSyncTime(now, ago(hours: 23)), 'hace 23 h');
     });
 
     test('60m boundary rolls into hours', () {
-      expect(relativeSyncTime(now, ago(minutes: 60)), '1h ago');
+      expect(relativeSyncTime(now, ago(minutes: 60)), 'hace 1 h');
     });
 
     test('>= 24h → "Nd ago"', () {
-      expect(relativeSyncTime(now, ago(hours: 24)), '1d ago');
-      expect(relativeSyncTime(now, ago(days: 2)), '2d ago');
-      expect(relativeSyncTime(now, ago(days: 10)), '10d ago');
+      expect(relativeSyncTime(now, ago(hours: 24)), 'hace 1 d');
+      expect(relativeSyncTime(now, ago(days: 2)), 'hace 2 d');
+      expect(relativeSyncTime(now, ago(days: 10)), 'hace 10 d');
     });
   });
 }
