@@ -80,11 +80,11 @@ List<String> requiredDescriptionSectionsFor(String? mode) {
 /// "(copy) (copy)". Trims first; an empty name becomes "(copy)".
 String withCopyNameSuffix(String name) {
   final trimmed = name.trim();
-  if (trimmed.isEmpty) return '(copy)';
-  if (RegExp(r'\(copy\)$', caseSensitive: false).hasMatch(trimmed)) {
+  if (trimmed.isEmpty) return '(copia)';
+  if (RegExp(r'\((?:copy|copia)\)$', caseSensitive: false).hasMatch(trimmed)) {
     return trimmed;
   }
-  return '$trimmed (copy)';
+  return '$trimmed (copia)';
 }
 
 /// Canvas value → plain text. Lists (e.g. tags, alternate_greetings)

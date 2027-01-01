@@ -27,7 +27,7 @@ String? formatApproxTokens(String? text) {
 String? formatTokenCount(int n) {
   if (n == 0) return null;
   if (n < 1000) return '~$n tokens';
-  return '~${(n / 1000).toStringAsFixed(n < 10000 ? 1 : 0)}k tokens';
+  return '~${(n / 1000).toStringAsFixed(n < 10000 ? 1 : 0)} mil tokens';
 }
 
 /// Wave CM: total token weight of a character — sum of every field

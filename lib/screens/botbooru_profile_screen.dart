@@ -849,7 +849,7 @@ class _StatsCard extends StatelessWidget {
           Expanded(
               child: _Stat(value: libraryTotal, label: 'en biblioteca')),
           _Divider(),
-          Expanded(child: _Stat(value: chatsStarted, label: 'chats')),
+          Expanded(child: _Stat(value: chatsStarted, label: 'conversaciones')),
           _Divider(),
           Expanded(child: _Stat(value: days, label: 'días')),
         ],

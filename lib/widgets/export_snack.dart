@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:typed_data';
@@ -91,7 +92,7 @@ Future<void> deliverExport(
     try {
       await Share.shareXFiles(files, subject: shareSubject, text: shareText);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al compartir: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al compartir: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -108,7 +109,7 @@ Future<void> deliverExport(
           allowedExtensions: saveExtensions,
         );
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text('Error al guardar: $e')));
+        messenger.showSnackBar(SnackBar(content: Text('Error al guardar: ${detalleErrorEsMx(e)}')));
       }
       // Saved → confirm + offer Share; cancelled → still offer Share so the
       // flow is never a dead end. Both bars are guaranteed to dismiss.

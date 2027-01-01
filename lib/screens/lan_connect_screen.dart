@@ -17,6 +17,7 @@
 // desktop registry retains the device until the user explicitly
 // revokes from the desktop Network screen.
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -125,7 +126,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       }
       await _runPair(host, port, token);
     } catch (e) {
-      _snack('No se pudo leer el QR: $e');
+      _snack('No se pudo leer el QR: ${detalleErrorEsMx(e)}');
     }
   }
 

@@ -20,6 +20,15 @@ const _fieldLabelsEsMx = <String, String>{
   'Panty de bikini · Color': 'Pantaleta de bikini · Color',
 };
 const _optionLabelsEsMx = <String, String>{
+  'Balconette': 'Brasier de balconé',
+  'Bandeau': 'Banda sin tirantes',
+  'Bustier': 'Corpiño ajustado',
+  'Crochet': 'Tejido de gancho',
+  'Side Part': 'Raya de lado',
+  'CEO / Directiva': 'Dirección ejecutiva',
+  'BBW': 'Mujer de talla grande',
+  'Chat directo': 'Conversación directa',
+  'Natural gota': 'Natural en forma de gota',
   'Petite': 'Menuda',
   'Slim': 'Delgada',
   'Fit': 'Atlética',

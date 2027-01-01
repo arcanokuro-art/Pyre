@@ -311,16 +311,16 @@ void main() {
       expect(book!.name, 'Real Title');
     });
 
-    test('blank JSON name + blank/no fallback → "Imported Lorebook"', () {
+    test('blank JSON name + blank/no fallback → "Libro de conocimientos importado"', () {
       final text = jsonEncode(<String, dynamic>{
         'name': '',
         'entries': [
           {'keys': ['x'], 'content': 'x content'},
         ],
       });
-      expect(parseLorebookImportText(text)!.name, 'Imported Lorebook');
+      expect(parseLorebookImportText(text)!.name, 'Libro de conocimientos importado');
       expect(parseLorebookImportText(text, nameFallback: '   ')!.name,
-          'Imported Lorebook');
+          'Libro de conocimientos importado');
     });
   });
 

@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -369,7 +370,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     } catch (e) {
       if (!context.mounted) return;
       messenger.showSnackBar(SnackBar(
-          content: Text('Falló el respaldo. Se canceló el restablecimiento para proteger tus datos: $e')));
+          content: Text('Falló el respaldo. Se canceló el restablecimiento para proteger tus datos: ${detalleErrorEsMx(e)}')));
       return;
     }
     if (!context.mounted) return;
@@ -416,7 +417,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     } catch (e) {
       if (!context.mounted) return;
       messenger.showSnackBar(
-          SnackBar(content: Text('Error al restablecer: $e')));
+          SnackBar(content: Text('Error al restablecer: ${detalleErrorEsMx(e)}')));
       return;
     }
     if (!context.mounted) return;
@@ -625,7 +626,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         } catch (_) {/* best-effort */}
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al compartir: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al compartir: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -673,7 +674,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         ),
       );
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al guardar: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al guardar: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -778,7 +779,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       );
     } catch (e) {
       messenger
-          .showSnackBar(SnackBar(content: Text('Error al importar: $e')));
+          .showSnackBar(SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')));
     }
   }
 

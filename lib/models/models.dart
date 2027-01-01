@@ -3497,6 +3497,14 @@ class CreatorSession {
   /// Derive a display title without persisting it. Used by the drawer
   /// rows so a session named "Lyra" by the model auto-updates the moment
   /// the canvas update lands.
+  /// Título presentado en la interfaz. Conserva intactos los nombres guardados.
+  String displayTitle() {
+    if (title != null && title!.trim().isNotEmpty) return title!.trim();
+    final n = canvas['name'];
+    if (n is String && n.trim().isNotEmpty) return n.trim();
+    return 'Sin título';
+  }
+
   String derivedTitle() {
     if (title != null && title!.trim().isNotEmpty) return title!.trim();
     final n = canvas['name'];

@@ -268,7 +268,7 @@ Lorebook lorebookFromCharacterBook(
         ? book['name'] as String
         : (nameFallback?.trim().isNotEmpty == true
             ? nameFallback!
-            : 'Imported Lorebook'),
+            : 'Libro de conocimientos importado'),
     description: (book['description'] as String?) ?? '',
     entries: entries,
     hidden: hidden,
@@ -497,7 +497,7 @@ Future<void> handleEmbeddedBookForCharacter({
   if (entryCount == 0) return;
   final rawName = (book['name'] as String?)?.trim();
   final displayName = (rawName == null || rawName.isEmpty)
-      ? '${character.name} world'
+      ? 'Mundo de ${character.name}'
       : rawName;
   if (!context.mounted) return;
   final choice = await showEmbeddedBookDialog(

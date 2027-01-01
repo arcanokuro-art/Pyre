@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -492,7 +493,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               Navigator.pop(sheet);
               final clone = Preset(
                 id: newId('preset'),
-                name: '${p.name} (copy)',
+                name: '${p.name} (copia)',
                 mainPrompt: p.mainPrompt,
                 postHistoryInstructions: p.postHistoryInstructions,
                 impersonationPrompt: p.impersonationPrompt,
@@ -889,14 +890,14 @@ Future<void> _importSillyTavern(BuildContext context) async {
       ),
     ));
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Error al importar: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')));
   }
 }
 
 Future<void> _editPreset(BuildContext context, Preset? existing) async {
   final store = context.read<AppStore>();
   // Identity + prompts
-  final nameCtl = TextEditingController(text: existing?.name ?? 'New preset');
+  final nameCtl = TextEditingController(text: existing?.name ?? 'Nuevo preajuste');
   final mainCtl = TextEditingController(text: existing?.mainPrompt ?? '');
   final postCtl =
       TextEditingController(text: existing?.postHistoryInstructions ?? '');

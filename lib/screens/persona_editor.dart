@@ -49,7 +49,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
   void initState() {
     super.initState();
     final p = widget.existing;
-    _name = TextEditingController(text: p?.name ?? 'You');
+    _name = TextEditingController(text: p?.name ?? 'Tú');
     _tagline = TextEditingController(text: p?.tagline ?? '');
     _desc = TextEditingController(text: p?.description ?? '');
     _dialogue =

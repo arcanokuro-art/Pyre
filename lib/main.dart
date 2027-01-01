@@ -490,7 +490,7 @@ void _scheduleImport(AppStore store, String input, Uri cleanedHomeUri) {
         final lorebook = lorebookFromCharacterBook(
           book,
           hidden: false,
-          nameFallback: '${character.name} world',
+          nameFallback: 'Mundo de ${character.name}',
         );
         store.addLorebook(lorebook);
         character.lorebookIds.add(lorebook.id);

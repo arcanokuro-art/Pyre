@@ -10,6 +10,7 @@
 //
 // ignore_for_file: use_build_context_synchronously
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -39,7 +40,7 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
       withData: true,
     );
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir el selector: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir el selector: ${detalleErrorEsMx(e)}')));
     return;
   }
   if (result == null || result.files.isEmpty) return;
@@ -79,7 +80,7 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
     messenger.showSnackBar(SnackBar(content: Text(e.message)));
     return;
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Error al importar: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')));
     return;
   }
 

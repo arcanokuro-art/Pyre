@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -306,7 +307,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
               Navigator.pop(sheet);
               final clone = Lorebook(
                 id: newId('lore'),
-                name: '${l.name} (copy)',
+                name: '${l.name} (copia)',
                 description: l.description,
                 entries: l.entries
                     .map((e) => LoreEntry(
@@ -577,7 +578,7 @@ Future<void> importLorebookFile(BuildContext context) async {
       root = jsonDecode(text) as Map<String, dynamic>;
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('JSON no válido: $e')),
+        SnackBar(content: Text('JSON no válido: ${detalleErrorEsMx(e)}')),
       );
       return;
     }
@@ -600,7 +601,7 @@ Future<void> importLorebookFile(BuildContext context) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al importar: $e')),
+      SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
     );
   }
 }

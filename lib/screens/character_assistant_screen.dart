@@ -21,6 +21,7 @@
 //   - Single `+` button replaces the three separate attach icons. Tap
 //     it to pick image / card / document. Same handlers as before.
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -509,12 +510,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           CreatorMessage(
             role: 'assistant',
             content:
-                'I\'ve loaded **${book.name}** — its ${book.entries.length} '
-                'entr${book.entries.length == 1 ? 'y is' : 'ies are'} on the '
-                'canvas beside this chat. Tell me what to add or change '
-                '("add an entry about the northern war", "make the tavern '
-                'entry also trigger on \'inn\'") — drafts appear for review, '
-                'and Save updates this lorebook in place.',
+                'Cargué **${book.name}**. ${book.entries.length} '
+                '${book.entries.length == 1 ? 'entrada está' : 'entradas están'} '
+                'en la ficha junto a esta conversación. Indícame qué deseas '
+                'agregar o cambiar. Podrás revisar los borradores antes de '
+                'guardar los cambios en este libro.',
           ),
         ]);
         setState(() {
@@ -535,7 +535,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       s.flow = 'freeform';
       store.updateCreatorSessionCanvas(s.id, {
         ...s.canvas,
-        _canvasLorebookNameKey: 'New lorebook',
+        _canvasLorebookNameKey: 'Nuevo libro de conocimientos',
         _canvasLorebookEntriesKey: const <Map<String, dynamic>>[],
       });
       store.updateCreatorSessionMessages(s.id, [
@@ -807,14 +807,14 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (id == null) return;
     final canvas = Map<String, dynamic>.from(_sessionCanvas(store));
     final sessionMode = store.activeCreatorSession?.mode;
-    final targetLabel = sessionMode == 'persona' ? 'persona' : 'card';
+    final targetLabel = sessionMode == 'persona' ? 'persona' : 'ficha';
     final cardName =
         canvas['name'] is String && (canvas['name'] as String).trim().isNotEmpty
         ? (canvas['name'] as String).trim()
         : store.activeCreatorSession?.derivedTitle() ?? targetLabel;
     canvas[_canvasLorebookDraftingKey] = true;
     canvas[_canvasLorebookNameKey] =
-        canvas[_canvasLorebookNameKey] ?? '$cardName lore';
+        canvas[_canvasLorebookNameKey] ?? 'Libro de conocimientos de $cardName';
     canvas[_canvasLorebookEntriesKey] = _canvasLorebookEntries(
       canvas,
     ).map((e) => e.toJson()).toList();
@@ -824,7 +824,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         CreatorMessage(
           role: 'assistant',
           content:
-              '$_embeddedLorebookStartMarker for this $targetLabel. Tell me what world facts, places, factions, rules, or NPC lore should become entries. Type /entry when one is ready; I will add it to the Sheet instead of opening another screen.',
+              '$_embeddedLorebookStartMarker. Describe los datos del mundo, lugares, facciones o reglas que deseas convertir en entradas. Escribe /entry cuando una esté lista para añadirla a la ficha.',
         ),
       );
     store.updateCreatorSessionMessages(id, messages);
@@ -1323,7 +1323,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (myGen == _streamGen) {
           _updateBuildStatus(
             store,
-            '⚠ Falló la edición de la descripción ($e). Revisa el proveedor en Más → Conexiones API y reintenta o escribe /build.',
+            '⚠ Falló la edición de la descripción (${detalleErrorEsMx(e)}). Revisa el proveedor en Más → Conexiones API y reintenta o escribe /build.',
           );
         }
       } finally {
@@ -1630,8 +1630,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (myGen == _streamGen) {
         _updateBuildStatus(
           store,
-          '⚠ The build hit a problem (${e.toString()}). Whatever was filled '
-          'is in the Sheet tab — you can re-run it with /build when ready.',
+          '⚠ No se pudo terminar la ficha. ${detalleErrorEsMx(e)} Los campos completados siguen en la pestaña Ficha. Puedes reintentar con /build.',
         );
       }
     } finally {
@@ -1755,7 +1754,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      _updateBuildStatus(store, '⚠ Error al crear el libro de conocimientos: $e');
+      _updateBuildStatus(store, '⚠ Error al crear el libro de conocimientos: ${detalleErrorEsMx(e)}');
     } finally {
       _keepAliveStop();
       if (mounted) setState(() => _structuredBuilding = false);
@@ -2008,7 +2007,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               _scrollToBottom();
             } catch (e) {
               placeholder.content =
-                  '⚠ No se pudo analizar `${p.filename}`: $e\n\nCambia el proveedor del creador por uno compatible con imágenes (Venice Qwen, Pixtral, Qwen-VL, Claude o GPT) en Más → Conexiones API.';
+                  '⚠ No se pudo analizar `${p.filename}`: ${detalleErrorEsMx(e)}\n\nCambia el proveedor del creador por uno compatible con imágenes (Venice Qwen, Pixtral, Qwen-VL, Claude o GPT) en Más → Conexiones API.';
               if (dispatchSessionId != null) {
                 store.updateCreatorSessionMessages(
                   dispatchSessionId,
@@ -2098,7 +2097,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       session.canvas = {
         ...session.canvas,
         _canvasLorebookNameKey: session.derivedTitle() == 'Untitled'
-            ? 'New lorebook'
+            ? 'Nuevo libro de conocimientos'
             : session.derivedTitle(),
         _canvasLorebookEntriesKey: _canvasLorebookEntries(
           session.canvas,
@@ -2776,7 +2775,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final extracted = buildPersonaReferenceExtract(
         '${p.name} (from your library)', personaReferenceJson(p));
     await _stageCardAttachment(
-        filename: '${p.name} (library persona)', extracted: extracted);
+        filename: '${p.name} (perfil de biblioteca)', extracted: extracted);
   }
 
   /// Pick a lorebook from the library and stage its world-info JSON.
@@ -2901,14 +2900,14 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             : parseCharaCardPng(bytes);
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('El archivo chara_card_v2 no es válido: $e')),
+          SnackBar(content: Text('El archivo chara_card_v2 no es válido: ${detalleErrorEsMx(e)}')),
         );
         return;
       }
       final extracted = buildCardReferenceExtract(f.name, card.raw);
       await _stageCardAttachment(filename: f.name, extracted: extracted);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -2997,7 +2996,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       setState(() => _pendingAttachments.add(pending));
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -3042,7 +3041,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('No se pudo analizar el PDF: $e')),
+            SnackBar(content: Text('No se pudo analizar el PDF: ${detalleErrorEsMx(e)}')),
           );
           return;
         }
@@ -3051,7 +3050,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           content = utf8.decode(bytes);
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('El archivo no es texto UTF-8 válido: $e')),
+            SnackBar(content: Text('El archivo no es texto UTF-8 válido: ${detalleErrorEsMx(e)}')),
           );
           return;
         }
@@ -3083,7 +3082,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       });
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al adjuntar: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -4076,7 +4075,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     try {
       bytes = base64Decode(imageAttachment.imageDataUrl!.split(',').last);
     } catch (e) {
-      _finishWithError('No se pudo decodificar la imagen para reintentar: $e');
+      _finishWithError('No se pudo decodificar la imagen para reintentar: ${detalleErrorEsMx(e)}');
       return;
     }
     final placeholder = CreatorMessage(role: 'assistant', content: '');
@@ -4099,7 +4098,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     } catch (e) {
       if (!mounted) return;
       placeholder.content =
-          '⚠ No se pudo analizar `${imageAttachment.filename}`: $e\n\n'
+          '⚠ No se pudo analizar `${imageAttachment.filename}`: ${detalleErrorEsMx(e)}\n\n'
           'Cambia el proveedor del creador por uno compatible con imágenes '
           '(Venice Qwen, Pixtral, Qwen-VL, Claude o GPT) en Más → Conexiones API.';
       _persistMessages(store, newMessages);
@@ -4141,7 +4140,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             originalError.kind == ChatApiErrorKind.timeout)) {
       formatted = originalError.kind == ChatApiErrorKind.offline
           ? 'Parece que no tienes conexión. Revisa tu conexión y toca Reintentar.'
-          : originalError.message;
+          : 'El proveedor tardó demasiado en responder. Reintenta.';
     } else {
       formatted = _formatApiError(message);
     }
@@ -4168,38 +4167,12 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   /// wrapped in `<<PYRE_ERR_DETAILS>>...<<PYRE_ERR_DETAILS_END>>`
   /// so the renderer can collapse it.
   String _formatApiError(String raw) {
-    String? friendly;
-    String? statusTag;
-    final apiMatch = RegExp(
-      r'ChatApiError\((\d+)\):\s*(.*)$',
-      dotAll: true,
-    ).firstMatch(raw);
-    if (apiMatch != null) {
-      final status = apiMatch.group(1)!;
-      final body = apiMatch.group(2)!;
-      statusTag = 'HTTP $status';
-      try {
-        final parsed = jsonDecode(body);
-        if (parsed is Map) {
-          final err = parsed['error'];
-          if (err is Map && err['message'] is String) {
-            friendly = err['message'] as String;
-          } else if (err is String) {
-            friendly = err;
-          } else if (parsed['message'] is String) {
-            friendly = parsed['message'] as String;
-          } else if (parsed['detail'] is String) {
-            friendly = parsed['detail'] as String;
-          }
-        }
-      } catch (_) {
-        /* not JSON — leave friendly null */
-      }
-    }
-    final headline = friendly ?? raw;
-    final tag = statusTag != null ? ' ($statusTag)' : '';
-    return '⚠ $headline$tag\n\n'
-        '<<PYRE_ERR_DETAILS>>$raw<<PYRE_ERR_DETAILS_END>>';
+    final summary = mensajeApiEsMx(raw);
+    final status = RegExp(r'ChatApiError\((\d+)\)').firstMatch(raw)?.group(1);
+    final detail = status == null
+        ? 'No se recibió un código HTTP del proveedor.'
+        : 'Código HTTP: $status.';
+    return '⚠ $summary\n\n<<PYRE_ERR_DETAILS>>$detail<<PYRE_ERR_DETAILS_END>>';
   }
 
   // ---------------------------------------------------------------------------
@@ -4448,7 +4421,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   /// "Save as a copy" option is presented first / as the safer choice
   /// for edits of bundled or imported cards.
   Future<_SaveMode?> _askSaveMode({required bool isPersona}) {
-    final noun = isPersona ? 'persona' : 'card';
+    final noun = isPersona ? 'persona' : 'ficha';
     return showDialog<_SaveMode>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -4641,7 +4614,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       c = characterFromCharaCard(cc);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('No se pudo crear la tarjeta desde el lienzo: $e')),
+        SnackBar(content: Text('No se pudo crear la tarjeta desde el lienzo: ${detalleErrorEsMx(e)}')),
       );
       return;
     }
@@ -4852,7 +4825,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               messenger.showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Error al compartir: $e · archivo guardado en ${file.path}',
+                    'Error al compartir: ${detalleErrorEsMx(e)} · archivo guardado en ${file.path}',
                   ),
                 ),
               );
@@ -4860,7 +4833,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('Error al exportar PNG: $e')),
+            SnackBar(content: Text('Error al exportar PNG: ${detalleErrorEsMx(e)}')),
           );
         }
         break;
@@ -4912,7 +4885,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   }
 
   Future<void> _renameSessionPrompt(CreatorSession s) async {
-    final ctl = TextEditingController(text: s.derivedTitle());
+    final ctl = TextEditingController(text: s.displayTitle());
     final renamed = await showDialog<String?>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -4951,7 +4924,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context,
       title: '¿Eliminar sesión?',
       message:
-          'Se eliminarán la conversación y la ficha de «${s.derivedTitle()}». Los personajes guardados se conservarán.',
+          'Se eliminarán la conversación y la ficha de «${s.displayTitle()}». Los personajes guardados se conservarán.',
       confirmLabel: 'Eliminar',
     );
     if (!ok) return;
@@ -5592,7 +5565,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
         ? all
         : all
               .where(
-                (s) => s.derivedTitle().toLowerCase().contains(
+                (s) => s.displayTitle().toLowerCase().contains(
                   _query.toLowerCase(),
                 ),
               )
@@ -5717,7 +5690,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                                 )
                               : null,
                           title: Text(
-                            s.derivedTitle(),
+                            s.displayTitle(),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -5854,13 +5827,13 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
             label: 'Nombre del libro',
             value: name is String && name.trim().isNotEmpty
                 ? name
-                : 'New lorebook',
+                : 'Nuevo libro de conocimientos',
             highlighted: widget.changedKeys.contains(
               _CharacterAssistantScreenState._canvasLorebookNameKey,
             ),
             onEdit: () => widget.onEdit(
               _CharacterAssistantScreenState._canvasLorebookNameKey,
-              name ?? 'New lorebook',
+              name ?? 'Nuevo libro de conocimientos',
             ),
           ),
           Padding(
@@ -7641,7 +7614,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
       setState(() => _avatar = bytes);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('No se pudo elegir la imagen: $e')),
+        SnackBar(content: Text('No se pudo elegir la imagen: ${detalleErrorEsMx(e)}')),
       );
     }
   }

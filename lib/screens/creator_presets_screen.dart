@@ -168,7 +168,7 @@ Future<void> _openCreatorPresetKebab(
               Navigator.pop(sheet);
               final clone = CreatorPreset(
                 id: newId('creatorpreset'),
-                name: '${p.name} (copy)',
+                name: '${p.name} (copia)',
                 locked: false,
                 characterPrompt: p.characterPrompt,
                 scenarioPrompt: p.scenarioPrompt,

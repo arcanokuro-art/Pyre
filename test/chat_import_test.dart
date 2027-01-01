@@ -237,7 +237,7 @@ void main() {
         fail('expected a ChatImportException');
       } on ChatImportException catch (e) {
         expect(e.message, isNotEmpty);
-        expect(e.message.toLowerCase(), contains('chat'));
+        expect(e.message.toLowerCase(), contains('conversación'));
       }
     });
   });

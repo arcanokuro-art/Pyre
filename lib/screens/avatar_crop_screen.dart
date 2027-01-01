@@ -5,6 +5,7 @@
 // region into a 512x512 PNG, base64-encoded into a data: URL — matching
 // the rest of the app's avatar storage format.
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -49,7 +50,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Error al recortar: $e')));
+          .showSnackBar(SnackBar(content: Text('Error al recortar: ${detalleErrorEsMx(e)}')));
       setState(() => _saving = false);
     }
   }

@@ -186,14 +186,14 @@ class _CharacterChatsRow extends StatelessWidget {
           .whereType<String>()
           .toList();
       infoParts.add(
-          'Group: ${names.join(', ')}${latest.partyMode ? ' · Party mode' : ''}');
+          'Grupo: ${names.join(', ')}${latest.partyMode ? ' · Modo grupal' : ''}');
     }
     if (latest.personaIds.length > 1) {
       final names = latest.personaIds
           .map((id) => store.personaById(id)?.name)
           .whereType<String>()
           .toList();
-      if (names.isNotEmpty) infoParts.add('as ${names.join(', ')}');
+      if (names.isNotEmpty) infoParts.add('como ${names.join(', ')}');
     }
     return InkWell(
       onTap: () => _open(context),

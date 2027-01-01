@@ -9,11 +9,6 @@
     "linea": 52,
     "texto": "user"
   },
-  "3202f4b9ed00f986ed15a20d717d5926876e1bf79032d30125c4a38889f2eab3": {
-    "archivo": "lib/main.dart",
-    "linea": 493,
-    "texto": "${character.name} world"
-  },
   "2bfb4cf6f27f397eb0a98782bd3c184b7071c099f6dc39a2b64687d220fe2b5f": {
     "archivo": "lib/main.dart",
     "linea": 1186,
@@ -71,42 +66,32 @@
   },
   "b574f839f6d71b99149266ad36784b7937690baef78ba21f79cab3dad1858e6c": {
     "archivo": "lib/models/models.dart",
-    "linea": 3504,
+    "linea": 3512,
     "texto": "Untitled"
-  },
-  "74474416bf216f5782da3005db5090e1369ac0d103ba8fedd88c1c658cc7568e": {
-    "archivo": "lib/screens/api_connections_screen.dart",
-    "linea": 193,
-    "texto": "CHAT"
   },
   "5ff1e964ac7fbc3d5277db2fc1e6e160e8e4d7e39708e634411e3651ca969df3": {
     "archivo": "lib/screens/api_connections_screen.dart",
-    "linea": 303,
+    "linea": 304,
     "texto": "edit"
   },
   "2d69ea2b8f11c0c15da3479133914a90ac414f7a18a9819b98cd23231bcc7677": {
     "archivo": "lib/screens/api_connections_screen.dart",
-    "linea": 308,
+    "linea": 309,
     "texto": "delete"
-  },
-  "0ffd3623e93defe1df64766e6d6df343ce4db817ae0c4703a95e24d2736301a1": {
-    "archivo": "lib/screens/botbooru_profile_screen.dart",
-    "linea": 852,
-    "texto": "chats"
   },
   "c939e186b26ff1d363bd5c490b7e7571d650910bae6203bb13a54fb1a68dd8c4": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 124,
+    "linea": 125,
     "texto": "Reference card I attached (full chara_card_v2 metadata from "
   },
   "6a294b349272af2a309b433ef0f7f7da229686b56b27cdd608d74b6876317b90": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 146,
+    "linea": 147,
     "texto": "Reference persona I attached (a {{user}}-side identity from "
   },
   "ee46c678f7bfee76cc31259456512f366599563d40cd1d5a8f2476656f3f4301": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 156,
+    "linea": 157,
     "texto": "Reference lorebook I attached (world-info entries from "
   },
   "29730f0cff8cda5daadece7773b7a49360567779df37bdd82d102cbf71ad496e": {
@@ -119,54 +104,34 @@
     "linea": 1258,
     "texto": "user"
   },
-  "bd7a77ea83495d5206b4ad872a9025b0179821554a0a698182c146f4f82cf546": {
-    "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 2779,
-    "texto": "${p.name} (library persona)"
-  },
   "be8fb7071120a14ef171a93ee1138987899dc559f3ff6828f9d789edef79ce18": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 2978,
+    "linea": 2977,
     "texto": "image"
   },
   "254d140f5dd03a1d3cc4b4107f127c1c21544700916944ee4e484c0cb97b4103": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 3125,
+    "linea": 3124,
     "texto": "${current ?? "
-  },
-  "9ec82d68be96d334220c68ac6c887cf2ab9a099d208734cdcb4cf81c09d555ed": {
-    "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 5040,
-    "texto": "Chat"
   },
   "038761e44aa5801d6f3e085598aa24e8ed0e24ebfdf4f989238070a641331065": {
     "archivo": "lib/screens/character_assistant_screen.dart",
-    "linea": 5773,
+    "linea": 5746,
     "texto": "delete"
-  },
-  "4f8d87d06cd843882f3e6f86fc63bf67b1d137aec5a1fdb9d2053c7127c41685": {
-    "archivo": "lib/screens/characters_screen.dart",
-    "linea": 770,
-    "texto": "images"
   },
   "9a3e5c2427b2434c2ed9f518440bb3bf7406e0eecf1d44f3f9f41659897ebccc": {
     "archivo": "lib/screens/characters_screen.dart",
-    "linea": 911,
+    "linea": 912,
     "texto": "persona"
   },
   "c89f5a760d4fd4c27ecda7057417666f126c6cc99eae9056d074755006e631f1": {
     "archivo": "lib/screens/characters_screen.dart",
-    "linea": 1772,
+    "linea": 1773,
     "texto": "recent"
-  },
-  "eb1f0675bca2f0c80f2c56d4cd597a794719732057a20b376c844cead97d1b33": {
-    "archivo": "lib/screens/characters_screen.dart",
-    "linea": 2554,
-    "texto": "Chat"
   },
   "883150cfc311e82c61f1182aa3c0fba33b2ed31f3ddae60dc170869096e448b4": {
     "archivo": "lib/screens/characters_screen.dart",
-    "linea": 3193,
+    "linea": 3195,
     "texto": "delete"
   },
   "ffff2abc37398e92567a90cbc85e754519d6770dcd2dde28776e1f6ee9897afc": {
@@ -174,70 +139,40 @@
     "linea": 135,
     "texto": "~0 tokens"
   },
-  "ea515cba2f0175c77cb1ccf52a4a21971ca167988990c945a4832c52d0b705b7": {
-    "archivo": "lib/screens/chat_picker_screens.dart",
-    "linea": 225,
-    "texto": "Chat"
-  },
   "0625f85baaea13814a4cab0c492b0e99eaa1feb6b284825faac8edd11a42a93c": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 552,
+    "linea": 553,
     "texto": "asset:assets/scene_bg/images/${chat!.sceneBgFile}"
   },
   "f7386a3f8d8130900abca2715a20e538956b17db6a30cbaae29ba8d495a3c9ed": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 1506,
+    "linea": 1507,
     "texto": "User"
   },
   "b1f55c1c80168e001fa2604b1d9badcb4718bcb3425f02c8ce9eed9370d1ed64": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 1538,
+    "linea": 1539,
     "texto": "chat"
   },
   "5dc5d36a89a30c602ae8be7c3f77b55285f6b1091aa196518032bb1dcf633ecd": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 2156,
+    "linea": 2157,
     "texto": "unknown"
-  },
-  "5cf19889625821e53d7f35b10a00063b32f3020da8f41ef286ef8d6f2044b5c1": {
-    "archivo": "lib/screens/chat_screen.dart",
-    "linea": 3193,
-    "texto": "Character"
   },
   "69e9f4456ed9b1b8dfc3a4d1cc01af32c47252a757b7d9373ca7d34b64d32742": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 3203,
+    "linea": 3167,
     "texto": "${characterName}_chat"
   },
   "1acdabb1c73e55a11aa232b2693d9705faec26384de862fb83a5cf874a03181a": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 3475,
+    "linea": 3439,
     "texto": "the user"
   },
   "e2022bee93ce70a462f912880b7694f0348cc201023b329a97d1fa45bed70483": {
     "archivo": "lib/screens/chat_screen.dart",
-    "linea": 3507,
+    "linea": 3471,
     "texto": "(Continue the previous assistant message EXACTLY from where "
-  },
-  "4a953a82f90eb13ad8fad1e614fb06fcb3ff81d6a0419abc55854028dce2da61": {
-    "archivo": "lib/screens/chat_screen.dart",
-    "linea": 4285,
-    "texto": "the character"
-  },
-  "88e33e4ae0942f41bf10d6fa49e35ca475cb7bc7c06e0c019c2e456e2262878f": {
-    "archivo": "lib/screens/chat_screen.dart",
-    "linea": 4953,
-    "texto": "Chat"
-  },
-  "9fa38415a0c7cc889b3fc583c985307476ff6078fec0d4564274de56b5f4375d": {
-    "archivo": "lib/screens/chats_screen.dart",
-    "linea": 219,
-    "texto": "Chat"
-  },
-  "1a11f4b2989a756fa0470f0ab9f8f9c262d77a8b31e961df79338e1f57946bd2": {
-    "archivo": "lib/screens/creator_presets_screen.dart",
-    "linea": 171,
-    "texto": "${p.name} (copy)"
   },
   "c3f63d5fa40f45123702dd89ecf21ed3826143c4528acba0b0ecfba1bf17c33e": {
     "archivo": "lib/screens/desktop_shortcuts_screen.dart",
@@ -246,57 +181,42 @@
   },
   "39564fb7b2b68395a4c88c688dc25506d5145956ea95c6e9876ca05eea701422": {
     "archivo": "lib/screens/lan_connect_screen.dart",
-    "linea": 830,
+    "linea": 831,
     "texto": "Token"
-  },
-  "348b1bdf71e645b0e1f7bcb77bfeeb7b0c112482435cf71c6d17fe44e2d871cc": {
-    "archivo": "lib/screens/lorebooks_screen.dart",
-    "linea": 309,
-    "texto": "${l.name} (copy)"
-  },
-  "49c04e6ad34c58f3e70c8dde3042b6ec05cfcf03808b78ffa16a18690a42a92c": {
-    "archivo": "lib/screens/persona_editor.dart",
-    "linea": 52,
-    "texto": "You"
-  },
-  "ec492152a083a5d480ea9b9c361f1c6e3cfe4e3d1a47142a285e5579bd4b39a9": {
-    "archivo": "lib/screens/presets_screen.dart",
-    "linea": 495,
-    "texto": "${p.name} (copy)"
   },
   "1b667d934ca861f487932e593446de8a619f85098b7905b60cabc3f404fe6d94": {
     "archivo": "lib/screens/presets_screen.dart",
-    "linea": 1355,
+    "linea": 1359,
     "texto": "system"
   },
   "057ab208536f5658c825dc1601a1a53a6c898103ae0c5edd764ef8cf95340660": {
     "archivo": "lib/screens/presets_screen.dart",
-    "linea": 1520,
+    "linea": 1524,
     "texto": "after"
   },
   "98c6bbcfa07256eba37d96bdca5dbb83b790967f8aec22018008909666d9cd4e": {
     "archivo": "lib/screens/presets_screen.dart",
-    "linea": 1521,
+    "linea": 1525,
     "texto": "before"
   },
   "23505864a88362213a3cd764efe0a9185092aa6484d6cb23dce376a353909a5f": {
     "archivo": "lib/screens/presets_screen.dart",
-    "linea": 1567,
+    "linea": 1571,
     "texto": "user"
   },
   "3a7b91b463a87172806f22db6e7446d357d670d6f9879b1849036843908d31f3": {
     "archivo": "lib/screens/regex_rules_screen.dart",
-    "linea": 170,
+    "linea": 171,
     "texto": "edit"
   },
   "99b9552ea0750bb91ed47da2b0f86259907bfe983a414f6f5a8efc4206984b60": {
     "archivo": "lib/screens/regex_rules_screen.dart",
-    "linea": 172,
+    "linea": 173,
     "texto": "delete"
   },
   "5c000dab99163c10948bca20d987391783619c12bd1048ac91ca53918b7edc61": {
     "archivo": "lib/screens/st_bulk_import_flow.dart",
-    "linea": 162,
+    "linea": 163,
     "texto": "data:image/png;base64,${base64Encode(bytes)}"
   },
   "3023c81d5a0acb4caafeb34d98e59191ac6a1af6cbefcc43a232ccdcc9cdee65": {
@@ -316,17 +236,17 @@
   },
   "eadec44d6120eab402ee15c2773e551faa751b92a149c003243762d35d660e8f": {
     "archivo": "lib/services/chat_api.dart",
-    "linea": 483,
+    "linea": 482,
     "texto": "image"
   },
   "97a0d9a636d7c9c92f0ecaf8edf345c95841b0a8135c3080fd26ab5c44477f2b": {
     "archivo": "lib/services/chat_api.dart",
-    "linea": 717,
+    "linea": 716,
     "texto": "text/event-stream"
   },
   "5422d6a07d11af109b5b8e16f6516a60139a64354e820699c1478b50108d8e53": {
     "archivo": "lib/services/chat_api.dart",
-    "linea": 1353,
+    "linea": 1352,
     "texto": "unknown"
   },
   "1d27d5c5a2b1aff92b315a85481bb55eaabbbefc2b2f7b15c1b865274330d57e": {
@@ -343,16 +263,6 @@
     "archivo": "lib/services/chat_fingerprint.dart",
     "linea": 37,
     "texto": "__empty__"
-  },
-  "54f679d53c4a06852519cede43e083d7eff2420d3a43be8b906cc7ab7816af6a": {
-    "archivo": "lib/services/chat_import.dart",
-    "linea": 195,
-    "texto": "The character '$name' isn't in your library — imported as a "
-  },
-  "38e8631c56a29d1251352f6cd9eef5707be8c7a73c644a5e8bc9bb6ee382524a": {
-    "archivo": "lib/services/chat_import.dart",
-    "linea": 197,
-    "texto": "This chat's character isn't in your library — imported as a "
   },
   "f57ba4a1202c83034ddccbeeb6f3d3f2a6c7aa56cabeffd3b5ba94e8ff620135": {
     "archivo": "lib/services/chat_prompt_builder.dart",
@@ -436,12 +346,12 @@
   },
   "06082ffbca0feddfe288add308bf3ce39047e5ce629e30be9f13e7424233551d": {
     "archivo": "lib/services/chat_prompt_builder.dart",
-    "linea": 1977,
+    "linea": 1976,
     "texto": "user"
   },
   "7d026e91d724f55e0f5f483ba2e43158a88216046f2959ce444cb6cbd4781647": {
     "archivo": "lib/services/chat_prompt_builder.dart",
-    "linea": 1998,
+    "linea": 1997,
     "texto": "Note from the user attaching this image:\\n\"$noteTrimmed\"\\n\\n"
   },
   "a1f3dc6dd3522b57048359e235cb41de7cf0fa65523a8de4ff8e9ee1886637a1": {
@@ -488,16 +398,6 @@
     "archivo": "lib/services/creator_build_prompts.dart",
     "linea": 445,
     "texto": "a JSON array of alternate opening messages. Do NOT invent these. "
-  },
-  "529b6e796176d1a0808379a2af8d4c4d31dd6d1b28aaca64a682623f4c35dd69": {
-    "archivo": "lib/services/creator_cascade.dart",
-    "linea": 83,
-    "texto": "(copy)"
-  },
-  "13837590331ea4ee3d21abdfb6c39d001c61e8e7d71ad631e53bec3f712cf17a": {
-    "archivo": "lib/services/creator_cascade.dart",
-    "linea": 87,
-    "texto": "$trimmed (copy)"
   },
   "40ca5b3a27c30d567340f3a79633bc93bf4528af05b9046ef0aa18e0f2e6c706": {
     "archivo": "lib/services/creator_render.dart",
@@ -644,11 +544,6 @@
     "linea": 543,
     "texto": "The setting, factions, rules, places."
   },
-  "5b06898900e023da157948689f21b62bbcad63d0cdbabfdef9de01b0b7d41810": {
-    "archivo": "lib/services/error_log.dart",
-    "linea": 150,
-    "texto": "failed to read log: $e"
-  },
   "6845aa84634bce8a1173ae4118aa06a776e62a7095f3e09b219ebfbe93125fb1": {
     "archivo": "lib/services/example_seed.dart",
     "linea": 282,
@@ -714,20 +609,10 @@
     "linea": 860,
     "texto": "You"
   },
-  "6be9f5868eacea6cbef49dd63b542fd7c65583dd72936c8c4ec8f58801ed3e52": {
-    "archivo": "lib/services/llm_debug_log.dart",
-    "linea": 361,
-    "texto": "failed to read llm log: $e"
-  },
   "8abc0b49ed4cbb41958c5f9a9880e3f6d6cbd1dea94b5ab0e9470dc496b54ba1": {
     "archivo": "lib/services/lorebook_architect_prompts.dart",
     "linea": 24,
     "texto": "Would the user, character, narrator, or model likely write this exact phrase in chat when this lore should become relevant?"
-  },
-  "fe44cc3fee16586c8900e49107bee1ef8f0ebf43aa345ef01f531053e6a7b927": {
-    "archivo": "lib/services/lorebook_import.dart",
-    "linea": 500,
-    "texto": "${character.name} world"
   },
   "ecb0841140f3a2d0abb80d2c2741ba0f40bbdd703fe1c0c97ab1eedc8399b452": {
     "archivo": "lib/services/male_char_dynamics.dart",
@@ -919,6 +804,11 @@
     "linea": 624,
     "texto": "none yet ($set world)"
   },
+  "8b6c9d93291c0f29739f9ec180ac5b6f13d7389353066c027a736c1876cd5f7a": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 624,
+    "texto": "none yet"
+  },
   "c508614cdf9159d33ea093c95dec6812e7be44af97c53a1c23be4690cef2122e": {
     "archivo": "lib/services/scene_background.dart",
     "linea": 626,
@@ -949,16 +839,6 @@
     "linea": 115,
     "texto": "No state file on disk — fresh install path."
   },
-  "6cd7bebc849164df372857ce9b893998d6ffdcf12f0295974feed0ce45da80ac": {
-    "archivo": "lib/services/sync_conflict.dart",
-    "linea": 72,
-    "texto": "This device"
-  },
-  "0316252b0ebaf13426950180e9bc69ea35f12f19ee936238020022a24746038f": {
-    "archivo": "lib/services/sync_engine.dart",
-    "linea": 1637,
-    "texto": "Chat"
-  },
   "5fd8957bcd4818ec02222b387b3f97b26fa60a4ed84ef493ddaf342ecedb6e8b": {
     "archivo": "lib/services/token_estimate.dart",
     "linea": 29,
@@ -966,18 +846,13 @@
   },
   "00b53de40b1ebfca8ac33f9f9d4ed267b9168a9dad97f50138b902948e2a53b9": {
     "archivo": "lib/state/app_store.dart",
-    "linea": 902,
+    "linea": 911,
     "texto": "recent"
   },
   "b3918d9ca06bf290dc425ab6c79a46ae01df009cc00c5d82d56fbb16e3ee8e5e": {
     "archivo": "lib/widgets/botbooru_web_frame_web.dart",
     "linea": 85,
     "texto": "none"
-  },
-  "7835582e16ea1a918fe1b36ce0d2a39da9dc80cc4450c8101fc980b02276fc69": {
-    "archivo": "lib/widgets/card_import_confirm.dart",
-    "linea": 105,
-    "texto": "images"
   },
   "22223e7e141a53352022af5fae9ce579c4f96521b3cc811d05847e844b005877": {
     "archivo": "lib/widgets/command_palette.dart",
@@ -993,11 +868,6 @@
     "archivo": "lib/widgets/gallery_strip.dart",
     "linea": 299,
     "texto": "image"
-  },
-  "c2a2a551e409e67b7c58770c584cb799cd9deb6ae24eb83621e4509a9bb51f1b": {
-    "archivo": "lib/widgets/sync_conflict_dialog.dart",
-    "linea": 23,
-    "texto": "Chat"
   },
   "5260319e36126b1da141673c6aa1cdfcbe99714ad3761583630fec85d68d7be4": {
     "archivo": "rust/crates/pyre_api/src/lib.rs",

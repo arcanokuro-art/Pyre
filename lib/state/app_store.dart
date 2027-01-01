@@ -671,6 +671,20 @@ class AppStore extends ChangeNotifier {
   /// characters, personas, drafts, chats, lorebooks, presets, folders,
   /// creatorSessions. Each gets its own field name so the diagnostics
   /// pinpoint which collection had the problem.
+  static const _collectionLabels = <String, String>{
+    'providers': 'Proveedores', 'characters': 'Personajes',
+    'personas': 'Perfiles de usuario', 'characterDrafts': 'Borradores de personajes',
+    'folders': 'Carpetas', 'chats': 'Conversaciones', 'lorebooks': 'Libros de conocimientos',
+    'presets': 'Preajustes', 'creatorPresets': 'Preajustes del creador',
+    'regexRules': 'Reglas de expresión regular', 'modelSettings': 'Configuración del modelo',
+    'chatSettings': 'Configuración de conversaciones', 'memorySettings': 'Configuración de memoria',
+    'liveSheetSettings': 'Configuración de fichas en vivo', 'scriptSettings': 'Configuración de scripts',
+    'guideSettings': 'Configuración de la guía', 'uiPrefs': 'Preferencias de interfaz',
+    'creatorSessions': 'Sesiones del creador',
+  };
+
+  String _collectionLabel(String key) => _collectionLabels[key] ?? 'Datos';
+
   List<T> _parseList<T>(
     dynamic raw,
     String fieldName,
@@ -679,8 +693,7 @@ class AppStore extends ChangeNotifier {
     if (raw == null) return <T>[];
     if (raw is! List) {
       loadErrors.add(
-          '$fieldName: expected a list, got ${raw.runtimeType} — '
-          'skipped entirely.');
+          'No se pudo interpretar «${_collectionLabel(fieldName)}»: se esperaba una lista. Se omitió esta colección.');
       return <T>[];
     }
     final out = <T>[];
@@ -700,8 +713,7 @@ class AppStore extends ChangeNotifier {
     }
     if (skipped > 0) {
       loadErrors.add(
-          '$fieldName: $skipped of ${raw.length} item(s) failed to '
-          'parse and were skipped.');
+          '«${_collectionLabel(fieldName)}»: se omitieron $skipped de ${raw.length} elementos que no se pudieron interpretar.');
     }
     return out;
   }
@@ -717,14 +729,13 @@ class AppStore extends ChangeNotifier {
   ) {
     if (raw == null) return fallback;
     if (raw is! Map) {
-      loadErrors.add('$fieldName: expected an object, got '
-          '${raw.runtimeType} — using defaults.');
+      loadErrors.add('«${_collectionLabel(fieldName)}»: se esperaba un objeto. Se usarán los valores predeterminados.');
       return fallback;
     }
     try {
       return parse(raw.cast<String, dynamic>());
-    } catch (e) {
-      loadErrors.add('$fieldName: $e — using defaults.');
+    } catch (_) {
+      loadErrors.add('No se pudo interpretar «${_collectionLabel(fieldName)}». Se usarán los valores predeterminados.');
       return fallback;
     }
   }
@@ -792,10 +803,8 @@ class AppStore extends ChangeNotifier {
           : (rawVer is num ? rawVer.toInt() : 0);
       if (fileVersion > schemaVersion) {
         loadErrors.add(
-            'Loaded data is schema v$fileVersion but this build only '
-            'understands v$schemaVersion. Some fields may be ignored. '
-            'If you upgraded the APK then downgraded, install the '
-            'newer build to restore full compatibility.');
+            'Los datos usan el esquema v$fileVersion y esta versión admite v$schemaVersion. '
+            'Es posible que se omitan algunos campos. Instala una versión más reciente para recuperar la compatibilidad completa.');
       }
       // v0 → v1: no actual transformation needed, the v0 schema is a
       // strict subset of v1 (we only added optional fields). The
@@ -860,9 +869,9 @@ class AppStore extends ChangeNotifier {
           } else {
             p.apiKey = await SecureKeys.read(p.id);
           }
-        } catch (e) {
-          loadErrors.add('provider "${p.name}": secure key hydration '
-              'failed ($e) — re-paste in API Connections.');
+        } catch (_) {
+          loadErrors.add('No se pudo recuperar la clave segura de «${p.name}». '
+              'Vuelve a pegarla en Conexiones API.');
         }
       }
 
@@ -2094,7 +2103,7 @@ class AppStore extends ChangeNotifier {
   }
 
   ApiProvider addProvider({
-    String name = 'New provider',
+    String name = 'Nuevo proveedor',
     ProviderKind kind = ProviderKind.external_,
     String baseUrl = '',
     String apiKey = '',
@@ -2191,7 +2200,7 @@ class AppStore extends ChangeNotifier {
     final original = providers[i];
     final clone = ApiProvider.fromJson(original.toJson())
       ..id = newId('prov')
-      ..name = '${original.name} (copy)'
+      ..name = '${original.name} (copia)'
       ..apiKey = original.apiKey
       ..mtime = nextSyncMtime();
     if (clone.apiKey.isNotEmpty) {
@@ -2327,7 +2336,7 @@ class AppStore extends ChangeNotifier {
     final original = characters[i];
     final clone = Character.fromJson(original.toJson())
       ..id = newId('char')
-      ..name = '${original.name} (copy)'
+      ..name = '${original.name} (copia)'
       ..createdAt = DateTime.now().millisecondsSinceEpoch
       ..updatedAt = DateTime.now().millisecondsSinceEpoch
       ..mtime = nextSyncMtime();
@@ -2497,7 +2506,7 @@ class AppStore extends ChangeNotifier {
     final original = personas[i];
     final clone = Persona.fromJson(original.toJson())
       ..id = newId('persona')
-      ..name = '${original.name} (copy)'
+      ..name = '${original.name} (copia)'
       ..createdAt = DateTime.now().millisecondsSinceEpoch
       ..updatedAt = DateTime.now().millisecondsSinceEpoch
       ..mtime = nextSyncMtime();
@@ -2958,7 +2967,7 @@ class AppStore extends ChangeNotifier {
         // Asset packaging / parse failure — log for the Storage screen
         // diagnostics and carry on with an empty library.
         debugPrint('[seedExamples] failed to seed bundled examples: $e');
-        loadErrors.add('example cards: failed to seed bundled content ($e).');
+        loadErrors.add('No se pudieron cargar los ejemplos incluidos.');
       }
     }
     // Always latch so the gate + asset load runs at most once per install,

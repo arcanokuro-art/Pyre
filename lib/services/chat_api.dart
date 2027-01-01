@@ -185,8 +185,7 @@ class ChatApiError implements Exception {
   /// calls.
   factory ChatApiError.offline([String? message]) => ChatApiError(
     message ??
-        'You appear to be offline. Check your connection and try '
-            'again.',
+        'No hay conexión. Revisa la red y vuelve a intentarlo.',
     kind: ChatApiErrorKind.offline,
   );
 

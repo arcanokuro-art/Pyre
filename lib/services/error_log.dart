@@ -147,7 +147,7 @@ class ErrorLog {
       if (!await f.exists()) return '';
       return await f.readAsString();
     } catch (e) {
-      return 'failed to read log: $e';
+      return 'No se pudo leer el registro.';
     }
   }
 

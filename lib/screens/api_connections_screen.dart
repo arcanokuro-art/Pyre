@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -385,7 +386,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                       color: EmberColors.primary.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: Text('CHAT',
+                    child: Text('CONVERSACIÓN',
                         style: TextStyle(
                             color: EmberColors.primary,
                             fontSize: 10,
@@ -794,7 +795,7 @@ Future<void> _testConnection(
     // timeout) — never an HTTP status — so the friendly cause is "couldn't
     // reach the server", not "bad key".
     messenger.showSnackBar(SnackBar(
-        content: Text('No se pudo conectar al servidor. Revisa la URL y tu conexión. ($e)')));
+        content: Text('No se pudo conectar al servidor. Revisa la URL y tu conexión. (${detalleErrorEsMx(e)})')));
   }
 }
 
@@ -1399,7 +1400,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   }
                   extras = decoded.cast<String, dynamic>();
                 } catch (e) {
-                  setState(() => extraParamsError = 'Invalid JSON: $e');
+                  setState(() => extraParamsError = 'El JSON no es válido.');
                   return;
                 }
               }

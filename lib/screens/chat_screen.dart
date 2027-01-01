@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -2374,7 +2375,7 @@ class _ChatScreenState extends State<ChatScreen> {
           friendly = 'Parece que no tienes conexión. Revisa tu conexión y toca Reintentar.';
           break;
         case ChatApiErrorKind.timeout:
-          friendly = originalError.message;
+          friendly = 'El proveedor tardó demasiado en responder. Reintenta.';
           break;
         case ChatApiErrorKind.server:
         case ChatApiErrorKind.other:
@@ -2454,44 +2455,7 @@ class _ChatScreenState extends State<ChatScreen> {
   /// ChatApiError JSON body — same shapes covered by the creator's
   /// _formatApiError (OpenAI / OpenRouter / DeepSeek / Anthropic /
   /// FastAPI). Returns the raw string when nothing parses.
-  String _friendlyApiError(String raw) {
-    // Connection dropped mid-reply (very common when Android backgrounds the
-    // app and suspends the socket). The raw `ClientException: Connection
-    // closed while receiving data, uri=https://…` is unreadable AND leaks the
-    // provider host onto the screen — replace it with a short, actionable line.
-    final lower = raw.toLowerCase();
-    if (raw.contains('ClientException') ||
-        lower.contains('connection closed') ||
-        lower.contains('connection reset') ||
-        lower.contains('connection abort') ||
-        raw.contains('SocketException')) {
-      return 'La conexión se perdió durante la respuesta, posiblemente porque la aplicación pasó a '
-          'segundo plano. Pulsa Reintentar para continuar.';
-    }
-    final apiMatch =
-        RegExp(r'ChatApiError\((\d+)\):\s*(.*)$', dotAll: true)
-            .firstMatch(raw);
-    if (apiMatch == null) return raw;
-    final status = apiMatch.group(1);
-    final body = apiMatch.group(2)!;
-    String? friendly;
-    try {
-      final parsed = jsonDecode(body);
-      if (parsed is Map) {
-        final err = parsed['error'];
-        if (err is Map && err['message'] is String) {
-          friendly = err['message'] as String;
-        } else if (err is String) {
-          friendly = err;
-        } else if (parsed['message'] is String) {
-          friendly = parsed['message'] as String;
-        } else if (parsed['detail'] is String) {
-          friendly = parsed['detail'] as String;
-        }
-      }
-    } catch (_) {/* leave friendly null */}
-    return friendly == null ? raw : '$friendly (HTTP $status)';
-  }
+  String _friendlyApiError(String raw) => mensajeApiEsMx(raw);
 
   /// Wave CY.18.210: this is now a THIN SHIM. The prompt assembly was
   /// extracted verbatim into the pure, testable `buildChatPrompt` in
@@ -3248,7 +3212,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-          SnackBar(content: Text('Error al exportar: $e')));
+          SnackBar(content: Text('Error al exportar: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -3799,7 +3763,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messenger.showSnackBar(
               SnackBar(
                   content: Text(
-                      '${isGuided ? "Guía" : "Suplantación"} falló: $e')),
+                      '${isGuided ? "Guía" : "Suplantación"} falló: ${detalleErrorEsMx(e)}')),
             );
           }
         },
@@ -3859,7 +3823,7 @@ class _ChatScreenState extends State<ChatScreen> {
       messenger.showSnackBar(
         SnackBar(
             content:
-                Text('${isGuided ? "Guía" : "Suplantación"} falló: $e')),
+                Text('${isGuided ? "Guía" : "Suplantación"} falló: ${detalleErrorEsMx(e)}')),
       );
     }
   }
@@ -4279,10 +4243,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       final userName =
                           personaPartyFillName(fillPersonaParty) ??
                               persona?.name ??
-                              'You';
+                              'Tú';
                       final filled = scenario
                           .replaceAll('{{char}}',
-                              responder?.name ?? 'the character')
+                              responder?.name ?? 'el personaje')
                           .replaceAll('{{user}}', userName);
                       // chat-core-2-05 (deferred portion): collect the SAME
                       // bound-lorebook hits the ongoing chat injects, plus the
@@ -5063,7 +5027,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   if (persona != null)
                     Text(
                       // Persona party: show the whole roster you play as.
-                      'as ${personaPartyFillName(personaPartyMembers) ?? persona.name}',
+                      'como ${personaPartyFillName(personaPartyMembers) ?? persona.name}',
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 11,

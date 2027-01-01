@@ -1,6 +1,7 @@
 // Pyre 1.1 (F4) — Regex (find/replace) management UI.
 //
-// A list of rules (enable/disable + edit + delete + add-new + import from a
+// A list of rules (enable/disable + edit + delete + add-new + import '../services/ui_error_es_mx.dart';
+import from a
 // SillyTavern regex .json), and a full-screen editor with a LIVE TEST box so
 // the user sees the effect of their rule immediately.
 //
@@ -223,7 +224,7 @@ class RegexRulesScreen extends StatelessWidget {
       try {
         root = jsonDecode(utf8.decode(bytes));
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text('JSON no válido: $e')));
+        messenger.showSnackBar(SnackBar(content: Text('JSON no válido: ${detalleErrorEsMx(e)}')));
         return;
       }
       final parsed = parseStRegexScripts(root);
@@ -264,7 +265,7 @@ class RegexRulesScreen extends StatelessWidget {
       ];
       messenger.showSnackBar(SnackBar(content: Text('${parts.join(' · ')}.')));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Error al importar: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')));
     }
   }
 }

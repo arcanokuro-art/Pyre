@@ -122,7 +122,7 @@ ChatImportResult importChat(
   final trimmed = content.trim();
   if (trimmed.isEmpty) {
     throw const ChatImportException(
-        ChatImportErrorKind.notReadable, 'The chat file is empty.');
+        ChatImportErrorKind.notReadable, 'El archivo de conversación está vacío.');
   }
 
   // A pretty-printed pyre.chat.v1 file decodes as ONE JSON object. A JSONL log
@@ -158,21 +158,20 @@ ChatImportResult _importPyreJson(
   final chatJson = root['chat'];
   if (chatJson is! Map) {
     throw const ChatImportException(ChatImportErrorKind.unsupported,
-        'This looks like a Pyre chat file but its data block is missing or '
-        'corrupted.');
+        'El archivo de conversación de Pyre no contiene un bloque de datos válido.');
   }
 
   final Chat chat;
   try {
     chat = Chat.fromJson(chatJson.cast<String, dynamic>());
-  } catch (e) {
-    throw ChatImportException(ChatImportErrorKind.unsupported,
-        'This Pyre chat file could not be read (corrupted data): $e');
+  } catch (_) {
+    throw const ChatImportException(ChatImportErrorKind.unsupported,
+        'No se pudo leer la conversación de Pyre. Los datos están dañados.');
   }
 
   if (chat.messages.isEmpty) {
     throw const ChatImportException(
-        ChatImportErrorKind.empty, 'This chat file has no messages.');
+        ChatImportErrorKind.empty, 'El archivo de conversación no contiene mensajes.');
   }
 
   final warnings = <String>[];
@@ -240,8 +239,7 @@ ChatImportResult _importJsonl(
   if (!anyLineParsed) {
     throw const ChatImportException(
         ChatImportErrorKind.notReadable,
-        "This file isn't a Pyre or SillyTavern chat — it couldn't be read as "
-        'JSON or JSONL.');
+        'El archivo no es una conversación válida de Pyre o SillyTavern. Se esperaba JSON o JSONL.');
   }
 
   // The first object is the header when it looks like one (no message body).
@@ -281,7 +279,7 @@ ChatImportResult _importJsonl(
 
   if (messages.isEmpty) {
     throw const ChatImportException(
-        ChatImportErrorKind.empty, 'This chat file has no messages.');
+        ChatImportErrorKind.empty, 'El archivo de conversación no contiene mensajes.');
   }
 
   // Binding: keep the character only when it's in the library. Otherwise import

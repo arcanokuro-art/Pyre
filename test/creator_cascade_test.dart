@@ -175,10 +175,14 @@ void main() {
 
   group('withCopyNameSuffix', () {
     test('appends " (copy)" to a plain name', () {
-      expect(withCopyNameSuffix('Ren Brennan'), 'Ren Brennan (copy)');
+      expect(withCopyNameSuffix('Ren Brennan'), 'Ren Brennan (copia)');
     });
     test('trims surrounding whitespace before suffixing', () {
-      expect(withCopyNameSuffix('  Vesna  '), 'Vesna (copy)');
+      expect(withCopyNameSuffix('  Vesna  '), 'Vesna (copia)');
+    });
+    test('conserva el sufijo español existente', () {
+      expect(withCopyNameSuffix('Ren (copia)'), 'Ren (copia)');
+      expect(withCopyNameSuffix('Ren (COPIA)'), 'Ren (COPIA)');
     });
     test('does not pile up when the name already ends in (copy)', () {
       expect(withCopyNameSuffix('Ren (copy)'), 'Ren (copy)');
@@ -189,11 +193,11 @@ void main() {
     });
     test('only the trailing (copy) is treated as the marker', () {
       // A "(copy)" in the MIDDLE is not the trailing marker → still suffixed.
-      expect(withCopyNameSuffix('A (copy) thing'), 'A (copy) thing (copy)');
+      expect(withCopyNameSuffix('A (copy) thing'), 'A (copy) thing (copia)');
     });
     test('empty / whitespace-only name becomes "(copy)"', () {
-      expect(withCopyNameSuffix(''), '(copy)');
-      expect(withCopyNameSuffix('   '), '(copy)');
+      expect(withCopyNameSuffix(''), '(copia)');
+      expect(withCopyNameSuffix('   '), '(copia)');
     });
   });
 

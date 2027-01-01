@@ -32,7 +32,7 @@ generating generate generated generation response request token tokens key keys 
 privacy permissions access test connection sort recent favorites unread read write empty
 available unavailable unknown untitled missing nothing something invalid required saved
 current previous first last single group active inactive regular expression match matches
-filter filters working successfully cannot failed displays display kept""".split())
+filter filters working successfully cannot failed displays display kept yet""".split())
 ES = set("""el la los las un una unos unas de del al y o u en por para con sin que se
 su sus tu tus este esta estos estas es son no sí más menos lo como cómo cuando dónde
 desde hasta sobre entre puede puedes debes hay aún aun ya aquí ahí solo sólo nombre
@@ -63,6 +63,8 @@ KNOWN = ('Characters', 'Search Character', 'Tags', 'Chats', 'API Connections',
 
 def english_candidate(value):
     value = INTERPOLATION.sub('', value)
+    # Marcadores de presentación internos, nunca texto renderizado.
+    value = re.sub(r'<<PYRE_ERR_DETAILS(?:_END)?>>', '', value)
     if re.search(r'https?://|package:|^\s*[/#]|^\s*[A-Z_]+:\s*$', value):
         return False
     words = re.findall(r'[A-Za-zÀ-ÿ]+', value)
@@ -95,9 +97,34 @@ def candidates():
                         found[key] = {'archivo': rel, 'linea': n, 'texto': value}
     return found
 
+# Estas rutas contienen instrucciones para modelos, no etiquetas de interfaz.
+PROMPT_FILES = {
+    'chat_prompt_builder.dart', 'creator_build_prompts.dart',
+    'card_assist_prompts.dart', 'image_describe.dart',
+    'lorebook_architect_prompts.dart', 'female_char_dynamics.dart',
+    'male_char_dynamics.dart', 'scene_background.dart',
+}
+
+def classify_candidate(item):
+    """Clasifica únicamente contextos conocidos; el resto requiere revisión."""
+    path = Path(item['archivo'])
+    value = item['texto']
+    if path.parent.as_posix() == 'lib/services' and path.name in PROMPT_FILES:
+        return 'instrucción interna'
+    if value.startswith(('data:', 'asset:', 'package:', '{\"error\":')):
+        return 'protocolo o recurso'
+    if re.fullmatch(r'[a-z][a-zA-Z_]*', value) and value in {
+        'system', 'user', 'assistant', 'character', 'persona', 'none',
+        'first', 'characters', 'edit', 'delete', 'recent', 'show', 'chat',
+        'image', 'settings', 'before', 'after', 'unknown',
+    }:
+        return 'posible identificador, revisar contexto'
+    return 'revisar presentación'
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--informe', action='store_true', help='Mostrar candidatos para revisión')
+    parser.add_argument('--clasificar', action='store_true', help='Clasificar candidatos sin aprobarlos automáticamente')
     parser.add_argument('--estricto', action='store_true', help='Fallar ante cualquier candidato heurístico')
     parser.add_argument('--crear-inventario', action='store_true', help='Guardar inventario inicial para revisión')
     args = parser.parse_args()
@@ -132,6 +159,12 @@ def main():
         'lib/screens/chat_import_flow.dart': ("Pyre JSON (full fidelity)",),
         'lib/screens/chats_of_character_screen.dart': (" · Party mode",),
         'lib/screens/customize_chat_sheet.dart': (" · app default",),
+        'lib/services/chat_import.dart': ("Invalid JSON",),
+        'lib/services/token_estimate.dart': ("}k tokens",),
+        'lib/services/secure_keys.dart': ("final msg = '$op failed:",),
+        'lib/features/creators/creator_session.dart': ("_error = error.toString()",),
+        'lib/state/app_store.dart': ("expected a list, got", "secure key hydration", "failed to seed bundled content"),
+        'lib/main.dart': ("${character.name} world",),
     }.items():
         content = (ROOT / file).read_text()
         for literal in forbidden:
@@ -144,6 +177,14 @@ def main():
     if args.informe:
         for item in found.values():
             print(f"{item['archivo']}:{item['linea']} {item['texto']}")
+    if args.clasificar:
+        from collections import Counter
+        counts = Counter()
+        for item in found.values():
+            category = classify_candidate(item)
+            counts[category] += 1
+            print(f"{category} | {item['archivo']}:{item['linea']} | {item['texto']}")
+        print('Resumen:', dict(counts))
     for key in found.keys() - baseline.keys():
         item = found[key]
         errors.append(f"Nuevo candidato: {item['archivo']}:{item['linea']} {item['texto']}")

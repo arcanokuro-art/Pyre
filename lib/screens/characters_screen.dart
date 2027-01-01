@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -403,7 +404,7 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al importar: $e')),
+      SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -766,9 +767,9 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
     // saved-path confirmation + a Share button. (Filename only, not the full
     // path, so the desktop bar stays compact.)
     final banner = galleryExported > 0
-        ? 'Exported — ${file.uri.pathSegments.last} '
-            '(+$galleryExported gallery ${galleryExported == 1 ? 'image' : 'images'})'
-        : 'Exported — ${file.uri.pathSegments.last}';
+        ? 'Exportado · ${file.uri.pathSegments.last} '
+            '(+$galleryExported ${galleryExported == 1 ? 'imagen' : 'imágenes'} de la galería)'
+        : 'Exportado · ${file.uri.pathSegments.last}';
     await deliverExport(
       messenger,
       shareFiles,
@@ -783,7 +784,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al exportar: $e')),
+      SnackBar(content: Text('Error al exportar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -841,17 +842,17 @@ Future<void> _exportCharacterAsJson(BuildContext context, Character c) async {
     await deliverExport(
       messenger,
       [XFile(file.path, mimeType: 'application/json')],
-      savedBanner: 'Exported — ${file.uri.pathSegments.last}',
+      savedBanner: 'Exportado · ${file.uri.pathSegments.last}',
       shareSubject: '${c.name} — Pyre card (JSON)',
       shareText:
-          'Character card exported from Pyre as standard chara_card_v2 JSON.',
+          'Tarjeta de personaje exportada desde Pyre en formato JSON chara_card_v2.',
       saveBytes: bytes,
       saveFileName: file.uri.pathSegments.last,
       saveExtensions: const ['json'],
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al exportar: $e')),
+      SnackBar(content: Text('Error al exportar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -963,9 +964,9 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
     }
 
     final banner = galleryExported > 0
-        ? 'Exported — ${file.uri.pathSegments.last} '
-            '(+$galleryExported gallery ${galleryExported == 1 ? 'image' : 'images'})'
-        : 'Exported — ${file.uri.pathSegments.last}';
+        ? 'Exportado · ${file.uri.pathSegments.last} '
+            '(+$galleryExported ${galleryExported == 1 ? 'imagen' : 'imágenes'} de la galería)'
+        : 'Exportado · ${file.uri.pathSegments.last}';
     await deliverExport(
       messenger,
       shareFiles,
@@ -978,7 +979,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al exportar: $e')),
+      SnackBar(content: Text('Error al exportar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -1050,17 +1051,17 @@ Future<void> _exportPersonaAsJson(BuildContext context, Persona p) async {
     await deliverExport(
       messenger,
       [XFile(file.path, mimeType: 'application/json')],
-      savedBanner: 'Exported — ${file.uri.pathSegments.last}',
+      savedBanner: 'Exportado · ${file.uri.pathSegments.last}',
       shareSubject: '${p.name} — Pyre persona (JSON)',
       shareText:
-          'Persona exported from Pyre as a standard chara_card_v2 JSON.',
+          'Perfil exportado desde Pyre en formato JSON chara_card_v2.',
       saveBytes: bytes,
       saveFileName: file.uri.pathSegments.last,
       saveExtensions: const ['json'],
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al exportar: $e')),
+      SnackBar(content: Text('Error al exportar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -1130,7 +1131,7 @@ Future<void> _pickAndImportCard(BuildContext context) async {
     );
   } catch (e) {
     messenger.showSnackBar(
-      SnackBar(content: Text('Error al importar: $e')),
+      SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
     );
   }
 }
@@ -3006,7 +3007,8 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                       if (ctx.mounted) Navigator.pop(ctx);
                     } catch (e) {
                       setState(() {
-                        err = e.toString();
+                        err = e is String && (e.startsWith('Solo se aceptan direcciones') ||
+                            e.startsWith('No se pudo importar.')) ? e : detalleErrorEsMx(e);
                         busy = false;
                       });
                     }

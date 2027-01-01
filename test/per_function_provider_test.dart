@@ -50,7 +50,7 @@ void main() {
       final dup = s.duplicateProvider(p.id);
       expect(dup, isNotNull);
       expect(dup!.id, isNot(p.id));
-      expect(dup.name, 'My API (copy)');
+      expect(dup.name, 'My API (copia)');
       expect(dup.baseUrl, 'http://x');
       expect(dup.model, 'm');
       // inserted right after the original; original untouched

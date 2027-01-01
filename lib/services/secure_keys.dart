@@ -49,8 +49,14 @@ class SecureKeys {
   static const int _maxErrorEntries = 20;
 
   static void _logError(String op, Object e) {
-    final msg = '$op failed: $e';
-    debugPrint('[SecureKeys] $msg');
+    final msg = op.startsWith('read ')
+        ? 'No se pudo leer una clave del almacén seguro.'
+        : op.startsWith('write ')
+            ? 'No se pudo guardar una clave en el almacén seguro.'
+            : op.startsWith('delete ')
+                ? 'No se pudo eliminar una clave del almacén seguro.'
+                : 'No se pudo vaciar el almacén seguro.';
+    debugPrint('[SecureKeys] $msg (${e.runtimeType})');
     lastErrors.insert(0, msg);
     if (lastErrors.length > _maxErrorEntries) {
       lastErrors.removeRange(_maxErrorEntries, lastErrors.length);

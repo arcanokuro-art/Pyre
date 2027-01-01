@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -588,7 +589,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         uris.add(Uri.file(path).toString());
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('No se pudo exportar ${c.name}: $e')),
+          SnackBar(content: Text('No se pudo exportar ${c.name}: ${detalleErrorEsMx(e)}')),
         );
       }
     }
@@ -712,7 +713,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         out.add(PyreUploadFile('$base.card.png', base64Encode(pngBytes)));
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('No se pudo exportar ${c.name}: $e')),
+          SnackBar(content: Text('No se pudo exportar ${c.name}: ${detalleErrorEsMx(e)}')),
         );
       }
     }
@@ -1007,7 +1008,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         final target = resolved?.pngUrl ?? Uri.parse(url);
         if (target.scheme != 'https' ||
             !_trustedDownloadHosts.contains(target.host.toLowerCase())) {
-          throw 'Refused to fetch from untrusted host: ${target.host}';
+          throw 'No se pudo abrir el enlace: el servidor no es de confianza.';
         }
         setState(() => _status = 'Downloading…');
         // Disable auto-redirect: a 3xx would let a trusted host bounce
@@ -1041,7 +1042,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Error al importar: $e')),
+        SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
       );
     } finally {
       if (mounted) {
@@ -1090,7 +1091,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Error al importar: $e')),
+        SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
       );
     } finally {
       if (mounted) {
@@ -1210,12 +1211,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     // ref, not inline base64.
     await externalizeCharacterImages(character);
     store.addCharacter(character);
-    final importedMsg = StringBuffer('Imported ${character.name}');
+    final importedMsg = StringBuffer('Se importó ${character.name}');
     if (gallerySkippedForCap > 0) {
       final imported = character.gallery.length;
       final requested = imported + gallerySkippedForCap;
       importedMsg.write(
-        ' — imported $imported of $requested gallery images (cap reached)',
+        ' · Se importaron $imported de $requested imágenes de la galería por el límite establecido.',
       );
     }
     messenger.showSnackBar(
@@ -1283,7 +1284,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Error al importar: $e')),
+        SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
       );
     } finally {
       if (mounted) {
@@ -1481,7 +1482,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Error al importar: $e')),
+        SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
       );
     } finally {
       // Restore the iframe's pointer events regardless of mounted state — the
@@ -1529,7 +1530,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Error al importar: $e')),
+        SnackBar(content: Text('Error al importar: ${detalleErrorEsMx(e)}')),
       );
     } finally {
       setBotbooruFrameInteractive(true);
@@ -1908,7 +1909,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             content: Text('El navegador no abrió el enlace. Permite las ventanas emergentes para este sitio.')));
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir: ${detalleErrorEsMx(e)}')));
     }
   }
 
@@ -1960,7 +1961,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         if (ctx.mounted) Navigator.pop(ctx);
                       } catch (e) {
                         setLocal(() {
-                          err = e.toString();
+                          err = detalleErrorEsMx(e);
                           busy = false;
                         });
                       }

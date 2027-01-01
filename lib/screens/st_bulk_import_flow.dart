@@ -12,6 +12,7 @@
 //
 // ignore_for_file: use_build_context_synchronously
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:convert' show base64Encode;
 import 'dart:typed_data';
 
@@ -47,7 +48,7 @@ Future<void> runStBulkImport(BuildContext context, AppStore store) async {
       withData: true,
     );
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir el selector: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('No se pudo abrir el selector: ${detalleErrorEsMx(e)}')));
     return;
   }
   if (result == null || result.files.isEmpty) return;
@@ -133,7 +134,7 @@ Future<void> _runBackupImport(
   } catch (e) {
     if (!context.mounted) return;
     messenger.showSnackBar(
-      SnackBar(content: Text('No se pudo leer el respaldo: $e')),
+      SnackBar(content: Text('No se pudo leer el respaldo: ${detalleErrorEsMx(e)}')),
     );
     return;
   }
@@ -451,7 +452,7 @@ Future<StRouteResult> _prepareRouted(
         charaCardData: r.cardData!,
       );
     } catch (e) {
-      return _failedCopy(r, 'Error al guardar: $e');
+      return _failedCopy(r, 'Error al guardar: ${detalleErrorEsMx(e)}');
     }
   }
   // 2026-07-13 (audit round 19, ReDoS): probe loose-file regex artifacts here
@@ -492,7 +493,7 @@ StRouteResult _addRouted(AppStore store, StRouteResult r) {
     }
     return r;
   } catch (e) {
-    return _failedCopy(r, 'Error al guardar: $e');
+    return _failedCopy(r, 'Error al guardar: ${detalleErrorEsMx(e)}');
   }
 }
 

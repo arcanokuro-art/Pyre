@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/models.dart';
 import '../services/chat_api.dart';
+import '../services/ui_error_es_mx.dart';
 import '../services/resolvers.dart' show isProviderHostAllowed;
 import '../theme.dart';
 
@@ -62,8 +63,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
       if (resp.statusCode >= 400) {
         // Audit 2026-06-04 [providers-01]: scrub any reflected key/token from
         // the surfaced body before it lands in the on-screen error Text.
-        throw 'HTTP ${resp.statusCode}: '
-            '${scrubProviderBody(resp.body, apiKey: widget.provider.apiKey)}';
+        throw ChatApiError('HTTP ${resp.statusCode}', statusCode: resp.statusCode);
       }
       final body = jsonDecode(resp.body);
       final list = (body is Map && body['data'] is List)
@@ -86,7 +86,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = detalleErrorEsMx(e);
         _loading = false;
       });
     }

@@ -104,3 +104,11 @@ La [ejecución 35](https://github.com/arcanokuro-art/Pyre/actions/runs/531199228
 La auditoría estática informó 190 candidatos heurísticos. Queda pendiente clasificarlos y verificar los estados no cubiertos en dispositivos reales. La aprobación de CI no implica la aceptación completa de R13.
 
 Los artefactos `pyre-linux-deb-pruebas` y `pyre-android-arm64-pruebas` contienen los paquetes de prueba. SHA-256 del Debian `f459a3370aace723d1070827d37049ed0099689abc3ebeea83292879e56e041f` y del APK `4620e84a846a468237b00fab33f26ba7a7534501726713d4c87848b0f85ff563`.
+
+## R13 · Revisión de errores y textos dinámicos
+
+Se revisaron avisos de almacenamiento, errores de conexión y API, mensajes del creador, importación, exportación, nombres generados y opciones visibles de los creadores. Los errores externos se presentan con mensajes en español y códigos HTTP cuando corresponden. Las claves JSON, identificadores, nombres guardados y valores de opciones se conservan.
+
+La auditoría admite `--clasificar` para separar instrucciones internas, recursos de protocolo, posibles identificadores y candidatos de presentación. La clasificación es orientativa y los candidatos de presentación e identificadores requieren revisión del contexto. Se añadieron pruebas de la auditoría y de los mensajes de error.
+
+La ejecución local de la auditoría detectó 175 candidatos heurísticos. Las pruebas de Python aprobaron 3 casos. El entorno local carece de Flutter y Android, por lo que la compilación y las pruebas de Flutter se ejecutan en GitHub Actions. Las capturas automatizadas cubren tamaños de pantalla simulados. Queda pendiente la revisión de todos los estados en equipos físicos Ubuntu y Android. R13 permanece abierto.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/native/pyre_native.dart';
+import '../../services/ui_error_es_mx.dart';
 import 'creator_form.dart';
 import 'creator_resources.dart';
 import 'creator_schema.dart';
@@ -80,7 +81,7 @@ class _CreatorSessionState extends State<CreatorSession> {
         Navigator.of(context).pop(result);
       }
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) setState(() => _error = error is PyreNativeError ? error.message : detalleErrorEsMx(error));
     } finally {
       if (mounted) setState(() => _saving = false);
     }

@@ -20,7 +20,8 @@
 // Why JS injection here and not navigation control? webview_windows
 // doesn't expose a per-request navigation delegate. We compensate
 // by (a) injecting the click+blob hook so downloads are caught
-// before the page tries to navigate, and (b) the import callback
+// before the page tries to navigate, and (b) the import '../services/ui_error_es_mx.dart';
+import callback
 // runs through Discover's `_importFromUrl`, which already validates
 // the URL is on the trusted-host allowlist before fetching.
 
@@ -317,7 +318,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
       if (!mounted) return;
       setState(() {
         _ready = false;
-        _initError = e.toString();
+        _initError = detalleErrorEsMx(e);
       });
     }
   }
@@ -433,7 +434,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('No se pudieron exportar las tarjetas: $e')),
+        SnackBar(content: Text('No se pudieron exportar las tarjetas: ${detalleErrorEsMx(e)}')),
       );
     }
   }

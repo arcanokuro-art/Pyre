@@ -358,7 +358,7 @@ class LlmDebugLog {
       }
       return buf.toString();
     } catch (e) {
-      return 'failed to read llm log: $e';
+      return 'No se pudo leer el registro del modelo.';
     }
   }
 

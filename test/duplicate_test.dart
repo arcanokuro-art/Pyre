@@ -44,7 +44,7 @@ void main() {
       expect(clone!.id, isNot('char-1'));
       expect(clone.id.isNotEmpty, isTrue);
       // "(copy)" name.
-      expect(clone.name, 'Ren (copy)');
+      expect(clone.name, 'Ren (copia)');
       // Refs are COPIED (same strings — content-addressed, no byte dup).
       expect(clone.avatar, 'pyre://attachment/aaaa');
       expect(clone.gallery, ['pyre://attachment/bbbb', 'pyre://attachment/cccc']);
@@ -107,7 +107,7 @@ void main() {
       expect(clone, isNotNull);
       expect(clone!.id, isNot('persona-1'));
       expect(clone.id.isNotEmpty, isTrue);
-      expect(clone.name, 'Ren (copy)');
+      expect(clone.name, 'Ren (copia)');
       expect(clone.avatar, 'pyre://attachment/aaaa');
       expect(clone.gallery, ['pyre://attachment/bbbb']);
       expect(clone.lorebookIds, ['lore-world']);

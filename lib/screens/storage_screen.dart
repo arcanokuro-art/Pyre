@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -351,7 +352,7 @@ class _StorageScreenState extends State<StorageScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('No se pudo compartir el registro: $e')),
+        SnackBar(content: Text('No se pudo compartir el registro: ${detalleErrorEsMx(e)}')),
       );
     }
   }
@@ -463,7 +464,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('No se pudieron exportar los diagnósticos: $e')),
+        SnackBar(content: Text('No se pudieron exportar los diagnósticos: ${detalleErrorEsMx(e)}')),
       );
     }
   }

@@ -101,8 +101,8 @@ Future<CardImportChoice> confirmCardImport(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(
-                      'Importar galería ($galleryCount)'
-                      '${galleryCount == 1 ? 'image' : 'images'})',
+                      'Importar galería ($galleryCount '
+                      '${galleryCount == 1 ? 'imagen' : 'imágenes'})',
                       style: const TextStyle(fontSize: 13),
                     ),
                   ),

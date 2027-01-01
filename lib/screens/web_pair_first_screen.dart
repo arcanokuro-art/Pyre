@@ -1,3 +1,4 @@
+import '../services/ui_error_es_mx.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 // Wave CY.18.71: web/PWA pair-first splash.
 //
@@ -138,7 +139,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Vinculación completada, pero la aplicación no inició: $e. Actualiza la página.';
+        _error = 'Vinculación completada, pero la aplicación no inició: ${detalleErrorEsMx(e)}. Actualiza la página.';
         _busy = false;
       });
     }
@@ -162,7 +163,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
         } catch (e) {
           if (!mounted) return;
           setState(() {
-            _error = 'Vinculación completada, pero la aplicación no inició: $e. Actualiza la página.';
+            _error = 'Vinculación completada, pero la aplicación no inició: ${detalleErrorEsMx(e)}. Actualiza la página.';
             _busy = false;
             _waiting = false;
           });

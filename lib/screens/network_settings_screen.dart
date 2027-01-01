@@ -19,6 +19,7 @@
 // for camera scanning AND as text fallback for browser pairing
 // (web/PWA users can't scan with a desktop browser).
 
+import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:io' show NetworkInterface, InternetAddressType;
 
@@ -140,7 +141,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         if (mounted) {
           store.setLanServerEnabled(false);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('No se pudo iniciar el servidor: $e')),
+            SnackBar(content: Text('No se pudo iniciar el servidor: ${detalleErrorEsMx(e)}')),
           );
         }
       }
@@ -176,7 +177,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         store.setLanServerEnabled(false);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al reiniciar: $e · servidor apagado')),
+            SnackBar(content: Text('Error al reiniciar: ${detalleErrorEsMx(e)} · servidor apagado')),
           );
         }
       }
@@ -201,7 +202,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         store.setLanServerEnabled(false);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error al reiniciar: $e · servidor apagado')),
+            SnackBar(content: Text('Error al reiniciar: ${detalleErrorEsMx(e)} · servidor apagado')),
           );
         }
       }
