@@ -192,7 +192,7 @@ class ChatApiError implements Exception {
 
   /// Convenience factory for "server didn't respond in time".
   factory ChatApiError.timeout([String? message]) => ChatApiError(
-    message ?? 'The request timed out. The server may be busy.',
+    message ?? 'La solicitud agotó el tiempo de espera. Es posible que el servidor esté ocupado.',
     kind: ChatApiErrorKind.timeout,
   );
 

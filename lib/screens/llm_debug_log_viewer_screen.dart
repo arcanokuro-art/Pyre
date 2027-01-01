@@ -57,7 +57,7 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(bytes == 0
-            ? 'Nothing logged yet.'
+            ? 'Aún no hay registros.'
             : 'Se copiaron $bytes B de diagnósticos al portapapeles.'),
         duration: const Duration(seconds: 3),
       ),
@@ -283,7 +283,7 @@ class _CallTile extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                snippet.isEmpty ? '(empty response)' : snippet,
+                snippet.isEmpty ? 'Respuesta vacía' : snippet,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -434,7 +434,7 @@ class _CallDetailScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _Section(
             title: 'Respuesta',
-            body: record.response.isEmpty ? '(empty)' : record.response,
+            body: record.response.isEmpty ? 'Vacío' : record.response,
           ),
         ],
       ),

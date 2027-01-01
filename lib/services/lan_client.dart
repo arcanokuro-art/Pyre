@@ -155,9 +155,9 @@ class LanClient extends ChangeNotifier {
     required String pairingToken,
     String? deviceName,
   }) async {
-    if (host.trim().isEmpty) return 'Host is required.';
-    if (port < 1 || port > 65535) return 'Port must be 1–65535.';
-    if (pairingToken.trim().isEmpty) return 'Token is required.';
+    if (host.trim().isEmpty) return 'El servidor es obligatorio.';
+    if (port < 1 || port > 65535) return 'El puerto debe estar entre 1 y 65535.';
+    if (pairingToken.trim().isEmpty) return 'El token es obligatorio.';
     final url = Uri.parse('http://${host.trim()}:$port/pair');
     final body = jsonEncode({
       'pairingToken': pairingToken.trim(),
@@ -177,28 +177,26 @@ class LanClient extends ChangeNotifier {
               body: body)
           .timeout(const Duration(seconds: 8));
     } on TimeoutException {
-      return 'Server did not respond. Is the PC awake and on the same Wi-Fi?';
+      return 'El servidor no respondió. ¿La PC está encendida y conectada a la misma red Wi-Fi?';
     } catch (e) {
-      return 'Could not reach $host:$port — $e';
+      return 'No se pudo conectar con $host:$port · $e';
     }
     if (resp.statusCode == 401) {
-      return 'Token rejected. It may have expired (5-min limit) or '
-          'been redeemed already. Open the PC and tap "Pair new device" '
-          'for a fresh QR.';
+      return 'Token rechazado. Es posible que haya caducado (límite de 5 minutos) o ya se haya usado. Abre Pyre en la PC y pulsa «Vincular dispositivo nuevo» para generar otro código QR.';
     }
     if (resp.statusCode != 200) {
-      return 'Server returned ${resp.statusCode}: ${resp.body}';
+      return 'El servidor devolvió ${resp.statusCode}: ${resp.body}';
     }
     Map<String, dynamic> json;
     try {
       json = jsonDecode(resp.body) as Map<String, dynamic>;
     } catch (_) {
-      return 'Server replied with invalid JSON: ${resp.body}';
+      return 'El servidor respondió con JSON no válido: ${resp.body}';
     }
     final bearer = json['bearerToken'] as String?;
     final devId = json['deviceId'] as String?;
     if (bearer == null || bearer.isEmpty) {
-      return 'Server reply missing bearer token.';
+      return 'Falta el token de acceso en la respuesta del servidor.';
     }
 
     await _applyPairing(
@@ -247,7 +245,7 @@ class LanClient extends ChangeNotifier {
   Future<PairOriginResult> requestPairingFromOrigin() async {
     if (!kIsWeb) {
       return const PairOriginResult(PairRequestStatus.error,
-          error: 'Same-origin pairing is web-only.');
+          error: 'La vinculación del mismo origen solo está disponible en la web.');
     }
     final base = Uri.base;
     final host = base.host;
@@ -255,7 +253,7 @@ class LanClient extends ChangeNotifier {
         base.hasPort ? base.port : (base.scheme == 'https' ? 443 : 80);
     if (host.isEmpty) {
       return const PairOriginResult(PairRequestStatus.error,
-          error: 'Could not read the server address from the page URL.');
+          error: 'No se pudo leer la dirección del servidor desde la URL de la página.');
     }
     // The web data paths use http:// today (lan_client baseUrl is http://).
     final origin = 'http://$host:$port';
@@ -271,23 +269,23 @@ class LanClient extends ChangeNotifier {
           .timeout(const Duration(seconds: 10));
       if (resp.statusCode == 429) {
         return const PairOriginResult(PairRequestStatus.error,
-            error: 'Too many pending requests on the PC — try again shortly.');
+            error: 'Hay demasiadas solicitudes pendientes en la PC. Inténtalo en unos momentos.');
       }
       if (resp.statusCode != 200) {
         return PairOriginResult(PairRequestStatus.error,
-            error: 'Server returned ${resp.statusCode}.');
+            error: 'El servidor devolvió ${resp.statusCode}.');
       }
       final j = jsonDecode(resp.body) as Map<String, dynamic>;
       final id = (j['requestId'] as String?) ?? '';
       if (id.isEmpty) {
         return const PairOriginResult(PairRequestStatus.error,
-            error: 'Server reply missing requestId.');
+            error: 'Falta requestId en la respuesta del servidor.');
       }
       requestId = id;
       ttlMs = (j['ttlMs'] as num?)?.toInt() ?? 120000;
     } on TimeoutException {
       return const PairOriginResult(PairRequestStatus.error,
-          error: 'The PC did not respond.');
+          error: 'La PC no respondió.');
     } catch (e) {
       return PairOriginResult(PairRequestStatus.error, error: '$e');
     }
@@ -364,9 +362,9 @@ class LanClient extends ChangeNotifier {
   String _defaultDeviceName() {
     if (kIsWeb) return 'Web tab';
     try {
-      return 'Mobile device';
+      return 'Dispositivo móvil';
     } catch (_) {
-      return 'Unnamed device';
+      return 'Dispositivo sin nombre';
     }
   }
 }

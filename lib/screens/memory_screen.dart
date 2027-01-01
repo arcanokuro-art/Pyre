@@ -50,8 +50,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
   Future<void> _runManualSummarise() async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before starting another.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine antes de iniciar otra.');
       return;
     }
     final store = context.read<AppStore>();
@@ -63,7 +63,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // to a different backend.
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
-      _toast('No active API provider — set one up in More → API.');
+      _toast('No hay un proveedor API activo. Configúralo en Más → Conexiones API.');
       return;
     }
     setState(() => _summarising = true);
@@ -80,10 +80,10 @@ class _MemoryScreenState extends State<MemoryScreen> {
       // genuine LLM error.  isCheckpointInFlight is still true when the auto
       // path is the lock holder and our call returned immediately.
       if (ltm.isCheckpointInFlight(chat.id)) {
-        _toast('A checkpoint is already being generated — wait for it to '
-            'finish, then try again.');
+        _toast('Ya se está generando un punto de control. Espera a que '
+            'termine e inténtalo de nuevo.');
       } else {
-        _toast('Couldn\'t summarise — provider error or chat too short.');
+        _toast('No se pudo resumir. Revisa el proveedor o comprueba si el chat es demasiado corto.');
       }
       return;
     }
@@ -92,8 +92,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // running; persisting an unwanted checkpoint anyway is wasted
     // work that the user explicitly opted out of.
     if (!chat.memoryEnabled) {
-      _toast('Memory was disabled while summarising — checkpoint '
-          'discarded.');
+      _toast('La memoria se desactivó durante el resumen. El punto de control '
+          'se descartó.');
       return;
     }
     ltm.applyCheckpoint(chat, ckpt);
@@ -103,8 +103,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
   Future<bool> _retryCheckpoint(MemoryCheckpoint target) async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before starting another.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine antes de iniciar otra.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -113,7 +113,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // Codex review 2026-07-15: per-chat provider (same as _runManualSummarise).
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
-      _toast('No active API provider — set one up in More → API.');
+      _toast('No hay un proveedor API activo. Configúralo en Más → Conexiones API.');
       return false;
     }
     // Wave CY.18.24: clarify the failure mode when the checkpoint is
@@ -124,9 +124,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
         .findValidCheckpoints(chat)
         .any((c) => c.id == target.id);
     if (!stillValid) {
-      _toast('This checkpoint isn\'t on the current branch — go back '
-          'to the branch it belongs to via the chat tree, or delete '
-          'it from here.');
+      _toast('Este punto de control no pertenece a la rama actual. Vuelve '
+          'a su rama desde el árbol del chat o elimínalo '
+          'desde aquí.');
       return false;
     }
     setState(() => _retrying.add(target.id));
@@ -143,10 +143,10 @@ class _MemoryScreenState extends State<MemoryScreen> {
       // C1: distinguish "lock held by auto-summarise from chat screen" from
       // a genuine LLM error (same pattern as _runManualSummarise).
       if (ltm.isCheckpointInFlight(chat.id)) {
-        _toast('A checkpoint is already being generated — wait for it to '
-            'finish, then retry.');
+        _toast('Ya se está generando un punto de control. Espera a que '
+            'termine y vuelve a intentarlo.');
       } else {
-        _toast('Couldn\'t regenerate — provider error.');
+        _toast('No se pudo regenerar. Revisa el proveedor.');
       }
       return false;
     }
@@ -165,8 +165,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // A retry in flight + an edit on the same checkpoint → replaceCheckpoint
     // would later overwrite the user's manual edit with the LLM result.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before editing.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine antes de editar.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -257,7 +257,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     if (!mounted || result == null) return false;
     final trimmed = result.trim();
     if (trimmed.isEmpty) {
-      _toast('Checkpoint can\'t be empty — use Delete if you want to drop it.');
+      _toast('El punto de control no puede estar vacío. Usa Eliminar para quitarlo.');
       return false;
     }
     if (trimmed == target.summary.trim()) return false; // no-op
@@ -287,15 +287,15 @@ class _MemoryScreenState extends State<MemoryScreen> {
   /// (buildManualCheckpoint), so branch/edit validity works identically.
   Future<void> _writeManualCheckpoint() async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish first.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine primero.');
       return;
     }
     final store = context.read<AppStore>();
     final chat = _liveChat(store);
     if (chat == null) return;
     if (chat.messages.isEmpty) {
-      _toast('No messages yet — a checkpoint needs a message to anchor to.');
+      _toast('Aún no hay mensajes. Un punto de control necesita un mensaje de referencia.');
       return;
     }
     final ctl = TextEditingController();
@@ -419,7 +419,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     ctl.dispose();
     if (!mounted || result == null) return;
     if (result.trim().isEmpty) {
-      _toast('Checkpoint can\'t be empty.');
+      _toast('El punto de control no puede estar vacío.');
       return;
     }
     // One checkpoint per anchor — a second one would ALSO feed the recap and
@@ -428,8 +428,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
         .findValidCheckpoints(chat)
         .any((c) => c.anchorMessageIdx == anchor);
     if (clash) {
-      _toast('There\'s already a checkpoint at that message — edit or '
-          'delete it instead.');
+      _toast('Ya hay un punto de control en ese mensaje. Edita o '
+          'elimínalo primero.');
       return;
     }
     final ckpt = ltm.buildManualCheckpoint(
@@ -448,8 +448,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // of its target → the retry's replaceCheckpoint lands after deletion, silently
     // re-inserting a checkpoint the user just deleted.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before deleting.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine antes de eliminar.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -491,8 +491,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // is in flight means the in-flight checkpoint would be appended to an empty
     // chain after the wipe, defeating the user's intent.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before wiping.');
+      _toast('Ya hay otra operación de memoria en curso. Espera '
+          'a que termine antes de borrar.');
       return;
     }
     final store = context.read<AppStore>();
@@ -538,10 +538,10 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // Wave CY.18.24: guard against an empty message list — `length - 1`
     // is -1 and `clamp(0, -1)` returns -1 → label says "through
     // message 0" which is nonsense. Bail to a neutral phrase.
-    if (chat.messages.isEmpty) return 'before any message';
-    if (c.anchorMessageIdx < 0) return 'before message 1';
+    if (chat.messages.isEmpty) return 'Antes de cualquier mensaje';
+    if (c.anchorMessageIdx < 0) return 'Antes del mensaje 1';
     final idx = c.anchorMessageIdx.clamp(0, chat.messages.length - 1);
-    return 'through message ${idx + 1}';
+    return 'Hasta el mensaje ${idx + 1}';
   }
 
   @override
@@ -656,8 +656,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       // above; keep the empty state to the "how it works"
                       // teaching message so the two never duplicate.
                       title: orphanedCount > 0
-                          ? 'No checkpoints on this branch'
-                          : 'No checkpoints yet',
+                          ? 'No hay puntos de control en esta rama'
+                          : 'Aún no hay puntos de control',
                       subtitle: 'El resumen automático crea puntos de control periódicamente. Pulsa "Resumir ahora" para crear uno de inmediato.',
                     ),
                   )
@@ -715,8 +715,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           : const Icon(Icons.add, size: 18),
                       label: Text(
                         _anyMemoryWorkInFlight
-                            ? 'Summarising…'
-                            : 'Summarise now',
+                            ? 'Resumiendo…'
+                            : 'Resumir ahora',
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,

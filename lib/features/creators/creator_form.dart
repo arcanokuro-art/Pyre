@@ -7,7 +7,67 @@ import 'creator_resources.dart';
 /// Formulario nativo basado en las claves y opciones de la referencia verificada.
 /// Las secciones con recursos y listas se integran mediante [sectionContent].
 // Las etiquetas traducidas conservan los valores originales al guardar.
+const _fieldLabelsEsMx = <String, String>{
+  'Underbust': 'Contorno bajo el busto',
+  'Backstory de la primera vez': 'Historia de la primera vez',
+  'Panties · Tipo / modelo': 'Pantaletas · Tipo / modelo',
+  'Panties · Estilo / acabado': 'Pantaletas · Estilo / acabado',
+  'Panties · Tipo de sujeción': 'Pantaletas · Tipo de sujeción',
+  'Panties · Color': 'Pantaletas · Color',
+  'Panty de bikini · Modelo / tipo': 'Pantaleta de bikini · Modelo / tipo',
+  'Panty de bikini · Estilo / acabado': 'Pantaleta de bikini · Estilo / acabado',
+  'Panty de bikini · Tipo de sujeción': 'Pantaleta de bikini · Tipo de sujeción',
+  'Panty de bikini · Color': 'Pantaleta de bikini · Color',
+};
 const _optionLabelsEsMx = <String, String>{
+  'Petite': 'Menuda',
+  'Slim': 'Delgada',
+  'Fit': 'Atlética',
+  'Curvy': 'Con curvas',
+  'Thick': 'De complexión robusta',
+  'Wispy': 'Fleco ligero',
+  'Bralette': 'Brasier tipo bralette',
+  'Bro Flow': 'Media melena peinada hacia atrás',
+  'Caesar': 'Corte César',
+  'Cage': 'Con tiras cruzadas',
+  'Cheeky': 'Cobertura parcial',
+  'Comb Over': 'Peinado de lado',
+  'Crotchless': 'Sin entrepierna',
+  'Curtains': 'Fleco de cortina',
+  'Demi-cup': 'Media copa',
+  'Dreadlocks': 'Rastas',
+  'Faux Hawk': 'Cresta suave',
+  'French Crop': 'Corte francés corto',
+  'G-string': 'Tanga de hilo',
+  'Ivy League': 'Corte universitario clásico',
+  'Lace': 'Encaje',
+  'Longline': 'De banda larga',
+  'Man Bun': 'Moño masculino',
+  'Messy': 'Despeinado',
+  'Mid Fade': 'Degradado medio',
+  'Mohawk': 'Cresta',
+  'Mullet': 'Corto al frente y largo atrás',
+  'Plunge': 'Escote profundo',
+  'Pompadour': 'Copete alto',
+  'Push-up': 'Con realce',
+  'Quarter-cup': 'Cuarto de copa',
+  'Quiff': 'Copete levantado',
+  'Shag': 'Corte en capas despeinadas',
+  'Sheer': 'Transparente',
+  'Skin Fade': 'Degradado al ras',
+  'Slick Back': 'Peinado hacia atrás',
+  'Strappy': 'Con tiras',
+  'Taper': 'Desvanecido gradual',
+  'Taper Fade': 'Degradado gradual',
+  'Triangle': 'Triangular',
+  'Two Block': 'Corte en dos bloques',
+  'Undercut': 'Corte rebajado',
+  'Underwire': 'Con varilla',
+  'Unlined': 'Sin relleno',
+  'V-string': 'Tanga en V',
+  'Dividido / Curtain': 'Dividido / fleco de cortina',
+  'Sin panties': 'Sin ropa interior',
+  'Panties': 'Pantaletas',
   'High-waisted': 'Cintura alta',
   'Tie-side': 'Lazos laterales',
   'High-leg': 'Corte alto en pierna',
@@ -30,7 +90,6 @@ const _optionLabelsEsMx = <String, String>{
   'Crew Cut': 'Corte militar corto',
   'Low Fade': 'Degradado bajo',
   'High Fade': 'Degradado alto',
-  'Side Part': 'Raya lateral',
   'Top Knot': 'Moño alto',
 };
 
@@ -139,7 +198,8 @@ class _CreatorFormState extends State<CreatorForm> {
 
   Widget _field(JsonMap field, CreatorSchema schema) {
     final path = field['key'] as String;
-    final label = field['label'] as String;
+    final rawLabel = field['label'] as String;
+    final label = _fieldLabelsEsMx[rawLabel] ?? rawLabel;
     final value = readPath(_data, path)?.toString() ?? '';
     if (field['type'] != 'select') {
       return Padding(
@@ -178,7 +238,7 @@ class _CreatorFormState extends State<CreatorForm> {
             decoration: InputDecoration(labelText: label),
             items: [
               for (final option in options)
-                DropdownMenuItem(value: option['value'], child: Text(_optionLabelsEsMx[option['label']] ?? option['label']!, overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: option['value'], child: Text(((field['reference'] == null ? _optionLabelsEsMx[option['label']] : null) ?? option['label']!), overflow: TextOverflow.ellipsis)),
             ],
             onChanged: field['disabled'] == true ? null : (v) {
               if (v == null) return;

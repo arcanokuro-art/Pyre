@@ -249,17 +249,17 @@ String? creatorModeLabel({
 }) {
   switch (mode) {
     case 'character':
-      return 'Build a character';
+      return 'Crear un personaje';
     case 'scenario':
-      return 'Build a Scenario';
+      return 'Crear un escenario';
     case 'persona':
-      if (editingPersonaId != null) return 'Edit persona';
-      return 'Build a persona';
+      if (editingPersonaId != null) return 'Editar perfil';
+      return 'Crear un perfil';
     case 'lorebook':
-      return 'Build a lorebook';
+      return 'Crear un libro de conocimientos';
     case 'edit':
-      if (editingPersonaId != null) return 'Edit persona';
-      return 'Edit card';
+      if (editingPersonaId != null) return 'Editar perfil';
+      return 'Editar tarjeta';
     default:
       return null; // null / unknown → no badge
   }

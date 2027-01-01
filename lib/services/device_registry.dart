@@ -120,7 +120,7 @@ class PairedDevice {
     }
     return PairedDevice(
       id: (j['id'] as String?) ?? '',
-      name: (j['name'] as String?) ?? 'Unknown device',
+      name: (j['name'] as String?) ?? 'Dispositivo desconocido',
       bearerHash: hash,
       pairedAt: (j['pairedAt'] as num?)?.toInt() ?? 0,
       lastSeen: (j['lastSeen'] as num?)?.toInt() ?? 0,
@@ -269,7 +269,7 @@ class DeviceRegistry {
     final rawBearer = _generateBearerToken();
     final device = PairedDevice(
       id: const Uuid().v4(),
-      name: deviceName.trim().isEmpty ? 'Unnamed device' : deviceName.trim(),
+      name: deviceName.trim().isEmpty ? 'Dispositivo sin nombre' : deviceName.trim(),
       bearerHash: _hashBearer(rawBearer),
       rawBearer: rawBearer,
       pairedAt: now,
@@ -357,7 +357,7 @@ class DeviceRegistry {
     final now = DateTime.now().millisecondsSinceEpoch;
     final device = PairedDevice(
       id: deviceId,
-      name: deviceName.trim().isEmpty ? 'Unnamed device' : deviceName.trim(),
+      name: deviceName.trim().isEmpty ? 'Dispositivo sin nombre' : deviceName.trim(),
       bearerHash: _hashBearer(rawBearer),
       rawBearer: rawBearer,
       pairedAt: now,

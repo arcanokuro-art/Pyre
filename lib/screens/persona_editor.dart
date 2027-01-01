@@ -116,7 +116,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
     final store = context.read<AppStore>();
     final name = _name.text.trim();
     if (name.isEmpty) {
-      setState(() => _nameError = 'Name is required');
+      setState(() => _nameError = 'El nombre es obligatorio');
       return;
     }
     Persona persona;
@@ -271,9 +271,9 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               selectedIds: _lorebookIds,
               onChanged: (next) => setState(() => _lorebookIds = next),
               sublabel:
-                  'These books inject in every chat where this persona is '
-                  'active — on top of the chat\'s own attachments and the '
-                  'character\'s books.',
+                  'Estos libros se incorporan a cada chat donde se usa este perfil. 
+                  'Se añaden a los libros del chat y a los del '
+                  'personaje.',
             ),
             const SizedBox(height: 4),
             // Wave CY.18.128: native gallery for personas (parity with

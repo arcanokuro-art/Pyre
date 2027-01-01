@@ -109,7 +109,7 @@ class _StorageScreenState extends State<StorageScreen> {
           ),
           _StatTile(
             icon: Icons.chat_bubble_outline,
-            label: 'Chats',
+            label: 'Conversaciones',
             value: store.chats.length.toString(),
           ),
           _StatTile(
@@ -315,8 +315,8 @@ class _StorageScreenState extends State<StorageScreen> {
       SnackBar(
         content: Text(
           bytes == 0
-              ? 'Error log is empty — no crashes recorded.'
-              : 'Copied $bytes B of error log to clipboard.',
+              ? 'El registro de errores está vacío. No hay fallos registrados.'
+              : 'Se copiaron $bytes B del registro de errores al portapapeles.',
         ),
         duration: const Duration(seconds: 3),
       ),
@@ -346,7 +346,7 @@ class _StorageScreenState extends State<StorageScreen> {
       }
       await Share.shareXFiles(
         [XFile(path)],
-        subject: 'Pyre error log',
+        subject: 'Registro de errores de Pyre',
       );
     } catch (e) {
       if (!mounted) return;
@@ -458,7 +458,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
       }
       await Share.shareXFiles(
         [for (final f in files) XFile(f.path)],
-        subject: 'Pyre LLM diagnostics log',
+        subject: 'Registro de diagnósticos de IA de Pyre',
       );
     } catch (e) {
       if (!mounted) return;
@@ -475,8 +475,8 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(bytes == 0
-            ? 'No LLM diagnostics logged yet.'
-            : 'Copied $bytes B of LLM diagnostics to clipboard.'),
+            ? 'Aún no hay diagnósticos de IA registrados.'
+            : 'Se copiaron $bytes B de diagnósticos de IA al portapapeles.'),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -684,25 +684,25 @@ class _LoadStatusBanner extends StatelessWidget {
         return (
           const Color(0xFFE9A35A),
           Icons.warning_amber_outlined,
-          'Loaded with warnings',
+          'Se cargó con advertencias',
         );
       case LoadStatus.recoveredFromBackup:
         return (
           const Color(0xFFE9A35A),
           Icons.history,
-          'Recovered from backup',
+          'Recuperado desde un respaldo',
         );
       case LoadStatus.salvagedPartial:
         return (
           const Color(0xFFE57373),
           Icons.health_and_safety_outlined,
-          'Partial salvage — some recent data may be lost',
+          'Recuperación parcial. Es posible que se pierdan algunos datos recientes',
         );
       case LoadStatus.failed:
         return (
           EmberColors.danger,
           Icons.error_outline,
-          'Load failed — raw file still on disk',
+          'No se pudo cargar. El archivo original sigue en el disco',
         );
       case LoadStatus.freshInstall:
         return (

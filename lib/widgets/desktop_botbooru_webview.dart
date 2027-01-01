@@ -418,13 +418,9 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
       if (!mounted) return;
       final String msg;
       if (exported > 0) {
-        msg = 'Exported $exported '
-            '${exported == 1 ? 'card' : 'cards'} → opened the folder. '
-            "Pick one in botbooru's upload dialog.";
+        msg = 'Se exportaron $exported tarjetas y se abrió la carpeta. Elige una en el cuadro de carga de botbooru.';
       } else if (skippedNoAvatar > 0) {
-        msg = 'No cards have an avatar yet — a card needs an image to '
-            'export. Set avatars in the editor, then try again. '
-            'Opened the (empty) folder anyway.';
+        msg = 'Las tarjetas necesitan un avatar para exportarse. Añade avatares en el editor e inténtalo de nuevo. Se abrió la carpeta vacía.';
       } else {
         msg = 'Aún no hay tarjetas guardadas para exportar. Se abrió la carpeta.';
       }

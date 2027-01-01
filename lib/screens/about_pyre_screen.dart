@@ -70,7 +70,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
         content: Text(
           _stabilityOn
               ? 'El modo de estabilidad se aplicará al reiniciar Pyre.'
-              : 'Stability mode off — restart Pyre to return to normal.',
+              : 'Modo de estabilidad desactivado. Reinicia Pyre para volver al modo normal.',
         ),
       ),
     );

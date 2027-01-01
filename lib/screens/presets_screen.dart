@@ -101,7 +101,7 @@ class PresetsScreen extends StatelessWidget {
       const SizedBox(height: 8),
       const _DefaultGenerationCard(),
       const SizedBox(height: 16),
-      const _SectionLabel('PRESETS'),
+      const _SectionLabel('PREAJUSTES'),
       const SizedBox(height: 8),
     ];
 
@@ -251,7 +251,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionLabel('DEFAULT GENERATION'),
+        const _SectionLabel('GENERACIÓN PREDETERMINADA'),
         Padding(
           padding: EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Text(
@@ -282,7 +282,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Preset "${preset.name}" overrides some of these values when active. Overridden sliders show the preset value as the effective one.',
+                      'El preajuste «${preset.name}» sustituye algunos valores cuando está activo. Los controles correspondientes muestran el valor efectivo del preajuste.',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -382,7 +382,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
 
 String _previewLine(Preset p) {
   final src = p.mainPrompt.trim();
-  if (src.isEmpty) return '(no system prompt)';
+  if (src.isEmpty) return 'Sin instrucción del sistema';
   final flat = src.replaceAll(RegExp(r'\s+'), ' ');
   if (p.source == 'sillytavern') return 'ST preset · $flat';
   return flat;
@@ -445,7 +445,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
   await showMenuSheet<void>(
     context,
     itemsBuilder: (sheet) => [
-          _menuSectionLabel('Use'),
+          _menuSectionLabel('Usar'),
           ListTile(
             leading: Icon(Icons.check_circle_outline,
                 color: EmberColors.primary),
@@ -670,7 +670,7 @@ class _PresetDetailsScreen extends StatelessWidget {
     if (samp.isEmpty) return const SizedBox.shrink();
     final lines =
         samp.entries.map((e) => '${e.key}: ${e.value}').join('\n');
-    return _section('Sampling overrides', lines);
+    return _section('Ajustes de muestreo', lines);
   }
 
   /// Read-only render of a modular preset's prompt blocks: one labelled row per
@@ -833,11 +833,11 @@ class _PresetDetailsScreen extends StatelessWidget {
           if (live.promptBlocks.isNotEmpty)
             _blocksSection(live)
           else
-            _section('Main prompt', live.mainPrompt),
-          _section('Post-history instructions',
+            _section('Instrucción principal', live.mainPrompt),
+          _section('Instrucciones posteriores al historial',
               live.postHistoryInstructions),
-          _section('Impersonate prompt', live.impersonationPrompt),
-          _section('Continue nudge', live.continueNudgePrompt),
+          _section('Instrucción para representar al usuario', live.impersonationPrompt),
+          _section('Instrucción para continuar', live.continueNudgePrompt),
           _samplingRowFor(context, live),
         ],
       ),
@@ -1016,7 +1016,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               if (isModular)
                 _PromptBlocksSection(blocks: blocks, setLocal: setLocal)
               else ...[
-                sectionHeader('Prompts'),
+                sectionHeader('Instrucciones'),
                 hint('Instrucción principal enviada ANTES del historial.'),
                 TextField(
                   controller: mainCtl,
@@ -1024,7 +1024,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   minLines: 4,
                   decoration: const InputDecoration(
                     hintText:
-                        'Supports {{char}}, {{user}}, {{description}}, {{personality}}, {{scenario}}, {{persona}}, {{mesExample}}, {{wiBefore}}.',
+                        'Admite {{char}}, {{user}}, {{description}}, {{personality}}, {{scenario}}, {{persona}}, {{mesExample}}, {{wiBefore}}.',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1035,7 +1035,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   maxLines: 5,
                   minLines: 2,
                   decoration: const InputDecoration(
-                    hintText: 'Optional. Same template tokens as Main.',
+                    hintText: 'Opcional. Usa las mismas variables que la instrucción principal.',
                   ),
                 ),
               ],
@@ -1060,14 +1060,14 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 minLines: 2,
                 decoration: const InputDecoration(
                   hintText:
-                      'Optional. Supports {{char}}, {{lastChatMessage}}.',
+                      'Opcional. Admite {{char}} y {{lastChatMessage}}.',
                 ),
               ),
               const SizedBox(height: 12),
               hint(
                   'Iniciar respuesta con · fuerza el inicio de cada respuesta con este texto.'
-                  'text. Great for locking format or cutting refusals '
-                  '(native on Anthropic; most local backends honor it too).'),
+                  ' texto. Útil para fijar el formato de la respuesta. '
+                  'Disponible en Anthropic y en la mayoría de los servidores locales.'),
               TextField(
                 controller: startCtl,
                 maxLines: 2,
@@ -1076,7 +1076,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   hintText: 'Opcional. Admite {{char}} y {{user}}, por ejemplo, "{{char}}:"',
                 ),
               ),
-              sectionHeader('Sampling overrides'),
+              sectionHeader('Ajustes de muestreo'),
               hint(
                   'Cada campo sustituye el valor global solo cuando tiene contenido.'),
               Row(children: [
@@ -1121,13 +1121,13 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               const SizedBox(height: 12),
               numField(repCtl,
                   label: 'Penalización de repetición', hint: '1.0–1.5 habitual'),
-              sectionHeader('Anti-repetition (DRY) & banned words'),
+              sectionHeader('Antirrepetición (DRY) y palabras prohibidas'),
               hint(
-                  'For local/self-hosted backends (llama.cpp, KoboldCpp, '
-                  'TabbyAPI, vLLM) and some OpenRouter routes — hosted '
-                  'providers that don\'t support these simply ignore them. '
+                  'Para motores locales o alojados por ti (llama.cpp, KoboldCpp, '
+                  'TabbyAPI, vLLM) y algunas rutas de OpenRouter. Los proveedores '
+                  'que no admiten estas opciones las ignoran. '
                   'DRY penaliza al modelo por repetir sus propias frases.'
-                  '(the "same sentence every message" fix).'),
+                  'Ayuda a evitar frases repetidas en cada mensaje.'),
               Row(children: [
                 Expanded(
                     child: numField(dryMultCtl,

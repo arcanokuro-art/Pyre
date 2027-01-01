@@ -9,49 +9,49 @@ void main() {
     test('character mode → "Build a character"', () {
       expect(
         creatorModeLabel(mode: 'character', editingPersonaId: null),
-        'Build a character',
+        'Crear un personaje',
       );
     });
 
     test('scenario mode → "Build a Scenario"', () {
       expect(
         creatorModeLabel(mode: 'scenario', editingPersonaId: null),
-        'Build a Scenario',
+        'Crear un escenario',
       );
     });
 
     test('persona mode + no editingPersonaId → "Build a persona"', () {
       expect(
         creatorModeLabel(mode: 'persona', editingPersonaId: null),
-        'Build a persona',
+        'Crear un perfil',
       );
     });
 
     test('lorebook mode → "Build a lorebook"', () {
       expect(
         creatorModeLabel(mode: 'lorebook', editingPersonaId: null),
-        'Build a lorebook',
+        'Crear un libro de conocimientos',
       );
     });
 
     test('persona mode + editingPersonaId set → "Edit persona"', () {
       expect(
         creatorModeLabel(mode: 'persona', editingPersonaId: 'persona-abc'),
-        'Edit persona',
+        'Editar perfil',
       );
     });
 
     test('edit mode + no editingPersonaId → "Edit card"', () {
       expect(
         creatorModeLabel(mode: 'edit', editingPersonaId: null),
-        'Edit card',
+        'Editar tarjeta',
       );
     });
 
     test('edit mode + editingPersonaId set → "Edit persona"', () {
       expect(
         creatorModeLabel(mode: 'edit', editingPersonaId: 'persona-xyz'),
-        'Edit persona',
+        'Editar perfil',
       );
     });
 

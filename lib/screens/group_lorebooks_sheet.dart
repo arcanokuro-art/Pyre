@@ -384,7 +384,7 @@ List<Widget> _buildMembers(BuildContext context, AppStore store, Chat chat) {
         fallback: c?.name ?? '?',
         radius: 18,
       ),
-      title: Text(c?.name ?? '(missing character)'),
+      title: Text(c?.name ?? 'Personaje ausente'),
       subtitle: c?.tagline != null && c!.tagline!.isNotEmpty
           ? Text(c.tagline!,
               maxLines: 1,

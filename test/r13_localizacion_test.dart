@@ -1,0 +1,134 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:pyre/features/creators/creator_form.dart';
+import 'package:pyre/features/creators/creator_schema.dart';
+import 'package:pyre/models/models.dart';
+import 'package:pyre/screens/api_connections_screen.dart';
+import 'package:pyre/screens/backup_restore_screen.dart';
+import 'package:pyre/screens/character_creator_screen.dart';
+import 'package:pyre/screens/characters_screen.dart';
+import 'package:pyre/screens/chat_settings_screen.dart';
+import 'package:pyre/screens/chats_screen.dart';
+import 'package:pyre/screens/long_term_memory_screen.dart';
+import 'package:pyre/screens/more_screen.dart';
+import 'package:pyre/screens/storage_screen.dart';
+import 'package:pyre/services/store_backend.dart';
+import 'package:pyre/state/app_store.dart';
+
+class _Storage implements StoreBackend {
+  @override
+  Future<Map<String, dynamic>?> load() async => null;
+  @override
+  Future<void> save(Map<String, dynamic> blob) async {}
+  @override
+  Future<void> clear() async {}
+}
+
+const _capture = bool.fromEnvironment('R13_CAPTURAS');
+
+Future<void> _captureScreen(WidgetTester tester, String name) async {
+  if (!_capture) return;
+  await tester.runAsync(() async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(const ValueKey('r13-capture')),
+    );
+    final image = await boundary.toImage(pixelRatio: 1);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    final directory = Directory('build/r13-capturas');
+    await directory.create(recursive: true);
+    await File('${directory.path}/$name.png')
+        .writeAsBytes(bytes!.buffer.asUint8List());
+  });
+}
+
+Widget _app(AppStore store, Widget screen, TargetPlatform platform) {
+  return ChangeNotifierProvider<AppStore>.value(
+    value: store,
+    child: RepaintBoundary(
+      key: const ValueKey('r13-capture'),
+      child: MaterialApp(
+        locale: const Locale('es', 'MX'),
+        supportedLocales: const [Locale('es', 'MX')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: ThemeData(platform: platform),
+        home: screen,
+      ),
+    ),
+  );
+}
+
+void main() {
+  for (final platform in [TargetPlatform.linux, TargetPlatform.android]) {
+    final size = platform == TargetPlatform.linux
+        ? const Size(1280, 800)
+        : const Size(360, 800);
+
+    void setSize(WidgetTester tester) {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+    }
+
+    testWidgets('Biblioteca y filtros ${platform.name}', (tester) async {
+      setSize(tester);
+      final store = AppStore(storage: _Storage());
+      store.addCharacter(Character(id: 'c1', name: 'Aria'));
+      await tester.pumpWidget(_app(store, const CharactersScreen(), platform));
+      await tester.pumpAndSettle();
+      expect(find.text('Personajes'), findsOneWidget);
+      expect(find.text('Buscar personaje'), findsOneWidget);
+      expect(find.text('Etiquetas'), findsOneWidget);
+      expect(Localizations.localeOf(tester.element(find.byType(CharactersScreen))),
+          const Locale('es', 'MX'));
+      await _captureScreen(tester, '${platform.name}-biblioteca');
+      await tester.ensureVisible(find.text('Etiquetas'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Etiquetas'));
+      await tester.pumpAndSettle();
+      await _captureScreen(tester, '${platform.name}-etiquetas');
+    });
+
+    for (final kind in CreatorKind.values) {
+      testWidgets('Creador ${kind.name} ${platform.name}', (tester) async {
+        setSize(tester);
+        final store = AppStore(storage: _Storage());
+        await tester.pumpWidget(_app(store, Scaffold(
+          body: CreatorForm(kind: kind, initial: const {}, onChanged: (_) {}),
+        ), platform));
+        await tester.pumpAndSettle();
+        expect(find.text('Nombre *'), findsOneWidget);
+        await _captureScreen(tester, '${platform.name}-${kind.name}');
+      });
+    }
+
+    final surfaces = <String, Widget>{
+      'conversaciones': const ChatsScreen(),
+      'mas': const MoreScreen(),
+      'ajustes-chat': const ChatSettingsScreen(),
+      'conexiones': const ApiConnectionsScreen(),
+      'memoria': const LongTermMemoryScreen(),
+      'respaldo': const BackupRestoreScreen(),
+      'almacenamiento': const StorageScreen(),
+      'creador-ia': const CharacterCreatorScreen(),
+    };
+    for (final entry in surfaces.entries) {
+      testWidgets('Pantalla ${entry.key} ${platform.name}', (tester) async {
+        setSize(tester);
+        final store = AppStore(storage: _Storage());
+        await tester.pumpWidget(_app(store, entry.value, platform));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.byType(Scaffold), findsWidgets);
+        await _captureScreen(tester, '${platform.name}-${entry.key}');
+      });
+    }
+  }
+}

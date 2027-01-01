@@ -120,12 +120,12 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       final token = uri.queryParameters['token'];
       final port = portStr == null ? null : int.tryParse(portStr);
       if (host == null || port == null || token == null) {
-        _snack('QR missing host/port/token.');
+        _snack('El código QR no incluye el equipo, el puerto o el token.');
         return;
       }
       await _runPair(host, port, token);
     } catch (e) {
-      _snack('Could not read QR: $e');
+      _snack('No se pudo leer el QR: $e');
     }
   }
 
@@ -140,7 +140,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     if (err != null) {
       _snack(err);
     } else {
-      _snack('Paired with $host:$port');
+      _snack('Vinculado con $host:$port');
     }
   }
 
@@ -217,17 +217,17 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
           const SizedBox(height: 20),
           Text(
             _headlessHub == true
-                ? 'How this works:\n'
-                    'This browser reads and writes the same characters, chats, '
-                    'personas, and lorebooks as the server you\'re connected to. '
-                    'The server (a self-host / Docker hub) is always on — set its '
-                    'AI provider in More → API Connections.'
-                : 'How this works:\n'
-                    'Pyre LAN sync lets your phone + browser tabs read and write '
-                    'the same characters, chats, personas, and lorebooks as your '
-                    'PC. Everything stays on your Wi-Fi — no cloud, no relay. The '
-                    'PC must have the server turned on (More → Network → Run Pyre '
-                    'LAN server) before you pair.',
+                ? 'Cómo funciona:\n'
+                    'Este navegador lee y modifica los mismos personajes, conversaciones, '
+                    'perfiles y libros de conocimientos del servidor conectado. '
+                    'El servidor propio o de Docker permanece activo. Configura su '
+                    'proveedor de IA en Más → Conexiones API.'
+                : 'Cómo funciona:\n'
+                    'La sincronización local de Pyre permite al teléfono y a las pestañas del navegador leer y modificar '
+                    'los mismos personajes, conversaciones, perfiles y libros que tu '
+                    'PC. Todo permanece en tu red Wi-Fi, sin nube ni intermediarios. '
+                    'Activa el servidor en la PC (Más → Red → Iniciar servidor '
+                    'local de Pyre) antes de vincular.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -325,16 +325,15 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     String text;
     final last = eng.lastSuccessAt;
     if (last != null) {
-      text = 'Last synced: ${relativeSyncTime(DateTime.now(), last)} '
+      text = 'Última sincronización: ${relativeSyncTime(DateTime.now(), last)} '
           '(${_clockLabel(last)})';
       // Only mention counts once we have a real tick to describe. "0 · 0" is a
       // perfectly normal steady state (nothing changed) and worth showing so
       // the user sees sync is alive even when idle.
-      text += '\nLast tick: pulled ${eng.lastPulledCount} · '
-          'pushed ${eng.lastPushedCount}';
+      text += '\nÚltima sincronización de datos · recibidos ${eng.lastPulledCount} · enviados ${eng.lastPushedCount}';
     } else if (eng.status == SyncStatus.offline ||
         eng.status == SyncStatus.warning) {
-      text = 'Not synced yet — ${eng.lastError ?? 'the PC is unreachable'}.';
+      text = 'Aún no se sincroniza — ${eng.lastError ?? 'no se puede conectar con la PC'}.';
     } else {
       text = 'Esperando la primera sincronización…';
     }
@@ -492,7 +491,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 final eng = SyncEngine.instance;
                 _snack(
                   eng.status == SyncStatus.success
-                      ? 'Providers & keys synced.'
+                      ? 'Proveedores y claves sincronizados.'
                       : (eng.lastError ??
                           'Se intentó sincronizar. Comprueba que la opción también esté activada en la PC.'),
                 );
@@ -784,15 +783,15 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
     final port = int.tryParse(_port.text.trim());
     final token = _token.text.trim();
     if (host.isEmpty) {
-      setState(() => _error = 'Host required (e.g. 192.168.0.45)');
+      setState(() => _error = 'Especifica el equipo (p. ej., 192.168.0.45)');
       return;
     }
     if (port == null || port < 1 || port > 65535) {
-      setState(() => _error = 'Port must be 1–65535');
+      setState(() => _error = 'El puerto debe estar entre 1 y 65535');
       return;
     }
     if (token.isEmpty) {
-      setState(() => _error = 'Token required');
+      setState(() => _error = 'El token es obligatorio');
       return;
     }
     Navigator.of(context).pop(_ManualEntryResult(host, port, token));
@@ -876,7 +875,7 @@ class _SyncCheckDialog extends StatelessWidget {
       case 'personas':
         return 'Perfiles';
       case 'chats':
-        return 'Chats';
+        return 'Conversaciones';
       case 'presets':
         return 'Preajustes';
       case 'lorebooks':
@@ -919,11 +918,11 @@ class _SyncCheckDialog extends StatelessWidget {
           children: [
             Text(
               allMatch
-                  ? 'This device and the PC hold the same library. Every '
-                      'collection has identical contents.'
-                  : 'Estas colecciones aún difieren entre dispositivos.'
-                      'A sync should reconcile them — force a sync, then check '
-                      'again.',
+                  ? 'Este dispositivo y la PC tienen la misma biblioteca. Cada '
+                      'colección tiene el mismo contenido.'
+                  : 'Estas colecciones aún difieren entre dispositivos. '
+                      'Sincroniza manualmente para intentar conciliarlas y vuelve a revisar.'
+                      ' ',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -973,7 +972,7 @@ class _SyncCheckDialog extends StatelessWidget {
             ),
           ),
           Text(
-            '${c.localCount} here · ${c.remoteCount} on PC',
+            '${c.localCount} aquí · ${c.remoteCount} en la PC',
             style: TextStyle(
               fontSize: 12,
               color: c.inSync ? EmberColors.textDim : EmberColors.textMid,

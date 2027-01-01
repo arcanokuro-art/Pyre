@@ -78,45 +78,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: [
                     _bulletRow(
                       Icons.vpn_key_outlined,
-                      'Bring your own key',
-                      'Pyre talks directly to the AI provider you choose. '
-                          'No middle-man server.',
+                      'Usa tu propia clave',
+                      'Pyre se conecta directamente con el proveedor de IA que elijas. '
+                          'No hay un servidor intermediario.',
                     ),
                     _bulletRow(
                       Icons.shield_outlined,
-                      'Your data stays on this device',
-                      'Characters, chats, API keys — all local. We don\'t '
-                          'have a backend that sees them.',
+                      'Tus datos permanecen en este dispositivo',
+                      'Personajes, conversaciones y claves API se guardan localmente. '
+                          'No tenemos un servidor que los reciba.',
                     ),
                     _bulletRow(
                       Icons.tune_outlined,
-                      'Built for roleplay',
-                      'SillyTavern card import, group chats, presets, '
-                          'lorebooks, branching variants.',
+                      'Diseñado para juegos de rol',
+                      'Importación de tarjetas de SillyTavern, conversaciones grupales, preajustes, '
+                          'libros de conocimientos y ramas de conversación.',
                     ),
                     _bulletRow(
                       Icons.explore_outlined,
-                      'Discover marketplace',
-                      'Browse botbooru.com inside the app and import '
-                          'characters in one tap.',
+                      'Explora tarjetas',
+                      'Explora botbooru.com desde la aplicación e importa '
+                          'personajes con un toque.',
                     ),
                     _bulletRow(
                       Icons.auto_awesome,
-                      'Power tools',
-                      'AI Character Creator for characters, scenarios & '
-                          'personas, branch-aware Checkpoints, Live '
-                          'Sheet state tracking, Script story-direction, and '
-                          'scene-aware dynamic backgrounds.',
+                      'Herramientas avanzadas',
+                      'Creador con IA para personajes, escenarios y '
+                          'perfiles, puntos de control por rama, seguimiento '
+                          'del estado con fichas dinámicas, guion narrativo y '
+                          'fondos dinámicos según la escena.',
                     ),
                     _bulletRow(
                       Icons.check_circle_outline,
-                      'Set up once, you\'re good',
-                      'Add an API provider in More → API Connections, '
-                          'grab a card (or build one), maybe make a persona '
-                          '— that\'s it. Pyre ships with best-practice '
-                          'prompts tuned for roleplay, so you don\'t need '
-                          'to fiddle with nerd settings to get a good '
-                          'experience out of the box.',
+                      'Configura una sola vez',
+                      'Añade un proveedor en Más → Conexiones API, elige o crea '
+                          'una tarjeta y, si quieres, crea un perfil propio. '
+                          'Pyre incluye instrucciones optimizadas para juegos de rol. '
+                          'Puedes empezar sin ajustar opciones técnicas.',
                     ),
                   ],
                 ),

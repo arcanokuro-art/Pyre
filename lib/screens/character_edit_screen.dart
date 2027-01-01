@@ -476,8 +476,8 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           isOverride
               ? 'Editar (solo este chat)'
               : isDraft
-                  ? 'New character'
-                  : 'Edit character',
+                  ? 'Nuevo personaje'
+                  : 'Editar personaje',
         ),
         actions: [
           // Wave BG: Drafts shortcut so the user can jump between
@@ -589,11 +589,11 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // and finally the Advanced collapsible. This way a user who
           // builds with the AI and then opens the manual editor sees
           // the same field flow they just lived through.
-          _sectionHeader('Identity'),
+          _sectionHeader('Identidad'),
           _LabeledField(label: 'Nombre', controller: name),
 
           // ---- Description & World ----
-          _sectionHeader('Description & World'),
+          _sectionHeader('Descripción y mundo'),
           _LabeledField(
               label: 'Descripción', controller: description, maxLines: 6),
           _LabeledField(label: 'Escenario', controller: scenario, maxLines: 4),
@@ -634,13 +634,13 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
             selectedIds: _lorebookIds,
             onChanged: (next) => setState(() => _lorebookIds = next),
             sublabel: isOverride
-                ? 'Adding a book here attaches it to THIS chat only. '
-                    'Removing one only turns it off for this chat — the '
-                    'character\'s own bindings (and other chats) are '
-                    'unaffected.'
-                : 'These books inject in every chat with this character — '
-                    'on top of any books attached per-chat. Use this for '
-                    'world / setting context that travels with the character.',
+                ? 'Añadir un libro aquí lo vincula solo a este chat. '
+                    'Quitar uno solo lo desactiva para este chat. '
+                    'Los vínculos del personaje y otros chats '
+                    'no cambian.'
+                : 'Estos libros se incorporan a cada chat con este personaje, '
+                    'además de los vinculados a cada chat. Úsalos para '
+                    'el contexto del mundo o escenario que acompaña al personaje.',
           ),
           const SizedBox(height: 4),
 

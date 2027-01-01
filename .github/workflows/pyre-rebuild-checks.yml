@@ -56,6 +56,12 @@ jobs:
         run: |
           flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test
+      - name: Capturas de localización en tamaños Linux y Android simulados
+        run: flutter test test/r13_localizacion_test.dart --dart-define=R13_CAPTURAS=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r13-capturas-widget
+          path: build/r13-capturas/*.png
       - name: Compilar Linux
         run: flutter build linux --release
       - name: Verificar biblioteca nativa
@@ -65,6 +71,7 @@ jobs:
       - name: Empaquetar Debian de pruebas
         run: |
           bash tool/empaquetar_linux.sh
+          sha256sum build/paquetes/*.deb
           dpkg-deb --info build/paquetes/*.deb
           dpkg-deb --extract build/paquetes/*.deb /tmp/pyre-deb
           test -s /tmp/pyre-deb/opt/pyre-dev/lib/libpyre_bridge.so

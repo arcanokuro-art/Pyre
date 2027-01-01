@@ -39,15 +39,15 @@ Future<CardImportChoice> confirmCardImport(
     preview.writeln('Personality:\n${c.personality}\n');
   }
   if (c.scenario.isNotEmpty) {
-    preview.writeln('Scenario:\n${c.scenario}\n');
+    preview.writeln('Escenario:\n${c.scenario}\n');
   }
   if (c.systemPrompt.isNotEmpty) {
     preview.writeln(
-        'System prompt (added to every reply):\n${c.systemPrompt}\n');
+        'Instrucción del sistema (se añade a cada respuesta):\n${c.systemPrompt}\n');
   }
   if (c.postHistoryInstructions.isNotEmpty) {
     preview.writeln(
-        'Post-history block:\n${c.postHistoryInstructions}\n');
+        'Bloque posterior al historial:\n${c.postHistoryInstructions}\n');
   }
   // Gallery box defaults to CHECKED when a gallery is available.
   var withGallery = galleryCount > 0;

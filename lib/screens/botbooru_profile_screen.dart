@@ -1087,12 +1087,12 @@ class _FeaturedCharacterCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     editMode
-                        ? 'Pin one of your characters as your '
-                            'featured spotlight. It\'s a pure curation '
-                            'choice — no functional impact, just a way '
-                            'to show off what you\'re proud of.'
-                        : 'No character pinned yet. Tap Edit to '
-                            'pick one to spotlight here.',
+                        ? 'Fija uno de tus personajes como destacado. '
+                            'Esta selección solo cambia la presentación de tu perfil. '
+                            'No afecta las funciones. '
+                            'Puedes mostrar el personaje que prefieras.'
+                        : 'Aún no hay personajes fijados. Pulsa Editar para '
+                            'elegir uno para mostrarlo aquí.',
                     style: TextStyle(
                       color: EmberColors.textDim,
                       fontSize: 12,

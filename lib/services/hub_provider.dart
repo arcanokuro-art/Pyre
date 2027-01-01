@@ -99,17 +99,17 @@ Future<HubProviderResult> fetchHubProvider() async {
     }
     if (resp.statusCode != 200) {
       return HubProviderResult(
-          supported: true, error: 'Server returned ${resp.statusCode}.');
+          supported: true, error: 'El servidor devolvió ${resp.statusCode}.');
     }
     final j = jsonDecode(resp.body);
     if (j is! Map) {
-      return const HubProviderResult(supported: true, error: 'Invalid reply.');
+      return const HubProviderResult(supported: true, error: 'Respuesta no válida.');
     }
     return HubProviderResult(
         supported: true,
         status: parseHubProviderStatus(j.cast<String, dynamic>()));
   } catch (e) {
-    return HubProviderResult(supported: true, error: 'Could not reach hub: $e');
+    return HubProviderResult(supported: true, error: 'No se pudo conectar con el servidor central: $e');
   }
 }
 
@@ -124,7 +124,7 @@ Future<HubProviderResult> setHubProvider({
   final uri = _adminUri();
   if (uri == null || !LanClient.instance.isPaired) {
     return const HubProviderResult(
-        supported: false, error: 'Not connected to a hub.');
+        supported: false, error: 'No hay conexión con el servidor central.');
   }
   try {
     final resp = await http
@@ -142,7 +142,7 @@ Future<HubProviderResult> setHubProvider({
       return const HubProviderResult(supported: false);
     }
     if (resp.statusCode != 200) {
-      String msg = 'Server returned ${resp.statusCode}.';
+      String msg = 'El servidor devolvió ${resp.statusCode}.';
       try {
         final j = jsonDecode(resp.body);
         if (j is Map && j['error'] is String) msg = j['error'] as String;
@@ -156,6 +156,6 @@ Future<HubProviderResult> setHubProvider({
             ? parseHubProviderStatus(j.cast<String, dynamic>())
             : null);
   } catch (e) {
-    return HubProviderResult(supported: true, error: 'Could not reach hub: $e');
+    return HubProviderResult(supported: true, error: 'No se pudo conectar con el servidor central: $e');
   }
 }

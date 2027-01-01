@@ -158,7 +158,7 @@ class GenerationKeepAlive {
           // notification shade is expanded. This is what makes promoting chat
           // streams to the foreground service tolerable UX.
           channelId: 'pyre_generation_quiet',
-          channelName: 'Background generation',
+          channelName: 'Generación en segundo plano',
           channelDescription:
               'Keeps Pyre alive while it finishes a response in the '
               'background. Silent and hidden from the status bar.',
@@ -289,7 +289,7 @@ class GenerationKeepAlive {
         serviceId: 4242, // unique per-app
         // Neutral copy — covers chat replies (light holders), not just
         // Creator cascades.
-        notificationTitle: 'Pyre is generating…',
+        notificationTitle: 'Pyre está generando…',
         notificationText:
             'Keeping the connection alive so the response finishes even '
             'if you switch apps.',

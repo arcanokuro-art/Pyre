@@ -306,8 +306,8 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
       bytes,
       filename,
       shareSubject: widget.ownerName.isEmpty
-          ? 'Image from Pyre'
-          : '${widget.ownerName} — image from Pyre',
+          ? 'Imagen de Pyre'
+          : '${widget.ownerName} · imagen de Pyre',
     );
   }
 

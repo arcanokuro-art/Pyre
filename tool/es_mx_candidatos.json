@@ -1,0 +1,1007 @@
+{
+  "977a73d0208d3ae3c6fa1996df1832dcc354cb5c56d8408f8ae002191bce3ce1": {
+    "archivo": "lib/features/creators/creator_repetitions.dart",
+    "linea": 33,
+    "texto": "{{user}}"
+  },
+  "4f7f9c2a40e9d0af968b710ed5b3f049b0617935a01a919f5d2a750bc5a1c1bb": {
+    "archivo": "lib/features/creators/creator_repetitions.dart",
+    "linea": 52,
+    "texto": "user"
+  },
+  "3202f4b9ed00f986ed15a20d717d5926876e1bf79032d30125c4a38889f2eab3": {
+    "archivo": "lib/main.dart",
+    "linea": 493,
+    "texto": "${character.name} world"
+  },
+  "2bfb4cf6f27f397eb0a98782bd3c184b7071c099f6dc39a2b64687d220fe2b5f": {
+    "archivo": "lib/main.dart",
+    "linea": 1186,
+    "texto": "show"
+  },
+  "5c52d472bc3d0ccb0c9a90ae286828540062632ebcd19bae798d3acda71b9374": {
+    "archivo": "lib/models/models.dart",
+    "linea": 223,
+    "texto": "Provider"
+  },
+  "f9ae4ca25747138e9e9e8d0547d04ea9a51504735b621de66c8580389dc021d3": {
+    "archivo": "lib/models/models.dart",
+    "linea": 598,
+    "texto": "You"
+  },
+  "897ea3c8d4029aff04aa4ffe06c3015d1d5ba19e144718beb6ecb07eb6a94b92": {
+    "archivo": "lib/models/models.dart",
+    "linea": 687,
+    "texto": "Untitled folder"
+  },
+  "346ff625becfa9901796e9149a33e055eeaa630797166953512fff2119c15eda": {
+    "archivo": "lib/models/models.dart",
+    "linea": 1387,
+    "texto": "system"
+  },
+  "c710fb0df7d7289809a54c6f41a56daabeda1cee463efce217ecb6c1302de773": {
+    "archivo": "lib/models/models.dart",
+    "linea": 2121,
+    "texto": "persona"
+  },
+  "f717bf41c808f097963c11ef3501f570dfc5598cb7407f25dc7a90a5740e9229": {
+    "archivo": "lib/models/models.dart",
+    "linea": 2125,
+    "texto": "none"
+  },
+  "19c7eb9d35679162389a36af0901774200e00b9f5a362decc1e34085fc9eb7fb": {
+    "archivo": "lib/models/models.dart",
+    "linea": 2127,
+    "texto": "character"
+  },
+  "54fab6a8a76b823d1a078a755b9e815d034ef677fabb2cf980ab97d3df7630d0": {
+    "archivo": "lib/models/models.dart",
+    "linea": 2611,
+    "texto": "first"
+  },
+  "9a3819cfb35e8e2c4410023ffae66a4d8d068e6d2166d15aec0915ee66542fb2": {
+    "archivo": "lib/models/models.dart",
+    "linea": 3107,
+    "texto": "characters"
+  },
+  "00f63f39acaa540f66a04fab2112d0d1ebcade2a6611fd5bc222da79987244a9": {
+    "archivo": "lib/models/models.dart",
+    "linea": 3335,
+    "texto": "user"
+  },
+  "b574f839f6d71b99149266ad36784b7937690baef78ba21f79cab3dad1858e6c": {
+    "archivo": "lib/models/models.dart",
+    "linea": 3504,
+    "texto": "Untitled"
+  },
+  "74474416bf216f5782da3005db5090e1369ac0d103ba8fedd88c1c658cc7568e": {
+    "archivo": "lib/screens/api_connections_screen.dart",
+    "linea": 193,
+    "texto": "CHAT"
+  },
+  "5ff1e964ac7fbc3d5277db2fc1e6e160e8e4d7e39708e634411e3651ca969df3": {
+    "archivo": "lib/screens/api_connections_screen.dart",
+    "linea": 303,
+    "texto": "edit"
+  },
+  "2d69ea2b8f11c0c15da3479133914a90ac414f7a18a9819b98cd23231bcc7677": {
+    "archivo": "lib/screens/api_connections_screen.dart",
+    "linea": 308,
+    "texto": "delete"
+  },
+  "0ffd3623e93defe1df64766e6d6df343ce4db817ae0c4703a95e24d2736301a1": {
+    "archivo": "lib/screens/botbooru_profile_screen.dart",
+    "linea": 852,
+    "texto": "chats"
+  },
+  "c939e186b26ff1d363bd5c490b7e7571d650910bae6203bb13a54fb1a68dd8c4": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 124,
+    "texto": "Reference card I attached (full chara_card_v2 metadata from "
+  },
+  "6a294b349272af2a309b433ef0f7f7da229686b56b27cdd608d74b6876317b90": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 146,
+    "texto": "Reference persona I attached (a {{user}}-side identity from "
+  },
+  "ee46c678f7bfee76cc31259456512f366599563d40cd1d5a8f2476656f3f4301": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 156,
+    "texto": "Reference lorebook I attached (world-info entries from "
+  },
+  "29730f0cff8cda5daadece7773b7a49360567779df37bdd82d102cbf71ad496e": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 810,
+    "texto": "persona"
+  },
+  "b9dd151ee76940ddb9c19d9654031b3a64794d9e58594f0ad3588efae09ea269": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 1258,
+    "texto": "user"
+  },
+  "bd7a77ea83495d5206b4ad872a9025b0179821554a0a698182c146f4f82cf546": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 2779,
+    "texto": "${p.name} (library persona)"
+  },
+  "be8fb7071120a14ef171a93ee1138987899dc559f3ff6828f9d789edef79ce18": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 2978,
+    "texto": "image"
+  },
+  "254d140f5dd03a1d3cc4b4107f127c1c21544700916944ee4e484c0cb97b4103": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 3125,
+    "texto": "${current ?? "
+  },
+  "9ec82d68be96d334220c68ac6c887cf2ab9a099d208734cdcb4cf81c09d555ed": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 5040,
+    "texto": "Chat"
+  },
+  "038761e44aa5801d6f3e085598aa24e8ed0e24ebfdf4f989238070a641331065": {
+    "archivo": "lib/screens/character_assistant_screen.dart",
+    "linea": 5773,
+    "texto": "delete"
+  },
+  "4f8d87d06cd843882f3e6f86fc63bf67b1d137aec5a1fdb9d2053c7127c41685": {
+    "archivo": "lib/screens/characters_screen.dart",
+    "linea": 770,
+    "texto": "images"
+  },
+  "9a3e5c2427b2434c2ed9f518440bb3bf7406e0eecf1d44f3f9f41659897ebccc": {
+    "archivo": "lib/screens/characters_screen.dart",
+    "linea": 911,
+    "texto": "persona"
+  },
+  "c89f5a760d4fd4c27ecda7057417666f126c6cc99eae9056d074755006e631f1": {
+    "archivo": "lib/screens/characters_screen.dart",
+    "linea": 1772,
+    "texto": "recent"
+  },
+  "eb1f0675bca2f0c80f2c56d4cd597a794719732057a20b376c844cead97d1b33": {
+    "archivo": "lib/screens/characters_screen.dart",
+    "linea": 2554,
+    "texto": "Chat"
+  },
+  "883150cfc311e82c61f1182aa3c0fba33b2ed31f3ddae60dc170869096e448b4": {
+    "archivo": "lib/screens/characters_screen.dart",
+    "linea": 3193,
+    "texto": "delete"
+  },
+  "ffff2abc37398e92567a90cbc85e754519d6770dcd2dde28776e1f6ee9897afc": {
+    "archivo": "lib/screens/chat_info_sheet.dart",
+    "linea": 135,
+    "texto": "~0 tokens"
+  },
+  "ea515cba2f0175c77cb1ccf52a4a21971ca167988990c945a4832c52d0b705b7": {
+    "archivo": "lib/screens/chat_picker_screens.dart",
+    "linea": 225,
+    "texto": "Chat"
+  },
+  "0625f85baaea13814a4cab0c492b0e99eaa1feb6b284825faac8edd11a42a93c": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 552,
+    "texto": "asset:assets/scene_bg/images/${chat!.sceneBgFile}"
+  },
+  "f7386a3f8d8130900abca2715a20e538956b17db6a30cbaae29ba8d495a3c9ed": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 1506,
+    "texto": "User"
+  },
+  "b1f55c1c80168e001fa2604b1d9badcb4718bcb3425f02c8ce9eed9370d1ed64": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 1538,
+    "texto": "chat"
+  },
+  "5dc5d36a89a30c602ae8be7c3f77b55285f6b1091aa196518032bb1dcf633ecd": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 2156,
+    "texto": "unknown"
+  },
+  "5cf19889625821e53d7f35b10a00063b32f3020da8f41ef286ef8d6f2044b5c1": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 3193,
+    "texto": "Character"
+  },
+  "69e9f4456ed9b1b8dfc3a4d1cc01af32c47252a757b7d9373ca7d34b64d32742": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 3203,
+    "texto": "${characterName}_chat"
+  },
+  "1acdabb1c73e55a11aa232b2693d9705faec26384de862fb83a5cf874a03181a": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 3475,
+    "texto": "the user"
+  },
+  "e2022bee93ce70a462f912880b7694f0348cc201023b329a97d1fa45bed70483": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 3507,
+    "texto": "(Continue the previous assistant message EXACTLY from where "
+  },
+  "4a953a82f90eb13ad8fad1e614fb06fcb3ff81d6a0419abc55854028dce2da61": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 4285,
+    "texto": "the character"
+  },
+  "88e33e4ae0942f41bf10d6fa49e35ca475cb7bc7c06e0c019c2e456e2262878f": {
+    "archivo": "lib/screens/chat_screen.dart",
+    "linea": 4953,
+    "texto": "Chat"
+  },
+  "9fa38415a0c7cc889b3fc583c985307476ff6078fec0d4564274de56b5f4375d": {
+    "archivo": "lib/screens/chats_screen.dart",
+    "linea": 219,
+    "texto": "Chat"
+  },
+  "1a11f4b2989a756fa0470f0ab9f8f9c262d77a8b31e961df79338e1f57946bd2": {
+    "archivo": "lib/screens/creator_presets_screen.dart",
+    "linea": 171,
+    "texto": "${p.name} (copy)"
+  },
+  "c3f63d5fa40f45123702dd89ecf21ed3826143c4528acba0b0ecfba1bf17c33e": {
+    "archivo": "lib/screens/desktop_shortcuts_screen.dart",
+    "linea": 113,
+    "texto": "Enter"
+  },
+  "39564fb7b2b68395a4c88c688dc25506d5145956ea95c6e9876ca05eea701422": {
+    "archivo": "lib/screens/lan_connect_screen.dart",
+    "linea": 830,
+    "texto": "Token"
+  },
+  "348b1bdf71e645b0e1f7bcb77bfeeb7b0c112482435cf71c6d17fe44e2d871cc": {
+    "archivo": "lib/screens/lorebooks_screen.dart",
+    "linea": 309,
+    "texto": "${l.name} (copy)"
+  },
+  "49c04e6ad34c58f3e70c8dde3042b6ec05cfcf03808b78ffa16a18690a42a92c": {
+    "archivo": "lib/screens/persona_editor.dart",
+    "linea": 52,
+    "texto": "You"
+  },
+  "ec492152a083a5d480ea9b9c361f1c6e3cfe4e3d1a47142a285e5579bd4b39a9": {
+    "archivo": "lib/screens/presets_screen.dart",
+    "linea": 495,
+    "texto": "${p.name} (copy)"
+  },
+  "1b667d934ca861f487932e593446de8a619f85098b7905b60cabc3f404fe6d94": {
+    "archivo": "lib/screens/presets_screen.dart",
+    "linea": 1355,
+    "texto": "system"
+  },
+  "057ab208536f5658c825dc1601a1a53a6c898103ae0c5edd764ef8cf95340660": {
+    "archivo": "lib/screens/presets_screen.dart",
+    "linea": 1520,
+    "texto": "after"
+  },
+  "98c6bbcfa07256eba37d96bdca5dbb83b790967f8aec22018008909666d9cd4e": {
+    "archivo": "lib/screens/presets_screen.dart",
+    "linea": 1521,
+    "texto": "before"
+  },
+  "23505864a88362213a3cd764efe0a9185092aa6484d6cb23dce376a353909a5f": {
+    "archivo": "lib/screens/presets_screen.dart",
+    "linea": 1567,
+    "texto": "user"
+  },
+  "3a7b91b463a87172806f22db6e7446d357d670d6f9879b1849036843908d31f3": {
+    "archivo": "lib/screens/regex_rules_screen.dart",
+    "linea": 170,
+    "texto": "edit"
+  },
+  "99b9552ea0750bb91ed47da2b0f86259907bfe983a414f6f5a8efc4206984b60": {
+    "archivo": "lib/screens/regex_rules_screen.dart",
+    "linea": 172,
+    "texto": "delete"
+  },
+  "5c000dab99163c10948bca20d987391783619c12bd1048ac91ca53918b7edc61": {
+    "archivo": "lib/screens/st_bulk_import_flow.dart",
+    "linea": 162,
+    "texto": "data:image/png;base64,${base64Encode(bytes)}"
+  },
+  "3023c81d5a0acb4caafeb34d98e59191ac6a1af6cbefcc43a232ccdcc9cdee65": {
+    "archivo": "lib/services/card_assist_prompts.dart",
+    "linea": 869,
+    "texto": "convert this to Pyre's labeled format"
+  },
+  "4ea651e3540a3c7419a2f481784657545b355d3986b3472b148d58335de52b54": {
+    "archivo": "lib/services/chat_api.dart",
+    "linea": 55,
+    "texto": "text"
+  },
+  "3fea5b674c0800b418f136eb7c179f27fdafc5acafab381fb86110e29ed9524c": {
+    "archivo": "lib/services/chat_api.dart",
+    "linea": 77,
+    "texto": "user"
+  },
+  "eadec44d6120eab402ee15c2773e551faa751b92a149c003243762d35d660e8f": {
+    "archivo": "lib/services/chat_api.dart",
+    "linea": 483,
+    "texto": "image"
+  },
+  "97a0d9a636d7c9c92f0ecaf8edf345c95841b0a8135c3080fd26ab5c44477f2b": {
+    "archivo": "lib/services/chat_api.dart",
+    "linea": 717,
+    "texto": "text/event-stream"
+  },
+  "5422d6a07d11af109b5b8e16f6516a60139a64354e820699c1478b50108d8e53": {
+    "archivo": "lib/services/chat_api.dart",
+    "linea": 1353,
+    "texto": "unknown"
+  },
+  "1d27d5c5a2b1aff92b315a85481bb55eaabbbefc2b2f7b15c1b865274330d57e": {
+    "archivo": "lib/services/chat_export.dart",
+    "linea": 65,
+    "texto": "System"
+  },
+  "0ef939c39afc0c6fc2fbb250d21020e056ff6a1da90c2ef346d7b0473e07011f": {
+    "archivo": "lib/services/chat_export.dart",
+    "linea": 109,
+    "texto": "chat"
+  },
+  "1d484191e1c42b81c2b7da6105e4b10e1678d6724adfd393a8c11e2926d8c1a1": {
+    "archivo": "lib/services/chat_fingerprint.dart",
+    "linea": 37,
+    "texto": "__empty__"
+  },
+  "54f679d53c4a06852519cede43e083d7eff2420d3a43be8b906cc7ab7816af6a": {
+    "archivo": "lib/services/chat_import.dart",
+    "linea": 195,
+    "texto": "The character '$name' isn't in your library — imported as a "
+  },
+  "38e8631c56a29d1251352f6cd9eef5707be8c7a73c644a5e8bc9bb6ee382524a": {
+    "archivo": "lib/services/chat_import.dart",
+    "linea": 197,
+    "texto": "This chat's character isn't in your library — imported as a "
+  },
+  "f57ba4a1202c83034ddccbeeb6f3d3f2a6c7aa56cabeffd3b5ba94e8ff620135": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 302,
+    "texto": "You"
+  },
+  "fc576769e14ba292488bee768d3208e805a3b671f35a73d109b45ab2da795994": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 422,
+    "texto": "the characters in the scene"
+  },
+  "153652d0a83ecdbdbfbb7f57db5f92cd31a7c04325745c4331322e2d81cb3d87": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 423,
+    "texto": "(Continue the group scene EXACTLY from where it stops. These are "
+  },
+  "1f4cf2f42c31abb4a13826fe9e7c48f4919c842201abbc52f236eec042e5973b": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 852,
+    "texto": "system"
+  },
+  "56f3291e55d4d37e4413127fb7d446e28b89cff131febd08f6313ca5a102bf07": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1018,
+    "texto": "character.systemPrompt (no marker in preset)"
+  },
+  "a9b0083d5b6086f3e0da67d3bdf959dfc5989646a17987822d0ad3ed1eed71a8": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1487,
+    "texto": "SECOND person (\"you…\", \"your…\") — addressing $personaName as \"you\""
+  },
+  "4645ba283e41655a9976eebca12da2a92772eddcdf7777eb573ad5ebc4776f22": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1489,
+    "texto": "THIRD person (\"$personaName…\", \"they…\") — $personaName referred to by name"
+  },
+  "290264052722305a430adb4477c27c006f2782ffef4f4ce7cf37e3a0d8822e6c": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1511,
+    "texto": "\\n\\nMatch $n\\'s dialogue cadence and voice from the "
+  },
+  "90fa61a9f4c959db97ca7a4eab10b327ab09bde1d1c221cb4cac9f716939e1ed": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1517,
+    "texto": "\\n\\nMatch each persona\\'s dialogue cadence and voice from the "
+  },
+  "26dba5203ce264be13e255ccfe622de03f7b92a9527d25134ace82dd2aaa7336": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1580,
+    "texto": "\\n\\nWrite it in ${guidePerspectivePhrase(perspective, who)}."
+  },
+  "99bb0f44590cdc86289f619f1195d8d6e988f5dda27bbb696243d143bbb8ad45": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1583,
+    "texto": "\\n\\nEXPAND this rough outline from $who into a full, "
+  },
+  "e19d1a536483a4cb28b1eea4662cdf35d4795b71bdb90dc273b1314e171b923d": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1615,
+    "texto": "\\n\\nThe user plays ALL of these as their own group: $who. This one "
+  },
+  "2c4c06fb263158ec2ff3a016739e93c51deebd9f851a7f1a6d0b9e47a6a0a9f0": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1627,
+    "texto": "*${personaRoster[0]} glances at the door, leaning forward.*\\n\\n"
+  },
+  "7dd9c46c2a8e9d0b634af564fb9d412bb8e104ef07545cf7d30da3c664b65936": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1642,
+    "texto": "- Keep it tight — about one action + one dialogue beat per member.\\n"
+  },
+  "9b1052071916987a5bde4469c7bb400324ba5870bdf27e860d55f60d9dc02365": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1643,
+    "texto": "- Keep it short — one to three of these blocks total.\\n"
+  },
+  "0d5337fd2db395e9b3e8c58cbe60e9430f9df1151928bf696a7ac06d07f2796c": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1644,
+    "texto": "[OOC: Drop out of narrator/character voice for ONE reply. "
+  },
+  "06082ffbca0feddfe288add308bf3ce39047e5ce629e30be9f13e7424233551d": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1977,
+    "texto": "user"
+  },
+  "7d026e91d724f55e0f5f483ba2e43158a88216046f2959ce444cb6cbd4781647": {
+    "archivo": "lib/services/chat_prompt_builder.dart",
+    "linea": 1998,
+    "texto": "Note from the user attaching this image:\\n\"$noteTrimmed\"\\n\\n"
+  },
+  "a1f3dc6dd3522b57048359e235cb41de7cf0fa65523a8de4ff8e9ee1886637a1": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 53,
+    "texto": "CRAFT (why these fields exist): a card is an instrument the "
+  },
+  "65a7e02a3208183ff6427fd813c4ffa896a65f7d3556352064cd6aef6bd1118a": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 64,
+    "texto": "CRAFT (why these fields exist): a persona tells the MODEL how "
+  },
+  "fbcd17c693c6c77e77a6516c265587406ad1ddfdc03708f9b1e674ddd52c0c43": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 72,
+    "texto": "CRAFT (why these fields exist): a scenario is an ENGINE for "
+  },
+  "a1d4e5ad3dec6fbe23ff67ffa10ea6fc5187d5e38013ad21d81248abcc97e493": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 122,
+    "texto": "LENGTH DISCIPLINE — $opener. Across all of its sheet "
+  },
+  "30f48b80b289fb35a005ba845a1eea9f92e1afafc7ce8837f7f290bd8399cea4": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 191,
+    "texto": "user"
+  },
+  "23b341a16467e5d0da6918e56b6496e4cf2b7def619435c236bdb300b6bc807a": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 411,
+    "texto": " Cover at least these sub-points (label = the sub-point, "
+  },
+  "79a704e14d7edf6ff6e09b5bd06e2e25fc61a828d831501785114648f258ee33": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 414,
+    "texto": "a JSON array of objects [{\"label\":\"…\",\"value\":\"…\"}, …], one "
+  },
+  "3e713046ec17e88803415ac4ac0371c7d2934049d39fd9bca21c61fbc81ee310": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 429,
+    "texto": " These are the USER\\'s own lines (this is the user\\'s persona): "
+  },
+  "8dcfe5e3ad98845a39f27ad52fcb5f054a047888fe6471d3a2de4f0e2f15c5e6": {
+    "archivo": "lib/services/creator_build_prompts.dart",
+    "linea": 445,
+    "texto": "a JSON array of alternate opening messages. Do NOT invent these. "
+  },
+  "529b6e796176d1a0808379a2af8d4c4d31dd6d1b28aaca64a682623f4c35dd69": {
+    "archivo": "lib/services/creator_cascade.dart",
+    "linea": 83,
+    "texto": "(copy)"
+  },
+  "13837590331ea4ee3d21abdfb6c39d001c61e8e7d71ad631e53bec3f712cf17a": {
+    "archivo": "lib/services/creator_cascade.dart",
+    "linea": 87,
+    "texto": "$trimmed (copy)"
+  },
+  "40ca5b3a27c30d567340f3a79633bc93bf4528af05b9046ef0aa18e0f2e6c706": {
+    "archivo": "lib/services/creator_render.dart",
+    "linea": 641,
+    "texto": "{{user}}: "
+  },
+  "37ed7668959c15c3b636464649b3b4d782a826127a6d245aa3a7ff64abedbe29": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 186,
+    "texto": "Concrete years; height + weight in cm/kg or ft/lbs."
+  },
+  "f8393f1873c9efa3895eeb2e1e89ce89b229e19adc87645f8b89f275cb9001e4": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 192,
+    "texto": "Species / heritage — more than just \"human\"."
+  },
+  "402db03cf2e21a4e83f0fa38686b02699f0e15ce0ab2a793998db6fa9c2dde19": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 220,
+    "texto": "The default outfit, layer by layer."
+  },
+  "a6f13b2d0a91d4ae49b47beec8a36add799595a61bc714418b388ef00f08e612": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 231,
+    "texto": "Anatomically explicit, frank, factual (or n/a if SFW)."
+  },
+  "d42f0fa7d8cbfeca1c1e976b6c6445c7a2e9ea503e0793071a020aef1b995013": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 243,
+    "texto": "A JSON array of 5-7 sharp single-descriptor strings, one "
+  },
+  "3f48190bb4c347f513a4cd4a6e6f87d9ad0f93493631c30a8caff9d0a2a34970": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 291,
+    "texto": "An object with two sub-labelled entries — \"Strengths\" and "
+  },
+  "993311e0d7677cf006a99614891a0637deea48b458ab1c87b41e1966cf9411da": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 297,
+    "texto": "An object with two sub-labelled entries — \"Likes\" and "
+  },
+  "34637b721cc615500813a19756d97b5ea862f06d359d972ecfb97186f62656ba": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 329,
+    "texto": "An object of sub-labelled entries — one per ritual or habit: "
+  },
+  "2a8c944b315320340765e6f2f2b2b2733ca3e71d7560841f6e9ccc87ad4424cd": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 351,
+    "texto": "An object of sub-labelled entries — one per kink: a short "
+  },
+  "e06d216377e7fd51d94b4b163f9254fb255e7e4816e19674bba819c423cf046a": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 358,
+    "texto": "A JSON array of short strings — one power / skill each (or a "
+  },
+  "a3aa5a0a88eb68efd1b2f85f786844e9848a225d41c50966238c7bcf5b0b7aa4": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 370,
+    "texto": "An object of sub-labelled entries — one per item: a short "
+  },
+  "2bc6b31044d1951028e9f163883b15eb1624af64c9882d915e8da096d1a9fd6e": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 384,
+    "texto": "An object of sub-labelled entries — one per vulnerability: a "
+  },
+  "a900665e35096e0194d4a73a1c3dac926aad4d833687868e63e06f4a2220e888": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 390,
+    "texto": "An object of sub-labelled entries — one per mode: a short name "
+  },
+  "9c055f920444f6c3d85e973a66a79da9a0f1c24a8d8189ec9e3c755b76cb84fc": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 420,
+    "texto": "What They Want From the Future"
+  },
+  "1ab94e0ea91cfdc1d29cf48341f517344b8b51d56d81cc7aaec426e283e30507": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 444,
+    "texto": "First Message"
+  },
+  "606d479cba96d56e0d010435ed967cdddcadac6665ea3c7fde871089d49f0062": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 447,
+    "texto": "The opening message, in-character, action-interlaced."
+  },
+  "6268bf5c1619c303474e506791482fede02837b3e6d9211f8c4df03c32e14f94": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 480,
+    "texto": "tags"
+  },
+  "9dc86742af7e52da0d7f19596abc50583ec6d87ac6ac99a6938cec696a818170": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 481,
+    "texto": "Tags"
+  },
+  "9f61c598b1d44913793624f8244ec6e566bc3fd18e389065715f86f19f74adab": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 489,
+    "texto": "Notes to the human reader (out-of-world)."
+  },
+  "cb6a459da44eda8c5b0140a41c2998e02d045b7ef2262ed70fb48b964735cbfa": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 504,
+    "texto": "name"
+  },
+  "1572bb0f654ad92811090e93479cb9155e57de078cbfcab0fe940d366d94cc25": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 505,
+    "texto": "Name"
+  },
+  "856def9260f91a608a553d8704cbf4e3f1458de40a9cdc09a1d18cd5cd441bc8": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 519,
+    "texto": "Who the narrator is + the never-act-for-{{user}} rule."
+  },
+  "aaa1c77530619c4c30572ee14cd43a6c5d63a2406104219feee1a36969f52e4e": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 522,
+    "texto": "Reading the Persona"
+  },
+  "ed688b6fae928f8882cd905fe567ea5197e0ef28995a9e14ca6926ecde103f84": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 525,
+    "texto": "How {{user}}\\'s persona changes the world\\'s reaction."
+  },
+  "ff51e1fd103ea5e8d7fae1b1db35a966cf660b3b5e09c3282e1b69aeef12941e": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 531,
+    "texto": "The opening situation — already in motion."
+  },
+  "6f3ba5b1a4c694e37fe36b53ca038a0afb0614f089ff928a165f8a622560334e": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 539,
+    "texto": "world"
+  },
+  "3041147de2e63f384aa6310f9e0c7342ddbe009acd94b1c8f311dde412ed04a6": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 540,
+    "texto": "World"
+  },
+  "f40a631d800e129d8346c993ad0326b03a8321554d619954dbfb6a60f47c3728": {
+    "archivo": "lib/services/creator_schema.dart",
+    "linea": 543,
+    "texto": "The setting, factions, rules, places."
+  },
+  "5b06898900e023da157948689f21b62bbcad63d0cdbabfdef9de01b0b7d41810": {
+    "archivo": "lib/services/error_log.dart",
+    "linea": 150,
+    "texto": "failed to read log: $e"
+  },
+  "6845aa84634bce8a1173ae4118aa06a776e62a7095f3e09b219ebfbe93125fb1": {
+    "archivo": "lib/services/example_seed.dart",
+    "linea": 282,
+    "texto": "data:image/png;base64,${base64Encode(bytes)}"
+  },
+  "ed8c34ec35cda2a6d6d1f255adef91484a851fa2a34c37335ef864e4487dddfb": {
+    "archivo": "lib/services/female_char_dynamics.dart",
+    "linea": 243,
+    "texto": "{{user}}"
+  },
+  "8f549033fdf7995f0136001e0b0a3fa39c3f29610ce8c35aed04e0a08d74e5ba": {
+    "archivo": "lib/services/hub_provider.dart",
+    "linea": 41,
+    "texto": "none"
+  },
+  "9a93c321bab6c4cd2d6eb73f7270cb51c616f73e726836c7f8fe6a55226eab1d": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 26,
+    "texto": "data:image/png;base64,${base64Encode(bytes)}"
+  },
+  "f344815d9d4934053d594ad12d89f40092868e059203e14d4c0bbf6e2f908f01": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 33,
+    "texto": "data:image/jpeg;base64,${base64Encode(bytes)}"
+  },
+  "33fd5f67c5ef359dc7885fb9540da6916933d8ecb39ba09032aa8d3f4621a53a": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 45,
+    "texto": "data:image/webp;base64,${base64Encode(bytes)}"
+  },
+  "d24528b4f6c465093aac99ae943428ddc0c5f0d9e1f91e927d94055920625974": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 53,
+    "texto": "data:image/gif;base64,${base64Encode(bytes)}"
+  },
+  "55dbe258b8c23369d48febd8bef85efcf9cf0c0b74b7d537b4fa52ce74c8e1d4": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 60,
+    "texto": "data:image/bmp;base64,${base64Encode(bytes)}"
+  },
+  "c504a638c2ef851761c92c5b706dfeb6257071f90ca981e61c792799976bd4bf": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 72,
+    "texto": "data:image/avif;base64,${base64Encode(bytes)}"
+  },
+  "d298f42da5fc7d97e1a563e219301d8914bbfa66b1e3719a8de14b6a6edd7789": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 79,
+    "texto": "data:image/heic;base64,${base64Encode(bytes)}"
+  },
+  "1422da3e46d48368d771ac24e5d68d0d80cbb0bb241afdba3389e8d119c21460": {
+    "archivo": "lib/services/image_describe.dart",
+    "linea": 110,
+    "texto": "Note from the user attaching this image:\\n\"$noteTrimmed\"\\n\\n"
+  },
+  "ee4c81be436fde308e2818742c67981521adf4da0ebcf4da0a70c16141705041": {
+    "archivo": "lib/services/live_sheet.dart",
+    "linea": 417,
+    "texto": "[${e.name}] (you)"
+  },
+  "a9f67659e5bc85f9179061afbd04bc8a499a5cc5ed9cd3d20fca36d730c68efb": {
+    "archivo": "lib/services/live_sheet.dart",
+    "linea": 860,
+    "texto": "You"
+  },
+  "6be9f5868eacea6cbef49dd63b542fd7c65583dd72936c8c4ec8f58801ed3e52": {
+    "archivo": "lib/services/llm_debug_log.dart",
+    "linea": 361,
+    "texto": "failed to read llm log: $e"
+  },
+  "8abc0b49ed4cbb41958c5f9a9880e3f6d6cbd1dea94b5ab0e9470dc496b54ba1": {
+    "archivo": "lib/services/lorebook_architect_prompts.dart",
+    "linea": 24,
+    "texto": "Would the user, character, narrator, or model likely write this exact phrase in chat when this lore should become relevant?"
+  },
+  "fe44cc3fee16586c8900e49107bee1ef8f0ebf43aa345ef01f531053e6a7b927": {
+    "archivo": "lib/services/lorebook_import.dart",
+    "linea": 500,
+    "texto": "${character.name} world"
+  },
+  "ecb0841140f3a2d0abb80d2c2741ba0f40bbdd703fe1c0c97ab1eedc8399b452": {
+    "archivo": "lib/services/male_char_dynamics.dart",
+    "linea": 242,
+    "texto": "{{user}}"
+  },
+  "5fe9c2e00643fcc5825bb5cdfbac9670e319a6d9cad83ea0197985d2490c39c0": {
+    "archivo": "lib/services/png_parser.dart",
+    "linea": 53,
+    "texto": "data:image/png;base64,${base64Encode(imageBytes!)}"
+  },
+  "94bd2dd0d8c09f86dacfa1d1e7e1e24b5d0eebf3c98c4a14e13db43307b47bfd": {
+    "archivo": "lib/services/preset_assembly.dart",
+    "linea": 117,
+    "texto": "system"
+  },
+  "78bb2ea842e00fbea6956dd01b42381dce9057112e027fc54023c93ad08c8810": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 453,
+    "texto": "{\"error\":\"request body too large\"}"
+  },
+  "e4be21765f3e27be8723f00a60e973e59b248c5d9fe2ca21c9aa366d672f7bde": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 465,
+    "texto": "{\"error\":\"invalid body\"}"
+  },
+  "cfbea42374a1448a382b5f11d48fa273180a238069a7e8db940ad65a5e521595": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 474,
+    "texto": "{\"error\":\"missing pairingToken\"}"
+  },
+  "dd5e159688056950afd2e399e7bee62f9f15b8b134bfc1c8a37fda517da5e7f7": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 480,
+    "texto": "{\"error\":\"pairing token invalid or expired\"}"
+  },
+  "8c124adebe0927d87b69a03295eb58f16cc91f1c50adc06a5ab0554276280166": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 497,
+    "texto": "{\"error\":\"server error\"}"
+  },
+  "73f1b82f7c9770ac3848c4da229602b50259751f410e740bf3e55575dde4b193": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 561,
+    "texto": "unknown"
+  },
+  "70ef79b0ad4840c5c08523ac5c7cdb25dd2c647ae1da6b30f79bfcd0a19f9f35": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 609,
+    "texto": "{\"error\":\"missing requestId query parameter\"}"
+  },
+  "b3915aa72d80dd7914cf9d817ebdb8064364155b1e7d30e53da1e6a6e7204db0": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 889,
+    "texto": "{\"error\":\"missing updates\"}"
+  },
+  "a3169f4ea9f047332b3765d96725af8c5738ddbf3c3de5ccdc8cb683466b612a": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 941,
+    "texto": "retry: ${_outcomeCode(outcome)}"
+  },
+  "8453899dfb0e151de971c62195fd3db2a8e4458739172b036832a54e7421a67f": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 942,
+    "texto": "server has newer mtime"
+  },
+  "7518bfc29e85e417d60508c9edff1e5e8c6deec57fa3c3efe8a7aab2d7fec7d2": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1023,
+    "texto": "settings"
+  },
+  "d258d8b8369630a51d2151fc2940f6b33ef97e2a0a497c6d4758e9ca3c3a80ee": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1186,
+    "texto": "{\"error\":\"persist failed\"}"
+  },
+  "44aa0e4b2f386c96d494c5c856f9150360be415c0ca5c78688cecb503b1ea787": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1217,
+    "texto": "{\"error\":\"invalid hash\"}"
+  },
+  "fa8eda23d4260b2a42a118c9a9559d73bb2fdd824c02bec36954eda336da9d5c": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1250,
+    "texto": "{\"error\":\"attachment too large\"}"
+  },
+  "6850f958d91d340d8e5abdbbb74a6364c74770ef8e5df5c48bf16ec0a7f37a04": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1260,
+    "texto": "{\"error\":\"empty body\"}"
+  },
+  "6482f3caabd8bfbad114f6c190fa35b83d5e5698d102f2eb052fd94999d5ea37": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1269,
+    "texto": "{\"error\":\"store failed\"}"
+  },
+  "2d2ce13fd288e81a11a9f7ba13b5bfb0ee3c4cc082d5f87fb89d44b7e7fba982": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1416,
+    "texto": "{\"error\":\"invalid JSON body\"}"
+  },
+  "7f172105f554d8e14d2f39e4e7dbce5751b9109755907b732648034f9dbdf9f2": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1432,
+    "texto": "{\"error\":\"no provider configured on server\"}"
+  },
+  "9746d83bf8e80670eaeb04cffa355f8858a625666d5efd6cc84f6b13c91bbfa0": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1439,
+    "texto": "{\"error\":\"provider not permitted — "
+  },
+  "a0b1ef7c4404af507edb1de8b999fec0570e05a2de1c9abc65f677cfcca492ce": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1445,
+    "texto": "{\"error\":\"messages must be a list\"}"
+  },
+  "4894d7c1d8efc747bc1f3236efe16c2c638efa52e1122a7c72a9f6cba2361df0": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 1517,
+    "texto": "text/event-stream"
+  },
+  "aae2062363b2d3b96dc44f5cb60e03c4c6c29099b01c9fdfc5489e280e146496": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2185,
+    "texto": "character"
+  },
+  "69dacd10172af24b7f97751d2eca7e9ec862bab81695b6927415fe3d4c8a3b15": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2187,
+    "texto": "persona"
+  },
+  "6f54d56e7e74279c3a9ade12025c9db9792e300882067cce33ed7e5ef30f6d8d": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2189,
+    "texto": "chat"
+  },
+  "d5a236f1089f68d66e0beb4142443c1c93b7fcc777a09cd22c9490d558516ed2": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2199,
+    "texto": "provider"
+  },
+  "c5f3fd0e6bd0cc2d64e15b19f2cdadf84dfb2ba8e26d9c9a4dc9df179893ba45": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2202,
+    "texto": "folder"
+  },
+  "4ee9240eadddaf5195e984cef88847058a4090c651e2948f90607e1e52d2326b": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2406,
+    "texto": "{\"error\":\"missing bearer\"}"
+  },
+  "27d27d1a9ef84d05d279018427186faf8b9062b5a8e6db21527d16298d856428": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2410,
+    "texto": "{\"error\":\"empty bearer\"}"
+  },
+  "ea0a6be6d5c959050408e513e1eb3fc4ebcd93ed5837b7a101afda126109ffcc": {
+    "archivo": "lib/services/pyre_server.dart",
+    "linea": 2414,
+    "texto": "{\"error\":\"unknown bearer\"}"
+  },
+  "19b02f21e9f5e32b445ebdc1e27e5a9fdf5a3580e5340ee7b79df736cf5680de": {
+    "archivo": "lib/services/regex_rules.dart",
+    "linea": 175,
+    "texto": "Rule"
+  },
+  "fc4c717e5867d1c704009d6b0b03704a131edce3d68ee6c0e62de7bdceb26730": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 249,
+    "texto": "unknown"
+  },
+  "6071248a54b31d43ef87104279a92fbbd9e680ba820bf8e66fdfa1ed87a4691c": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 535,
+    "texto": "I just— I don't know what to say to him,"
+  },
+  "6f126c4f5bbbd1ec749d4c57ba06a672b8b1d2459a1b1f391c1b6a0b883f2250": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 537,
+    "texto": "none"
+  },
+  "84e7d12cdbe71c5de6f0790157c0d3edb06451b10713c401841797539599aaa8": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 540,
+    "texto": "You really think the Guildmaster will agree?"
+  },
+  "26ac4348d95ea53ff40f10ac788004c4ba0b2e34e61b9577713ba02455cc917e": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 624,
+    "texto": "none yet ($set world)"
+  },
+  "c508614cdf9159d33ea093c95dec6812e7be44af97c53a1c23be4690cef2122e": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 626,
+    "texto": "$loc ($set world)"
+  },
+  "d0dbf4085fd7a6fd5b1fbaf11fa7a81bb9be3ecb6820d8dd9e8bd34219472adb": {
+    "archivo": "lib/services/scene_background.dart",
+    "linea": 656,
+    "texto": "scene"
+  },
+  "b4e6546fb92c616170a81509ba65de0bb4d80ccb5053bf2fe241a2eed81b70aa": {
+    "archivo": "lib/services/st_bulk_import.dart",
+    "linea": 208,
+    "texto": "rules"
+  },
+  "b41be5a03fa8d5337fb079cc21f5b7e3f9baa67e78c190d85df03eae518e7874": {
+    "archivo": "lib/services/st_preset_import.dart",
+    "linea": 112,
+    "texto": "{{description}}"
+  },
+  "5e0ae4544dfc7d420e0204ff8375d5be854e4d234ca5e1a914d142f61e21d54e": {
+    "archivo": "lib/services/st_preset_import.dart",
+    "linea": 205,
+    "texto": "system"
+  },
+  "157d410e9b0acaab152574ef4f500219b3a40643d840fb976e57a2c0ab503d04": {
+    "archivo": "lib/services/storage.dart",
+    "linea": 115,
+    "texto": "No state file on disk — fresh install path."
+  },
+  "6cd7bebc849164df372857ce9b893998d6ffdcf12f0295974feed0ce45da80ac": {
+    "archivo": "lib/services/sync_conflict.dart",
+    "linea": 72,
+    "texto": "This device"
+  },
+  "0316252b0ebaf13426950180e9bc69ea35f12f19ee936238020022a24746038f": {
+    "archivo": "lib/services/sync_engine.dart",
+    "linea": 1637,
+    "texto": "Chat"
+  },
+  "5fd8957bcd4818ec02222b387b3f97b26fa60a4ed84ef493ddaf342ecedb6e8b": {
+    "archivo": "lib/services/token_estimate.dart",
+    "linea": 29,
+    "texto": "~$n tokens"
+  },
+  "00b53de40b1ebfca8ac33f9f9d4ed267b9168a9dad97f50138b902948e2a53b9": {
+    "archivo": "lib/state/app_store.dart",
+    "linea": 902,
+    "texto": "recent"
+  },
+  "b3918d9ca06bf290dc425ab6c79a46ae01df009cc00c5d82d56fbb16e3ee8e5e": {
+    "archivo": "lib/widgets/botbooru_web_frame_web.dart",
+    "linea": 85,
+    "texto": "none"
+  },
+  "7835582e16ea1a918fe1b36ce0d2a39da9dc80cc4450c8101fc980b02276fc69": {
+    "archivo": "lib/widgets/card_import_confirm.dart",
+    "linea": 105,
+    "texto": "images"
+  },
+  "22223e7e141a53352022af5fae9ce579c4f96521b3cc811d05847e844b005877": {
+    "archivo": "lib/widgets/command_palette.dart",
+    "linea": 81,
+    "texto": "Enter"
+  },
+  "c5023c79e366c66b0fbd1ae243cd22f1f7a4f2786691ab90d697c2065f47d636": {
+    "archivo": "lib/widgets/gallery_editor_section.dart",
+    "linea": 64,
+    "texto": "image/$ext"
+  },
+  "7708132ceaf08f818013107907337052f83a41c892324ee7787c0dc79a783273": {
+    "archivo": "lib/widgets/gallery_strip.dart",
+    "linea": 299,
+    "texto": "image"
+  },
+  "c2a2a551e409e67b7c58770c584cb799cd9deb6ae24eb83621e4509a9bb51f1b": {
+    "archivo": "lib/widgets/sync_conflict_dialog.dart",
+    "linea": 23,
+    "texto": "Chat"
+  },
+  "5260319e36126b1da141673c6aa1cdfcbe99714ad3761583630fec85d68d7be4": {
+    "archivo": "rust/crates/pyre_api/src/lib.rs",
+    "linea": 385,
+    "texto": "HTTP/1.1 200 OK\\r\\nContent-Type: text/event-stream\\r\\nContent-Length: {}\\r\\nConnection: close\\r\\n\\r\\n"
+  }
+}

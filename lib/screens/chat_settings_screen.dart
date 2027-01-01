@@ -99,7 +99,7 @@ class ChatSettingsScreen extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('One-shot tools'),
+          _sectionLabel('Herramientas puntuales'),
           _HubCard(rows: [
             _HubRow(
               icon: Icons.explore_outlined,

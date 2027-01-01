@@ -120,22 +120,22 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
               title: const Text('Los chats nuevos empiezan con la ficha dinámica activada'),
               subtitle: const Text(
                   'Si se desactiva, los chats nuevos no registrarán el estado automáticamente.'
-                  'disabled. Existing chats and the per-chat toggle are '
-                  'unaffected; manual "Update state now" always works.'),
+                  'desactivado. Los chats existentes y su ajuste individual '
+                  'no cambian. «Actualizar estado ahora» siempre funciona.'),
             ),
           ),
           // ── Auto-update cadence ───────────────────────────────────────
           SliderCard(
             label: 'Actualizar automáticamente cada',
             subtitle: _autoEvery <= 0
-                ? 'Auto-update disabled — use "Update state now" manually.'
-                : 'Pyre updates the sheet every $_autoEvery character turns. '
-                    '0 disables auto-update.',
+                ? 'Actualización automática desactivada. Usa «Actualizar estado ahora» manualmente.'
+                : 'Pyre actualiza la ficha cada $_autoEvery turnos de personaje. '
+                    '0 desactiva la actualización automática.',
             value: _autoEvery.toDouble(),
             min: 0,
             max: 30,
             divisions: 30,
-            display: _autoEvery <= 0 ? 'off' : '$_autoEvery turns',
+            display: _autoEvery <= 0 ? 'desactivado' : '$_autoEvery turnos',
             onChanged: (v) {
               setState(() => _autoEvery = v.round());
             },

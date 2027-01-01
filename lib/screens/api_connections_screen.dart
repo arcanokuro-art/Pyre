@@ -487,7 +487,7 @@ class _AdvancedFallbackTile extends StatelessWidget {
               store.uiPrefs.backgroundGeneration
                   ? 'Activado: las respuestas siguen generándose si cambias de aplicación.'
                       '(silent notification while active).'
-                  : 'Off — switching apps mid-reply may drop the connection.',
+                  : 'Desactivado · cambiar de aplicación durante la respuesta puede interrumpir la conexión.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 12, height: 1.4),
             ),
@@ -777,7 +777,7 @@ Future<void> _testConnection(
           ? 'La clave fue rechazada. Comprueba que la copiaste completa.'
           : (resp.statusCode == 404)
               ? 'No hubo respuesta en esta URL. Revisa la URL base.'
-              : 'The provider returned an error.';
+              : 'El proveedor devolvió un error.';
       messenger.showSnackBar(SnackBar(
           content: Text('$hint (HTTP ${resp.statusCode}: $scrubbed)')));
       return;
@@ -881,7 +881,7 @@ const List<_ProviderPreset> _providerPresets = [
 Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
   final store = context.read<AppStore>();
   final isNew = existing == null;
-  final nameCtl = TextEditingController(text: existing?.name ?? 'New provider');
+  final nameCtl = TextEditingController(text: existing?.name ?? 'Nuevo proveedor');
   final urlCtl = TextEditingController(text: existing?.baseUrl ?? '');
   final keyCtl = TextEditingController(text: existing?.apiKey ?? '');
   final modelCtl = TextEditingController(text: existing?.model ?? '');
@@ -1067,7 +1067,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                                   setState(() {
                                     if (nameCtl.text.trim().isEmpty ||
                                         nameCtl.text.trim() ==
-                                            'New provider') {
+                                            'Nuevo proveedor') {
                                       nameCtl.text = picked.name;
                                     }
                                     urlCtl.text = picked.baseUrl;
@@ -1089,11 +1089,11 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: kind == ProviderKind.proxy
-                      ? 'Proxy password'
-                      : 'API key',
+                      ? 'Contraseña del servidor intermediario'
+                      : 'Clave API',
                   helperText: kind == ProviderKind.localhost
-                      ? 'Optional — local servers (LM Studio, Ollama) usually '
-                          'ignore this. Leave blank.'
+                      ? 'Opcional · los servidores locales (LM Studio, Ollama) normalmente '
+                          'no usan esta clave. Déjala vacía.'
                       : null,
                   helperMaxLines: 2,
                 ),
@@ -1427,7 +1427,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
               if (isNew) {
                 final p = store.addProvider(
                   name: nameCtl.text.trim().isEmpty
-                      ? 'Provider'
+                      ? 'Proveedor'
                       : nameCtl.text.trim(),
                   kind: kind,
                   baseUrl: urlCtl.text.trim(),

@@ -25,7 +25,7 @@ Rama de trabajo: `development/pyre-rebuild`. No se ha autorizado una versión of
 | R05–R09 | Formularios y recursos en desarrollo, pendientes de integración y pruebas de paridad |
 | R10–R11 | Historial e intercambio pendientes de integración |
 | R12 | SQLite inicial, falta migración, restauración y bóveda |
-| R13 | Interfaz fijada a es-MX, textos localizados y auditoría de regresión añadida. Validación de compilación en CI pendiente. |
+| R13 | Correcciones de localización en revisión. La aceptación visual completa sigue pendiente. |
 | R14 | Puente Flutter/Rust y prueba SQLite nativa aprobados en Linux; falta prueba física en Android |
 | R15 | Paquetes de pruebas Linux amd64 y Android ARM64 compilados en CI; instalación física pendiente |
 | R16 | Planificador y pantalla de propuestas disponibles; falta integrar reglas persistentes, herencia de ramas y contexto del chat |
@@ -81,6 +81,10 @@ Los archivos de CI son artefactos de prueba. El APK usa la firma de depuración 
 
 ## Localización de la interfaz
 
-La interfaz utiliza español de México como único idioma. Las localizaciones de Flutter incluyen los controles del sistema. Se tradujeron las pantallas, los mensajes, las ayudas y los controles de los cuatro creadores sin modificar sus identificadores ni sus campos guardados. Se conservaron los formatos de intercambio, las instrucciones internas para modelos y los nombres propios. Los textos proporcionados por usuarios o servicios externos se conservan tal como se reciben.
+R13 fija es-MX como único idioma de la interfaz, incluidos los controles de Flutter. Se corrigieron las etiquetas «Personajes», «Buscar personaje», «Etiquetas» y «Conversaciones», además de diálogos, ajustes, ayudas, errores y estados alternativos. Las opciones de los creadores se traducen al mostrarse y conservan sus valores originales. Se mantienen las claves JSON, los datos guardados y las instrucciones internas del modelo.
 
-La comprobación de regresión se ejecuta con `python3 tool/auditar_es_mx.py`. La validación de Flutter y los instaladores de prueba se ejecuta en el flujo de CI de esta rama.
+La auditoría se ejecuta con `python3 tool/auditar_es_mx.py`. Con `--informe` muestra candidatos detectados mediante reglas de contexto y vocabulario en Dart y Rust. El inventario permite detectar candidatos nuevos. Incluye falsos positivos de protocolos, instrucciones internas, nombres y datos. El análisis heurístico no identifica todas las interpolaciones ni acredita por sí solo una interfaz completamente traducida. `--estricto` informa mediante un código de salida distinto de cero si quedan candidatos, incluidos los falsos positivos.
+
+Las pruebas `test/r13_localizacion_test.dart` ejercitan las etiquetas de biblioteca, los cuatro formularios y pantallas de ajustes, conexiones, memoria, respaldo y almacenamiento. Se generan capturas de widgets en tamaños Linux y Android simulados mediante `--dart-define=R13_CAPTURAS=true`. La matriz existente comprueba también menús en orientación horizontal y texto ampliado. Estas pruebas no equivalen a instalar y recorrer los paquetes en Ubuntu y Android reales. Las pantallas de chat con datos y simulación nativa, los menús secundarios y los recursos de cada perfil necesitan revisión visual adicional en dispositivos.
+
+El workflow de esta rama ejecuta las pruebas, guarda capturas y compila paquetes de prueba para Linux y Android ARM64. Los resultados de la revisión actual se consultan en GitHub Actions. No se publica una versión oficial ni se modifica main.

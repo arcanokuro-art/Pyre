@@ -160,7 +160,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
               const SizedBox(height: 12),
               ..._row(
                   'Preset',
-                  'mainPrompt + post-history',
+                  'instrucción principal y posterior al historial',
                   breakdown.preset,
                   breakdown.total,
                   Icons.tune),
@@ -170,16 +170,16 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
               ..._charactersRow(breakdown),
               ..._row(
                   'Persona',
-                  breakdown.personaName ?? '(no persona)',
+                  breakdown.personaName ?? 'Sin perfil',
                   breakdown.persona,
                   breakdown.total,
                   Icons.face),
               ..._row(
                   breakdown.lorebookNames.length > 1
-                      ? 'Lorebooks (${breakdown.lorebookNames.length})'
-                      : 'Lorebooks',
+                      ? 'Libros de conocimientos (${breakdown.lorebookNames.length})'
+                      : 'Libros de conocimientos',
                   breakdown.lorebookNames.isEmpty
-                      ? '(none active)'
+                      ? 'Ninguno activo'
                       : breakdown.lorebookNames.join(', '),
                   breakdown.lorebooks,
                   breakdown.total,
@@ -194,7 +194,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
               if (breakdown.liveSheet > 0)
                 ..._row(
                     'Live Sheet',
-                    'active state snapshot',
+                    'resumen del estado activo',
                     breakdown.liveSheet,
                     breakdown.total,
                     Icons.track_changes_outlined),
@@ -202,19 +202,19 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
               if (breakdown.script > 0)
                 ..._row(
                     'Script',
-                    'story beats roadmap',
+                    'plan de hitos narrativos',
                     breakdown.script,
                     breakdown.total,
                     Icons.auto_stories_outlined),
               ..._row(
-                  'Memory summary',
+                  'Resumen de memoria',
                   breakdown.memoryNote,
                   breakdown.memory,
                   breakdown.total,
                   Icons.psychology),
               ..._row(
-                  'Messages',
-                  '${breakdown.messageCount} kept in window',
+                  'Mensajes',
+                  '${breakdown.messageCount} incluidos en el contexto',
                   breakdown.messages,
                   breakdown.total,
                   Icons.chat_bubble_outline),
@@ -373,7 +373,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
   List<Widget> _charactersRow(_ChatBreakdown breakdown) {
     final names = breakdown.characterNames;
     final hasMany = names.length > 1;
-    final headerTitle = hasMany ? 'Characters (${names.length})' : 'Character';
+    final headerTitle = hasMany ? 'Personajes (${names.length})' : 'Personaje';
     final headerSubtitle = names.join(', ');
     final pct = breakdown.total == 0
         ? 0.0
@@ -683,7 +683,7 @@ _ChatBreakdown _buildBreakdown(AppStore store, Chat chat) {
             charName: charNames.isNotEmpty ? charNames.first : null,
             personaName: partyPersonas.length > 1
                 ? partyPersonas.map((p) => p.name).join(', ')
-                : (persona?.name ?? 'You'),
+                : (persona?.name ?? 'Tú'),
           ),
       // Codex review 2026-07-15: without these the diagnostic could claim a
       // character-filtered / hidden-greeting / regex-removed entry "fired"

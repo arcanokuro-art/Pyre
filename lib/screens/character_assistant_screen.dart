@@ -1600,13 +1600,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       // is NOT swallowed by `_updateBuildStatus`'s single tracked status line.
       if (missing.isEmpty && !editing) {
         final offer = mode == cs.CreatorMode.scenario
-            ? 'Want a **key-art image prompt** for the card thumbnail? Say the '
-                  'word and I\'ll draft one (natural-language + danbooru tags) you '
-                  'can paste into your image generator.'
-            : 'Want an **image prompt** to make an avatar? Just ask — I\'ll '
-                  'draft one: a natural-language version (for GPT Image / '
-                  'Midjourney / Flux) plus danbooru tags (for SDXL / Pony / '
-                  'Illustrious). Portrait works best.';
+            ? '¿Quieres una **instrucción para la imagen principal** de la tarjeta? Dímelo y prepararé una descripción y etiquetas de Danbooru para tu generador de imágenes.'
+            : '¿Quieres una **instrucción de imagen** para crear un avatar? Pídemela y prepararé una descripción para GPT Image, Midjourney o Flux, junto con etiquetas de Danbooru para SDXL, Pony o Illustrious. Un retrato suele funcionar mejor.';
         final messages = List<CreatorMessage>.from(_sessionMessages(store));
         messages.add(CreatorMessage(role: 'assistant', content: offer));
         _persistMessages(store, messages);
@@ -1675,7 +1670,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (provider == null) {
       _appendBuildStatus(
         store,
-        '⚠ No provider configured. Open "More > API Connections" to add one.',
+        '⚠ No hay un proveedor configurado. Abre Más → Conexiones API para añadir uno.',
       );
       return;
     }
@@ -1868,8 +1863,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         SnackBar(
           content: Text(
             creatorLastBuildFailed(_sessionCanvas(store))
-                ? 'Re-running the full build (the last one failed)…'
-                : 'Building the sheet…',
+                ? 'Reintentando la creación completa porque la anterior falló…'
+                : 'Creando la ficha…',
           ),
         ),
       );
@@ -1909,7 +1904,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 ? ''
                 : (p.extracted ??
                       (p.error != null
-                          ? '(Attachment `${p.filename}` could not be parsed: ${p.error}.)'
+                          ? '(No se pudo interpretar el archivo `${p.filename}`: ${p.error}.)'
                           : '')),
           ),
         )
@@ -1970,7 +1965,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (imagePending.isNotEmpty) {
       if (visionProv == null) {
         for (final ph in placeholders) {
-          ph.content = '⚠ No provider configured. Open More → API Connections.';
+          ph.content = '⚠ No hay un proveedor configurado. Abre Más → Conexiones API.';
         }
         _persistMessages(store, newMessages);
         if (mounted) setState(() {});
@@ -2013,7 +2008,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               _scrollToBottom();
             } catch (e) {
               placeholder.content =
-                  '⚠ Could not analyse `${p.filename}`: $e\n\nSwitch the creator provider to a vision-capable one (Venice qwen, Pixtral, Qwen-VL, Claude / GPT) in More → API Connections.';
+                  '⚠ No se pudo analizar `${p.filename}`: $e\n\nCambia el proveedor del creador por uno compatible con imágenes (Venice Qwen, Pixtral, Qwen-VL, Claude o GPT) en Más → Conexiones API.';
               if (dispatchSessionId != null) {
                 store.updateCreatorSessionMessages(
                   dispatchSessionId,
@@ -2162,7 +2157,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (id == null) return;
     if (provider == null) {
       _finishWithError(
-        'No provider configured. Open "More → API Connections".',
+        'No hay un proveedor configurado. Abre Más → Conexiones API.',
       );
       return;
     }
@@ -2374,7 +2369,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final provider = store.creatorProvider;
     if (provider == null) {
       _finishWithError(
-        'No provider configured. Open "More → API Connections".',
+        'No hay un proveedor configurado. Abre Más → Conexiones API.',
         reply: reply,
       );
       return;
@@ -2492,10 +2487,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   ? 'Creando entradas del libro de conocimientos…'
                   : text.trim().isEmpty
                   ? (startLorebook
-                        ? 'Starting the embedded lorebook.'
-                        : '⚠ The model returned an empty response. Try again, '
-                              'or switch the creator provider in More → API '
-                              'Connections.')
+                        ? 'Iniciando el libro de conocimientos integrado.'
+                        : '⚠ El modelo devolvió una respuesta vacía. Inténtalo de nuevo, '
+                              'o cambia el proveedor del creador en Más → Conexiones API.')
                   : text;
               _persistMessages(store, messages);
               setState(() => _generating = false);
@@ -4074,7 +4068,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final visionProv = store.visionProvider;
     if (visionProv == null) {
       _finishWithError(
-        'No vision provider configured. Open More → API Connections.',
+        'No hay un proveedor de visión configurado. Abre Más → Conexiones API.',
       );
       return;
     }
@@ -4082,7 +4076,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     try {
       bytes = base64Decode(imageAttachment.imageDataUrl!.split(',').last);
     } catch (e) {
-      _finishWithError('Could not decode the image bytes for retry: $e');
+      _finishWithError('No se pudo decodificar la imagen para reintentar: $e');
       return;
     }
     final placeholder = CreatorMessage(role: 'assistant', content: '');
@@ -4105,10 +4099,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     } catch (e) {
       if (!mounted) return;
       placeholder.content =
-          '⚠ Could not analyse `${imageAttachment.filename}`: $e\n\n'
-          'Switch the creator provider to a vision-capable one '
-          '(Venice qwen, Pixtral, Qwen-VL, Claude / GPT) in More → '
-          'API Connections.';
+          '⚠ No se pudo analizar `${imageAttachment.filename}`: $e\n\n'
+          'Cambia el proveedor del creador por uno compatible con imágenes '
+          '(Venice Qwen, Pixtral, Qwen-VL, Claude o GPT) en Más → Conexiones API.';
       _persistMessages(store, newMessages);
       setState(() => _generating = false);
     } finally {
@@ -4147,8 +4140,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         (originalError.kind == ChatApiErrorKind.offline ||
             originalError.kind == ChatApiErrorKind.timeout)) {
       formatted = originalError.kind == ChatApiErrorKind.offline
-          ? 'You appear to be offline. Check your connection and tap '
-                'Retry.'
+          ? 'Parece que no tienes conexión. Revisa tu conexión y toca Reintentar.'
           : originalError.message;
     } else {
       formatted = _formatApiError(message);
@@ -4959,7 +4951,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context,
       title: '¿Eliminar sesión?',
       message:
-          'This deletes the conversation and the canvas for "${s.derivedTitle()}". Saved characters are NOT removed.',
+          'Se eliminarán la conversación y la ficha de «${s.derivedTitle()}». Los personajes guardados se conservarán.',
       confirmLabel: 'Eliminar',
     );
     if (!ok) return;
@@ -5028,8 +5020,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 final n = store.creatorSessions.length;
                 return IconButton(
                   tooltip: n > 1
-                      ? 'Saved drafts & past sessions ($n)'
-                      : 'Saved drafts & sessions',
+                      ? 'Borradores y sesiones anteriores ($n)'
+                      : 'Borradores y sesiones',
                   icon: const Icon(Icons.menu),
                   onPressed: () => _scaffoldKey.currentState?.openDrawer(),
                 );
@@ -5443,8 +5435,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         Expanded(
                           child: Text(
                             boundLorebooks.isEmpty
-                                ? 'No embedded lorebook linked yet'
-                                : 'Embedded lorebook: ${boundLorebooks.map((b) => b.name).join(', ')}',
+                                ? 'Aún no hay un libro integrado vinculado'
+                                : 'Libro integrado: ${boundLorebooks.map((b) => b.name).join(', ')}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -5538,10 +5530,10 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         icon: const Icon(Icons.check, size: 16),
                         label: Text(
                           isLorebookMode
-                              ? 'Save lorebook'
+                              ? 'Guardar libro'
                               : store.activeCreatorSession?.mode == 'persona'
-                              ? 'Save persona'
-                              : 'Save card',
+                              ? 'Guardar perfil'
+                              : 'Guardar tarjeta',
                         ),
                         onPressed: isLorebookMode
                             ? _saveLorebookFromCreator
@@ -5699,7 +5691,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                         child: Text(
                           _query.isEmpty
                               ? 'Aún no hay sesiones. Inicia una conversación para crear una.'
-                              : 'No sessions match "$_query".',
+                              : 'No hay sesiones que coincidan con «$_query».',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: EmberColors.textDim),
                         ),
@@ -5735,7 +5727,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                             ),
                           ),
                           subtitle: Text(
-                            _relTime(s.updatedAt) + (saved ? ' · saved' : ''),
+                            _relTime(s.updatedAt) + (saved ? ' · guardado' : ''),
                             style: TextStyle(
                               color: EmberColors.textDim,
                               fontSize: 11,
@@ -6400,21 +6392,21 @@ class _LorebookEntryCanvasCard extends StatelessWidget {
                 if (entry.caseSensitive != null)
                   _LoreMetaPill(
                     text: entry.caseSensitive!
-                        ? 'case sensitive'
-                        : 'case insensitive',
+                        ? 'distingue mayúsculas'
+                        : 'sin distinguir mayúsculas',
                   ),
                 if (entry.matchWholeWords != null)
                   _LoreMetaPill(
                     text: entry.matchWholeWords!
-                        ? 'whole words'
-                        : 'substring match',
+                        ? 'palabras completas'
+                        : 'coincidencia parcial',
                   ),
               ],
             ),
           ],
           const SizedBox(height: 8),
           SelectableText(
-            entry.content.isEmpty ? 'No content yet.' : entry.content,
+            entry.content.isEmpty ? 'Aún no hay contenido.' : entry.content,
             style: TextStyle(
               color: entry.content.isEmpty
                   ? EmberColors.textDim
@@ -6700,7 +6692,7 @@ class _InputBar extends StatelessWidget {
                       textInputAction: TextInputAction.newline,
                       decoration: InputDecoration(
                         hintText: modeLocked
-                            ? 'Pick what to build above to begin…'
+                            ? 'Elige qué crear para comenzar…'
                             : 'Responder al asistente…',
                         isDense: true,
                       ),
@@ -6827,8 +6819,8 @@ class _MessageBodyState extends State<_MessageBody> {
           ),
         if (trail.isNotEmpty)
           _CollapsibleNoteBlock(
-            collapsedLabel: 'Show runtime details',
-            expandedLabel: 'Hide runtime details',
+            collapsedLabel: 'Mostrar detalles de ejecución',
+            expandedLabel: 'Ocultar detalles de ejecución',
             icon: Icons.tune,
             expanded: _trailExpanded,
             onTap: () => setState(() => _trailExpanded = !_trailExpanded),
@@ -6838,8 +6830,8 @@ class _MessageBodyState extends State<_MessageBody> {
           ChatText(mainBody, hideReasoning: hideReasoning),
         if (errDetails.isNotEmpty)
           _CollapsibleNoteBlock(
-            collapsedLabel: 'Show full error',
-            expandedLabel: 'Hide full error',
+            collapsedLabel: 'Mostrar error completo',
+            expandedLabel: 'Ocultar error completo',
             icon: Icons.bug_report_outlined,
             expanded: _errDetailsExpanded,
             onTap: () =>
@@ -7067,8 +7059,8 @@ class _AttachmentBubbleRowState extends State<_AttachmentBubbleRow> {
                   const SizedBox(width: 2),
                   Text(
                     _expanded
-                        ? 'Hide attachment details'
-                        : 'Show attachment details',
+                        ? 'Ocultar detalles del archivo'
+                        : 'Mostrar detalles del archivo',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 ],
@@ -7772,8 +7764,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         Text(
                           name.isEmpty
                               ? (widget.personaMode
-                                    ? 'Untitled persona'
-                                    : 'Untitled character')
+                                    ? 'Perfil sin título'
+                                    : 'Personaje sin título')
                               : name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -7810,8 +7802,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           ),
                           label: Text(
                             _previewBytes == null
-                                ? 'Pick avatar image'
-                                : 'Change image',
+                                ? 'Elegir avatar'
+                                : 'Cambiar imagen',
                             style: TextStyle(
                               color: EmberColors.primary,
                               fontSize: 12,
@@ -7835,10 +7827,10 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
               child: LorebookBindingSection(
                 selectedIds: _lorebookIds,
                 label: widget.personaMode
-                    ? 'Persona lorebooks'
-                    : 'Linked lorebooks',
+                    ? 'Libros del perfil'
+                    : 'Libros vinculados',
                 sublabel:
-                    'Bind a world so it travels with this ${widget.personaMode ? 'persona' : 'card'} '
+                    'Vincula un mundo para que acompañe a este ${widget.personaMode ? 'perfil' : 'personaje'}. '
                     'Opcional. Puedes cambiarlo después en el editor.',
                 onChanged: (ids) => setState(() => _lorebookIds = ids),
               ),
@@ -7905,8 +7897,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                             icon: const Icon(Icons.ios_share, size: 16),
                             label: Text(
                               !_hasAvatarForExport
-                                  ? 'Save & export PNG (pick image first)'
-                                  : 'Save & export PNG',
+                                  ? 'Guardar y exportar PNG (elige una imagen primero)'
+                                  : 'Guardar y exportar PNG',
                             ),
                             onPressed: (_saving || !_hasAvatarForExport)
                                 ? null

@@ -1775,23 +1775,18 @@ class PyreServer {
   static String _friendlySocketError(SocketException e, int port) {
     final code = e.osError?.errorCode;
     if (code == 10048 || code == 98) {
-      return 'Port $port is already in use. Another program (maybe a '
-          'second Pyre instance, or a previous one still in the system '
-          'tray) is holding it. Pick a different port, or close the '
-          'other program.';
+      return 'El puerto $port ya está en uso. Otro programa, posiblemente otra instancia de Pyre, lo está usando. Elige otro puerto o cierra el programa.';
     }
     if (code == 10013 || code == 13) {
-      return 'Permission denied for port $port. Ports below 1024 '
-          'usually need administrator rights — pick a port above 1024.';
+      return 'Permiso denegado para el puerto $port. Los puertos menores de 1024 suelen requerir permisos de administrador. Elige uno superior a 1024.';
     }
     if (code == 10049) {
-      return 'Bind address not available. Try switching Bind to '
-          '"Entire LAN" or "Localhost only".';
+      return 'La dirección de escucha no está disponible. Prueba con Red local completa o Solo equipo local.';
     }
     // Unknown / less common errors: include both a short prefix and
     // the raw message. The raw text may be locale-specific, but
     // there's no clean fallback for the long tail of platform errors.
-    return 'Could not bind to port $port. ${e.osError?.message ?? e.message}';
+    return 'No se pudo abrir el puerto $port. ${e.osError?.message ?? e.message}';
   }
 
   /// Collections the server knows how to sync. Used as the default

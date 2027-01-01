@@ -86,9 +86,9 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
   String? _oversizeWarning(int byteLength) {
     if (byteLength <= _maxImportBytes) return null;
     final mb = (byteLength / 1024 / 1024).toStringAsFixed(1);
-    return 'Heads-up: this backup is $mb MB, above the 50 MB restore limit — '
-        'Pyre may refuse to import it later. It\'s usually embedded images; '
-        'exclude the heaviest categories to shrink it.';
+    return 'Este respaldo pesa $mb MB y supera el límite de restauración de 50 MB. '
+        'Es posible que Pyre no pueda importarlo después. Normalmente el tamaño se debe a las imágenes integradas. '
+        'Excluye las categorías más pesadas para reducirlo.';
   }
 
   @override
@@ -122,22 +122,22 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 13),
                   ),
-                  _catCheck(_catCharacters, 'Characters',
-                      '${store.characters.length} cards · incl. avatars + gallery'),
-                  _catCheck(_catPersonas, 'Personas',
-                      '${store.personas.length} · incl. avatars'),
-                  _catCheck(_catChats, 'Chats',
-                      '${store.chats.length} conversations + memory'),
-                  _catCheck(_catLorebooks, 'Lorebooks',
+                  _catCheck(_catCharacters, 'Personajes',
+                      '${store.characters.length} tarjetas · incluye avatares y galería'),
+                  _catCheck(_catPersonas, 'Perfiles',
+                      '${store.personas.length} · incluye avatares'),
+                  _catCheck(_catChats, 'Conversaciones',
+                      '${store.chats.length} conversaciones y memoria'),
+                  _catCheck(_catLorebooks, 'Libros de conocimientos',
                       '${store.lorebooks.length}'),
-                  _catCheck(_catPresets, 'Presets',
-                      'chat + creator prompt presets'),
-                  _catCheck(_catProviders, 'Connections',
-                      '${store.providers.length} providers · ⚠ saved WITH your API keys in plain text'),
-                  _catCheck(_catSettings, 'App settings',
-                      'model / chat / memory / UI · regex rules · folders · profile'),
-                  _catCheck(_catCreatorSessions, 'Creator drafts',
-                      '${store.creatorSessions.length} in progress'),
+                  _catCheck(_catPresets, 'Preajustes',
+                      'preajustes de instrucciones del chat y del creador'),
+                  _catCheck(_catProviders, 'Conexiones',
+                      '${store.providers.length} proveedores · ⚠ se guardan tus claves API en texto sin cifrar'),
+                  _catCheck(_catSettings, 'Configuración de la aplicación',
+                      'modelo, chat, memoria e interfaz · reglas regex · carpetas · perfil'),
+                  _catCheck(_catCreatorSessions, 'Borradores del creador',
+                      '${store.creatorSessions.length} en curso'),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -378,22 +378,22 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(
-            missingImages > 0 ? 'Backup saved — with a warning' : 'Backup saved'),
+            missingImages > 0 ? 'Respaldo guardado con advertencias' : 'Respaldo guardado'),
         content: Text(
           (missingImages > 0
-                  ? '⚠ $missingImages image file(s) could NOT be included in the '
-                      'backup — their files are missing (they may only exist on '
-                      'another synced device). If you reset now, those images '
-                      'will be lost on this device.\n\n'
+                  ? '⚠ No se pudieron incluir $missingImages archivos de imagen en el '
+                      'respaldo porque faltan sus archivos. Es posible que solo existan en '
+                      'otro dispositivo sincronizado. Si restableces ahora, esas imágenes '
+                      'se perderán en este dispositivo.\n\n'
                   : '') +
               (backupPath != null
-                  ? 'A full backup (everything except API keys) was saved to:'
+                  ? 'Se guardó un respaldo completo, sin claves API, en:'
                       '\n\n$backupPath\n\n'
-                      "You'll re-enter API keys after restoring. If you want a "
-                      'totally clean slate afterwards, you can delete that file '
-                      'yourself. Reset now?'
-                  : 'Web: a full backup (no API keys) was downloaded to your '
-                      'device. Keep that file safe. Reset now?'),
+                      'Vuelve a introducir las claves API después de restaurar. Si quieres '
+                      'empezar desde cero después, puedes eliminar ese archivo '
+                      'manualmente. ¿Restablecer ahora?'
+                  : 'Se descargó un respaldo completo sin claves API en tu '
+                      'dispositivo. Guarda el archivo en un lugar seguro. ¿Restablecer ahora?'),
         ),
         actions: [
           TextButton(
@@ -547,8 +547,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       SnackBar(
         content: Text(
           _include.contains(_catProviders)
-              ? 'Copied — backup includes API keys.'
-              : 'Copied — backup is key-free.',
+              ? 'Copiado · el respaldo incluye claves API.'
+              : 'Copiado · el respaldo no incluye claves API.',
         ),
       ),
     );
@@ -606,15 +606,15 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       }
 
       final subject = _include.contains(_catProviders)
-          ? 'Pyre backup (contains API keys — handle with care)'
-          : 'Pyre backup';
+          ? 'Respaldo de Pyre (contiene claves API, ten cuidado)'
+          : 'Respaldo de Pyre';
       try {
         await Share.shareXFiles(
           [XFile(file.path, mimeType: 'application/json')],
           subject: subject,
           text: _include.contains(_catProviders)
-              ? 'Pyre backup with API keys. Don\'t share this file with anyone you wouldn\'t hand your credit card to.'
-              : 'Pyre backup (no API keys included — safe to share).',
+              ? 'Respaldo de Pyre con claves API. Compártelo solo con personas de absoluta confianza.'
+              : 'Respaldo de Pyre sin claves API.',
         );
       } finally {
         // Best-effort cleanup — the chosen transport copies the bytes
@@ -668,7 +668,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       final warn = _oversizeWarning(utf8.encode(json).length);
       messenger.showSnackBar(
         SnackBar(
-          content: Text(warn == null ? 'Saved to ${file.path}' : warn),
+          content: Text(warn == null ? 'Guardado en ${file.path}' : warn),
           duration: Duration(seconds: warn == null ? 4 : 8),
         ),
       );
@@ -768,11 +768,11 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(salvaged
-              ? 'Backup imported with salvage — some recent edits in '
-                  'the backup tail may be missing.'
+              ? 'Respaldo importado con recuperación parcial. Es posible que falten algunos cambios recientes al final '
+                  'del respaldo.'
               : (hasKeys && !importKeys)
-                  ? 'Backup imported — your saved API keys were kept.'
-                  : 'Backup imported.'),
+                  ? 'Respaldo importado. Se conservaron tus claves API guardadas.'
+                  : 'Respaldo importado.'),
           duration: Duration(seconds: salvaged ? 5 : 2),
         ),
       );
@@ -846,13 +846,13 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       lines.add('$label ($current → $inc)');
     }
 
-    add('Characters', 'characters', s.characters.length);
-    add('Personas', 'personas', s.personas.length);
-    add('Chats', 'chats', s.chats.length);
-    add('Lorebooks', 'lorebooks', s.lorebooks.length);
-    add('Presets', 'presets', s.presets.length);
-    add('Connections', 'providers', s.providers.length);
-    add('Creator drafts', 'creatorSessions', s.creatorSessions.length);
+    add('Personajes', 'characters', s.characters.length);
+    add('Perfiles', 'personas', s.personas.length);
+    add('Conversaciones', 'chats', s.chats.length);
+    add('Libros de conocimientos', 'lorebooks', s.lorebooks.length);
+    add('Preajustes', 'presets', s.presets.length);
+    add('Conexiones', 'providers', s.providers.length);
+    add('Borradores del creador', 'creatorSessions', s.creatorSessions.length);
     // F3: regex rules + folders are wholesale-REPLACED on import — surface
     // their counts like the other list categories.
     add('Regex rules', 'regexRules', s.regexRules.length);
@@ -865,7 +865,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         raw.containsKey('liveSheetSettings') ||
         raw.containsKey('scriptSettings') ||
         raw.containsKey('guideSettings')) {
-      lines.add('App settings');
+      lines.add('Configuración de la aplicación');
     }
     return lines;
   }
@@ -972,7 +972,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
             .toList();
       }
     } catch (e) {
-      throw FormatException('Backup parse failed (likely corrupted): $e');
+      throw FormatException('No se pudo interpretar el respaldo, posiblemente esté dañado: $e');
     }
 
     // Audit 2026-06-04 (High): only overwrite the active-* pointers when the

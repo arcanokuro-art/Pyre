@@ -312,8 +312,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(changed
-              ? 'Background updated to match the scene.'
-              : 'Couldn\'t place this scene — keeping the current background.'),
+              ? 'Se actualizó el fondo según la escena.'
+              : 'No se pudo ubicar esta escena. Se conserva el fondo actual.'),
           duration: const Duration(seconds: 3),
         ));
       }
@@ -479,8 +479,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
               ElevatedButton.icon(
                 icon: const Icon(Icons.upload, size: 16),
                 label: Text(chat.customBackgroundDataUrl == null
-                    ? 'Choose image'
-                    : 'Replace image'),
+                    ? 'Elegir imagen'
+                    : 'Reemplazar imagen'),
                 onPressed: () => _pickCustom(store, chat),
               ),
               const SizedBox(width: 8),
@@ -541,8 +541,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.travel_explore, size: 16),
                 label: Text(_classifying
-                    ? 'Reading the scene…'
-                    : 'Detect location from chat'),
+                    ? 'Analizando la escena…'
+                    : 'Detectar ubicación desde el chat'),
                 onPressed:
                     _classifying ? null : () => _setSceneNow(store, chat),
               ),

@@ -322,7 +322,7 @@ class CharacterDetailsSheet extends StatelessWidget {
         _DetailField('Diálogo de ejemplo', c.mesExample),
         _DetailField('Instrucción del sistema', c.systemPrompt),
         _DetailField('Instrucciones posteriores al historial', c.postHistoryInstructions),
-        if (c.tags.isNotEmpty) _DetailField('Tags', c.tags.join(', ')),
+        if (c.tags.isNotEmpty) _DetailField('Etiquetas', c.tags.join(', ')),
         _DetailField('Creador', c.creator),
         _DetailField('Version', c.characterVersion),
       ],

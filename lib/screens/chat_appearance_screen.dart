@@ -448,8 +448,8 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                           icon: const Icon(Icons.upload, size: 16),
                           label: Text(_draft.customBackgroundDataUrl ==
                                   null
-                              ? 'Choose image'
-                              : 'Replace image'),
+                              ? 'Elegir imagen'
+                              : 'Reemplazar imagen'),
                           onPressed: _pickCustomBackground,
                         ),
                         const SizedBox(width: 8),

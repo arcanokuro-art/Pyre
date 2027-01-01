@@ -943,7 +943,7 @@ class _RootShellState extends State<RootShell> {
       ActiveTabGate(
           active: index == 2, childBuilder: (_) => MoreScreen()),
     ];
-    const labels = ['Chats', 'Biblioteca', 'Más'];
+    const labels = ['Conversaciones', 'Biblioteca', 'Más'];
     const icons = [
       Icons.chat_bubble_outline,
       Icons.people_outline,

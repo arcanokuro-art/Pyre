@@ -126,9 +126,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(switch (segment) {
-          1 => 'Personas',
-          2 => 'Lorebooks',
-          _ => 'Characters',
+          1 => 'Perfiles',
+          2 => 'Libros de conocimientos',
+          _ => 'Personajes',
         }),
         actions: [
           Padding(
@@ -145,7 +145,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: SegmentedButton<int>(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SegmentedButton<int>(
               segments: [
                 ButtonSegment(value: 0, label: Text('Personajes ($charCount)')),
                 ButtonSegment(value: 1, label: Text('Perfiles ($personaCount)')),
@@ -171,6 +173,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
                         ? Colors.white
                         : EmberColors.textMid),
               ),
+              ),
             ),
           ),
           Padding(
@@ -182,9 +185,9 @@ class _CharactersScreenState extends State<CharactersScreen> {
               focusNode: _searchFocus,
               decoration: InputDecoration(
                 hintText: switch (segment) {
-                  1 => 'Search Persona',
-                  2 => 'Search Lorebook',
-                  _ => 'Search Character',
+                  1 => 'Buscar perfil',
+                  2 => 'Buscar libro de conocimientos',
+                  _ => 'Buscar personaje',
                 },
                 prefixIcon: const Icon(Icons.search, size: 18),
                 isDense: true,
@@ -771,7 +774,7 @@ Future<void> _exportCharacterAsPng(BuildContext context, Character c) async {
       shareFiles,
       savedBanner: banner,
       shareSubject: '${c.name} — Pyre card',
-      shareText: 'Character card exported from Pyre.',
+      shareText: 'Tarjeta de personaje exportada desde Pyre.',
       // Mobile: offer a real "Save to device" (SAF → Downloads) for the card
       // PNG; gallery images still ride along via the Share action.
       saveBytes: pngBytes,
@@ -968,7 +971,7 @@ Future<void> _exportPersonaAsPng(BuildContext context, Persona p) async {
       shareFiles,
       savedBanner: banner,
       shareSubject: '${p.name} — Pyre persona',
-      shareText: 'Persona exported from Pyre as a character card.',
+      shareText: 'Perfil exportado desde Pyre como tarjeta de personaje.',
       saveBytes: pngBytes,
       saveFileName: file.uri.pathSegments.last,
       saveExtensions: const ['png'],
@@ -1442,8 +1445,8 @@ class _CharacterList extends StatelessWidget {
                   icon: Icons.search_off,
                   title: 'Sin coincidencias',
                   subtitle: hasFilters
-                      ? 'Clear filters or change sort to see more.'
-                      : 'Nothing matches your search.',
+                      ? 'Quita los filtros o cambia el orden para ver más.'
+                      : 'No hay resultados para tu búsqueda.',
                 )
               : ListView.builder(
                   padding:
@@ -1803,8 +1806,8 @@ class _OrgControlRow extends StatelessWidget {
             child: _OrgChip(
               icon: Icons.tag,
               label: store.charSelectedTags.isEmpty
-                  ? 'Tags'
-                  : 'Tags (${store.charSelectedTags.length})',
+                  ? 'Etiquetas'
+                  : 'Etiquetas (${store.charSelectedTags.length})',
             ),
           ),
         ],
@@ -1994,8 +1997,8 @@ class _CharacterCard extends StatelessWidget {
                 size: 20,
               ),
               tooltip: character.favorite
-                  ? 'Remove from favorites'
-                  : 'Add to favorites',
+                  ? 'Quitar de favoritos'
+                  : 'Añadir a favoritos',
               onPressed: () => store.toggleCharacterFavorite(character.id),
               visualDensity: VisualDensity.compact,
             ),
@@ -2083,7 +2086,7 @@ class _CharacterSubtitle extends StatelessWidget {
     }
     final firstLine = character.description.split('\n').first.trim();
     return Text(
-      firstLine.isEmpty ? '(no description)' : firstLine,
+      firstLine.isEmpty ? 'Sin descripción' : firstLine,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(color: EmberColors.textMid),
@@ -2476,8 +2479,8 @@ class _PersonaCard extends StatelessWidget {
                 size: 20,
               ),
               tooltip: p.favorite
-                  ? 'Remove from favorites'
-                  : 'Add to favorites',
+                  ? 'Quitar de favoritos'
+                  : 'Añadir a favoritos',
               onPressed: () => store.togglePersonaFavorite(p.id),
               visualDensity: VisualDensity.compact,
             ),
@@ -2642,7 +2645,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
               await _exportCharacterAsJson(context, c);
             },
           ),
-          _menuSectionLabel('Library'),
+          _menuSectionLabel('Biblioteca'),
           // Wave CY.18.38: "Add to folder" via a sub-sheet listing the
           // user's folders + a "create new" option.
           ListTile(
@@ -2769,7 +2772,7 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
               await _exportPersonaAsJson(context, p);
             },
           ),
-          _menuSectionLabel('Library'),
+          _menuSectionLabel('Biblioteca'),
           // 2026-07-13 (community request): personas file into folders too —
           // the same sub-sheet as the character kebab, over folder.personaIds.
           ListTile(
@@ -2812,15 +2815,15 @@ void _showPersonaMenu(BuildContext context, AppStore store, Persona p) {
               final ok = await confirmDelete(
                 context,
                 title: isDefault
-                    ? 'Delete default persona "${p.name}"?'
+                    ?  '¿Eliminar el perfil predeterminado "${p.name}"?'
                     : '¿Eliminar "${p.name}"?',
                 message: isDefault
-                    ? 'This is your default persona. After deleting, new chats '
-                        'will have no default persona until you set another one. '
-                        'Existing chats fall back to whichever persona was active '
-                        'when they were created. Are you sure?'
-                    : 'The persona will be removed. Existing chats will fall '
-                        'back to the default persona.',
+                    ? 'Este es tu perfil predeterminado. Después de eliminarlo, los chats nuevos '
+                        'no tendrán un perfil predeterminado hasta que elijas otro. '
+                        'Los chats existentes volverán al perfil que estaba activo '
+                        'cuando se crearon. ¿Continuar?'
+                    : 'Se eliminará el perfil. Los chats existentes usarán '
+                        'el perfil predeterminado.',
               );
               if (!ok) return;
               store.removePersona(p.id);
@@ -2885,7 +2888,7 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                       final input = urlCtl.text.trim();
                       final parsed = Uri.parse(input);
                       if (parsed.scheme != 'https') {
-                        throw 'Only https:// URLs are accepted.';
+                        throw 'Solo se aceptan direcciones https://.';
                       }
                       // Wave CT: try the community-page resolver first so a
                       // chub.ai / botbooru.com page URL works, not just a
@@ -2903,7 +2906,7 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                         bytes = resolved!.bytes!;
                       } else {
                         if (target.scheme != 'https') {
-                          throw 'Only https:// URLs are accepted.';
+                          throw 'Solo se aceptan direcciones https://.';
                         }
                         // SSRF gate for the "paste ANY direct link" case.
                         // A botbooru/chub page resolves to a known CDN host
@@ -2922,8 +2925,8 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                             : (kCardFileHostAllowlist.contains(host) ||
                                 isPublicHost(host));
                         if (!allowed) {
-                          throw "Couldn't import — that link points to a "
-                              'private or local address.';
+                          throw "No se pudo importar. El enlace apunta a una "
+                              'dirección privada o local.';
                         }
                         // Wave CY.18.255 (audit FIX 4): DNS-rebinding guard.
                         // `isPublicHost` above is a literal-IP + name check
@@ -2966,7 +2969,7 @@ Future<void> _showImportCharacterDialog(BuildContext context) async {
                       try {
                         card = parseCharaCard(bytes);
                       } catch (e) {
-                        throw 'Not a valid character card: $e';
+                        throw 'La tarjeta de personaje no es válida: $e';
                       }
                       final character = characterFromCharaCard(card);
                       // Wave CY.18.141: BotBooru gallery auto-import REMOVED
@@ -3049,8 +3052,8 @@ Future<void> _assertHostResolvesPublic(String host) async {
   }
   for (final addr in addresses) {
     if (!isPublicHost(addr.address)) {
-      throw "Couldn't import — that link resolves to a private or local "
-          'address.';
+      throw "No se pudo importar. El enlace resuelve a una dirección privada o local "
+          'del sistema.';
     }
   }
 }
@@ -3469,7 +3472,7 @@ Future<void> showAddToFolderSheet(
                   Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 12),
                     child: Text(
-                      'No folders yet. Create one below to group ${countNoun}s.',
+                      'Aún no hay carpetas. Crea una aquí abajo para organizar los elementos.',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 13,

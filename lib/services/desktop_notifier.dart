@@ -100,7 +100,7 @@ class DesktopNotifier {
     try {
       final n = LocalNotification(
         title: 'Pyre',
-        body: 'Response ready',
+        body: 'Respuesta lista',
       );
       await n.show();
       _lastFired = now;

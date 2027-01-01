@@ -39,8 +39,8 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
         isLocalhostKind: widget.provider.kind == ProviderKind.localhost)) {
       if (!mounted) return;
       setState(() {
-        _error = "This provider's URL points at a private or internal "
-            'address. For a local server, set its type to Localhost.';
+        _error = "La URL de este proveedor apunta a una dirección privada o interna "
+            'del sistema. Para un servidor local, selecciona el tipo Servidor local.';
         _loading = false;
       });
       return;

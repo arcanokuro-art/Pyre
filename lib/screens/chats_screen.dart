@@ -172,7 +172,7 @@ class _CharacterChatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final latest = chats.first;
     final lastText = latest.messages.isEmpty
-        ? 'No messages yet.'
+        ? 'Aún no hay mensajes.'
         : latest.messages.last.text;
     final count = chats.length;
     // 2026-07-05 (Gui): the list gave NO hint a chat is a group / party.
@@ -315,7 +315,7 @@ class _CharacterChatsRow extends StatelessWidget {
               title: Text(
                 chats.length == 1
                     ? 'Eliminar chat'
-                    : 'Delete all ${chats.length} chats',
+                    : 'Eliminar ${chats.length} conversaciones',
                 style: TextStyle(color: EmberColors.danger),
               ),
               onTap: () async {
@@ -324,10 +324,10 @@ class _CharacterChatsRow extends StatelessWidget {
                   context,
                   title: chats.length == 1
                       ? '¿Eliminar el chat?'
-                      : 'Delete all ${chats.length} chats?',
+                      : '¿Eliminar ${chats.length} conversaciones?',
                   message: chats.length == 1
                       ? 'Esta conversación y todos sus mensajes se perderán para siempre.'
-                      : 'All ${chats.length} conversations with this character will be lost forever.',
+                      : 'Se perderán para siempre las ${chats.length} conversaciones con este personaje.',
                 );
                 if (!ok) return;
                 for (final c in chats) {

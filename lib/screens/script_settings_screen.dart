@@ -103,16 +103,16 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
           SliderCard(
             label: 'Insertar como máximo N indicaciones',
             subtitle: _beatsCap <= 0
-                ? 'All active directions are sent to the model each turn.'
-                : 'Only the first $_beatsCap active direction${_beatsCap == 1 ? "" : "s"} '
-                    'are sent each turn — useful when you have many queued '
-                    'to keep context footprint low. '
-                    '0 sends all directions.',
+                ? 'Todas las indicaciones activas se envían al modelo en cada turno.'
+                : 'Solo se envía el número indicado de instrucciones activas ($_beatsCap) '
+                    'se envían en cada turno. Es útil si tienes muchas pendientes '
+                    'para reducir el tamaño del contexto. '
+                    'Con 0 se envían todas las indicaciones.',
             value: _beatsCap.toDouble(),
             min: 0,
             max: 20,
             divisions: 20,
-            display: _beatsCap <= 0 ? 'all' : '$_beatsCap',
+            display: _beatsCap <= 0 ? 'todas' : '$_beatsCap',
             onChanged: (v) {
               setState(() => _beatsCap = v.round());
             },

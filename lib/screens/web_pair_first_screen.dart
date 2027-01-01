@@ -102,7 +102,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
     final token = _token.text.trim();
     if (_host.isEmpty) {
       setState(() {
-        _error = 'Could not detect host from URL. Reload from a '
+        _error = 'No se pudo detectar el servidor desde la URL. Recarga desde una '
             'http://<host>:<port>/ URL.';
         _busy = false;
       });
@@ -110,7 +110,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
     }
     if (token.isEmpty) {
       setState(() {
-        _error = 'Token required';
+        _error = 'El token es obligatorio';
         _busy = false;
       });
       return;
@@ -138,7 +138,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Paired, but app boot failed: $e. Refresh the page.';
+        _error = 'Vinculación completada, pero la aplicación no inició: $e. Actualiza la página.';
         _busy = false;
       });
     }
@@ -162,7 +162,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
         } catch (e) {
           if (!mounted) return;
           setState(() {
-            _error = 'Paired, but app boot failed: $e. Refresh the page.';
+            _error = 'Vinculación completada, pero la aplicación no inició: $e. Actualiza la página.';
             _busy = false;
             _waiting = false;
           });
@@ -170,22 +170,21 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
         return;
       case PairRequestStatus.denied:
         setState(() {
-          _error = 'The PC denied the request.';
+          _error = 'La PC rechazó la solicitud.';
           _busy = false;
           _waiting = false;
         });
         return;
       case PairRequestStatus.expired:
         setState(() {
-          _error = 'No response from the PC. Make sure Pyre is open on the '
-              'PC, then try again.';
+          _error = 'La PC no responde. Comprueba que Pyre esté abierto en la PC e inténtalo de nuevo.';
           _busy = false;
           _waiting = false;
         });
         return;
       case PairRequestStatus.error:
         setState(() {
-          _error = result.error ?? 'Could not reach the PC.';
+          _error = result.error ?? 'No se pudo conectar con la PC.';
           _busy = false;
           _waiting = false;
         });

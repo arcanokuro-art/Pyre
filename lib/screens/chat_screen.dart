@@ -1101,7 +1101,7 @@ class _ChatScreenState extends State<ChatScreen> {
               // '' / null clears the override so the chat inherits the global.
               liveStore.setChatProvider(
                   chat.id, (id == null || id.isEmpty) ? null : id);
-              final name = liveStore.chatPrimaryProvider(chat)?.name ?? 'None';
+              final name = liveStore.chatPrimaryProvider(chat)?.name ?? 'Ninguno';
               Navigator.pop(sheet);
               messenger.showSnackBar(
                 SnackBar(content: Text('Este chat ahora usa $name')),
@@ -1181,7 +1181,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       fontWeight: FontWeight.w600),
                                 ),
                                 subtitle: Text(
-                                  globalActive?.name ?? 'None',
+                                  globalActive?.name ?? 'Ninguno',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -1244,7 +1244,7 @@ class _ChatScreenState extends State<ChatScreen> {
   /// gates on `p.locked` first.
   String _presetPreviewLine(Preset p) {
     final src = p.mainPrompt.trim();
-    if (src.isEmpty) return '(no system prompt)';
+    if (src.isEmpty) return 'Sin instrucción del sistema';
     final flat = src.replaceAll(RegExp(r'\s+'), ' ');
     if (p.source == 'sillytavern') return 'ST preset · $flat';
     return flat;
@@ -2371,8 +2371,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (originalError is ChatApiError) {
       switch (originalError.kind) {
         case ChatApiErrorKind.offline:
-          friendly = 'You appear to be offline. Check your connection '
-              'and tap Retry.';
+          friendly = 'Parece que no tienes conexión. Revisa tu conexión y toca Reintentar.';
           break;
         case ChatApiErrorKind.timeout:
           friendly = originalError.message;
@@ -2466,8 +2465,8 @@ class _ChatScreenState extends State<ChatScreen> {
         lower.contains('connection reset') ||
         lower.contains('connection abort') ||
         raw.contains('SocketException')) {
-      return 'The connection dropped mid-reply — often because the app was '
-          'enviado a segundo plano. Pulsa Reintentar para continuar.';
+      return 'La conexión se perdió durante la respuesta, posiblemente porque la aplicación pasó a '
+          'segundo plano. Pulsa Reintentar para continuar.';
     }
     final apiMatch =
         RegExp(r'ChatApiError\((\d+)\):\s*(.*)$', dotAll: true)
@@ -2894,7 +2893,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       final valid = ltm.findValidCheckpoints(chat);
                       final label = valid.isEmpty
                           ? 'Activado · aún no hay puntos de control.'
-                          : 'On — ${valid.length} checkpoint${valid.length == 1 ? "" : "s"} '
+                          : 'Activado · ${valid.length} punto${valid.length == 1 ? "" : "s"} de control '
                               'en esta rama';
                       return Text(
                         label,
@@ -2914,7 +2913,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     title: const Text('Ficha dinámica'),
                     subtitle: Text(
                       chat.liveSheetEnabled
-                          ? 'On — tracking entity state.'
+                          ? 'Activado · seguimiento del estado de entidades.'
                           : 'Desactivado · seguimiento del estado deshabilitado para este chat.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
@@ -3001,8 +3000,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     title: const Text('Cambiar persona para este chat'),
                     subtitle: Text(
                       _chatPersona(store, chat)?.name == null
-                          ? 'No persona attached'
-                          : 'Currently: ${_chatPersona(store, chat)!.name}',
+                          ? 'Sin perfil vinculado'
+                          : 'Actual: ${_chatPersona(store, chat)!.name}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3237,11 +3236,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   ? 'application/x-ndjson'
                   : 'application/json'),
         ],
-        savedBanner: 'Exported — ${Uri.file(path).pathSegments.last}',
-        shareSubject: 'Pyre chat — $characterName',
+        savedBanner: 'Exportado — ${Uri.file(path).pathSegments.last}',
+        shareSubject: 'Conversación de Pyre — $characterName',
         shareText: asSillyTavern
-            ? 'SillyTavern-compatible chat export.'
-            : 'Full-fidelity Pyre chat backup.',
+            ? 'Exportación de chat compatible con SillyTavern.'
+            : 'Respaldo completo del chat de Pyre.',
         // Mobile: real "Save to device" (SAF) for the chat file.
         saveBytes: Uint8List.fromList(utf8.encode(content)),
         saveFileName: Uri.file(path).pathSegments.last,
@@ -3386,11 +3385,10 @@ class _ChatScreenState extends State<ChatScreen> {
                           ? '¿Eliminar esta versión y sus respuestas?'
                           : '¿Eliminar este mensaje y todos los posteriores?',
                       message: multiVariant
-                          ? 'This message has alternate versions — only the '
-                              'current one and the replies under it are '
-                              'removed. The other versions are kept.'
-                          : 'Perderás este mensaje y todas las respuestas posteriores.'
-                              'came after it.',
+                          ? 'Este mensaje tiene versiones alternativas. Solo se eliminarán '
+                              'la versión actual y sus respuestas. '
+                              'Las demás versiones se conservarán.'
+                          : 'Perderás este mensaje y todas las respuestas posteriores.',
                     );
                     if (!ok) return;
                   }
@@ -4259,7 +4257,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       final provider = store.chatPrimaryProvider(chat);
                       if (provider == null) {
                         setLocal(() => status =
-                            'No provider configured.');
+                            'No hay un proveedor configurado.');
                         return;
                       }
                       // Wave CY.10: close the dialog IMMEDIATELY and
@@ -4744,7 +4742,7 @@ class _ChatScreenState extends State<ChatScreen> {
             title: '¿Borrar todos los mensajes?',
             message:
                 'Se borrarán todos los mensajes de este chat. El chat se conservará.',
-            confirmLabel: 'Clear',
+            confirmLabel: 'Borrar',
           );
           if (!ok) return;
           for (final m in [...chat.messages]) {
@@ -4771,8 +4769,8 @@ class _ChatScreenState extends State<ChatScreen> {
           children: [
             _SlashRow(cmd: '/direction <text>', desc: 'Añadir un hito futuro al guion'),
             _SlashRow(cmd: '/ooc <text>', desc: 'Añadir una nota fuera de personaje.'),
-            _SlashRow(cmd: '/scene <text>', desc: 'Insert a scene-change narration.'),
-            _SlashRow(cmd: '/sys <text>', desc: 'System-role insert (one-off instruction).'),
+            _SlashRow(cmd: '/scene <text>', desc: 'Insertar una narración de cambio de escena.'),
+            _SlashRow(cmd: '/sys <text>', desc: 'Insertar una instrucción puntual del sistema.'),
             _SlashRow(cmd: '/clear', desc: 'Eliminar todos los mensajes de este chat.'),
             _SlashRow(cmd: '/help', desc: 'Mostrar esta lista.'),
           ],
@@ -6056,10 +6054,10 @@ class _MessageBubbleState extends State<_MessageBubble> {
           child: showsStaticPlaceholder
               ? Text(
                   isUser
-                      ? 'Type your alternative reply…'
+                      ? 'Escribe tu respuesta alternativa…'
                       : (isUserSide
-                          ? 'Type your note…'
-                          : 'Generating…'),
+                          ? 'Escribe tu nota…'
+                          : 'Generando…'),
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontStyle: FontStyle.italic,
@@ -6532,8 +6530,8 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               const SizedBox(width: 2),
                               Text(
                                 hidden
-                                    ? 'Show reasoning'
-                                    : 'Hide reasoning',
+                                    ? 'Mostrar razonamiento'
+                                    : 'Ocultar razonamiento',
                                 style: TextStyle(
                                     color: EmberColors.textMid,
                                     fontSize: 10,

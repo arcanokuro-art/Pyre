@@ -1624,7 +1624,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             children: [
               CircularProgressIndicator(color: EmberColors.primary),
               const SizedBox(height: 12),
-              Text(_status ?? 'Working…',
+              Text(_status ?? 'Procesando…',
                   style: const TextStyle(color: Colors.white)),
             ],
           ),

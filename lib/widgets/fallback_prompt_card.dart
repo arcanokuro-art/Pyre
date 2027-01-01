@@ -40,7 +40,7 @@ class FallbackPromptCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRefusal = reason == FallbackReason.refusal;
     final title = isRefusal
-        ? 'Looks like $failedName declined this.'
+        ? 'Parece que $failedName rechazó esta solicitud.'
         : '$failedName didn\'t respond.';
     final icon = isRefusal ? Icons.block : Icons.cloud_off;
 

@@ -53,7 +53,7 @@ import '../theme.dart';
 String relativeSyncTime(DateTime now, DateTime then) {
   final diff = now.difference(then);
   final secs = diff.inSeconds;
-  if (secs < 10) return 'just now';
+  if (secs < 10) return 'ahora mismo';
   if (secs < 60) return '${secs}s ago';
   final mins = diff.inMinutes;
   if (mins < 60) return '${mins}m ago';
@@ -131,7 +131,7 @@ class SyncStatusPill extends StatelessWidget {
       case SyncStatus.warning:
       case SyncStatus.offline:
         icon = Icons.cloud_off;
-        label = 'Offline — will retry';
+        label = 'Sin conexión · se reintentará';
         color = EmberColors.textMid;
         tooltip = eng.lastError;
         break;

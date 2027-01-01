@@ -267,9 +267,9 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                   subtitle: Text(
                     enabled
                         ? (running
-                            ? 'Listening on http://$_lanIp:$actualPort'
-                            : 'Configured but not running')
-                        : 'Off — phones / web tabs can\'t reach this Pyre',
+                            ? 'Escuchando en http://$_lanIp:$actualPort'
+                            : 'Configurado, pero inactivo')
+                        : 'Desactivado · los teléfonos y las pestañas web no pueden conectarse a este Pyre',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -536,7 +536,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
   }
 
   static String _relative(int ms) {
-    if (ms == 0) return 'never';
+    if (ms == 0) return 'nunca';
     final delta =
         DateTime.now().millisecondsSinceEpoch - ms;
     if (delta < 60 * 1000) return 'ahora mismo';

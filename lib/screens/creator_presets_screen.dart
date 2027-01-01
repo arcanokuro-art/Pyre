@@ -78,7 +78,7 @@ class CreatorPresetsScreen extends StatelessWidget {
               ),
               subtitle: Text(
                 p.locked
-                    ? 'Built-in architect prompts · the shipped Creator'
+                    ? 'Instrucciones integradas del arquitecto · creador incluido'
                     : _previewLine(p),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -101,7 +101,7 @@ class CreatorPresetsScreen extends StatelessWidget {
 
 String _previewLine(CreatorPreset p) {
   final src = p.characterPrompt.trim();
-  if (src.isEmpty) return '(no character prompt)';
+  if (src.isEmpty) return 'Sin instrucción de personaje';
   return src.replaceAll(RegExp(r'\s+'), ' ');
 }
 
@@ -348,9 +348,9 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 18),
-          _section('Character prompt', live.characterPrompt),
-          _section('Scenario prompt', live.scenarioPrompt),
-          _section('Edit prompt', live.editPrompt),
+          _section('Instrucción del personaje', live.characterPrompt),
+          _section('Instrucción del escenario', live.scenarioPrompt),
+          _section('Instrucción de edición', live.editPrompt),
         ],
       ),
     );
@@ -363,7 +363,7 @@ Future<void> _editCreatorPreset(
     BuildContext context, CreatorPreset? existing) async {
   final store = context.read<AppStore>();
   final nameCtl =
-      TextEditingController(text: existing?.name ?? 'New creator preset');
+      TextEditingController(text: existing?.name ?? 'Nuevo preajuste de creador');
   final charCtl =
       TextEditingController(text: existing?.characterPrompt ?? '');
   final scenCtl =
@@ -396,8 +396,8 @@ Future<void> _editCreatorPreset(
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
       title: Text(existing == null
-          ? 'New creator preset'
-          : 'Edit creator preset'),
+          ? 'Nuevo preajuste de creador'
+          : 'Editar preajuste de creador'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -410,11 +410,11 @@ Future<void> _editCreatorPreset(
                 controller: nameCtl,
                 decoration: const InputDecoration(labelText: 'Nombre'),
               ),
-              sectionHeader('Character prompt'),
+              sectionHeader('Instrucción del personaje'),
               promptField(charCtl),
-              sectionHeader('Scenario prompt'),
+              sectionHeader('Instrucción del escenario'),
               promptField(scenCtl),
-              sectionHeader('Edit prompt'),
+              sectionHeader('Instrucción de edición'),
               promptField(editCtl),
             ],
           ),

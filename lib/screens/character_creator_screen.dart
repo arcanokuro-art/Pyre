@@ -168,7 +168,7 @@ class _CharacterCreatorScreenState extends State<CharacterCreatorScreen> {
           //    read-only base-prompt viewers. Shows which preset the
           //    Creator runs on and lets the user fork/edit it (opens
           //    the shared CreatorPresetsScreen manager).
-          _SectionHeader('Architect prompt'),
+          _SectionHeader('Instrucción del arquitecto'),
           const SizedBox(height: 6),
           const _ArchitectPresetCard(),
 
@@ -681,8 +681,8 @@ class _ArchitectPresetCard extends StatelessWidget {
                       builder: (_) => const CreatorPresetsScreen()),
                 ),
                 icon: const Icon(Icons.tune, size: 18),
-                label: Text(locked ? 'Fork or switch preset'
-                    : 'Manage prompt presets'),
+                label: Text(locked ? 'Duplicar o cambiar preajuste'
+                    : 'Administrar preajustes de instrucciones'),
                 style: TextButton.styleFrom(
                   foregroundColor: EmberColors.primary,
                 ),

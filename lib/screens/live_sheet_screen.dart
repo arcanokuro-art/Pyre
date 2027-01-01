@@ -332,7 +332,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         // chat) rather than a genuine LLM failure — say so when detectable.
         final msg = lsheet.isLiveSheetInFlight(chat.id)
             ? 'Ya se está actualizando la ficha dinámica. Inténtalo en un momento.'
-            : 'Could not generate sheet data.';
+            : 'No se pudieron generar los datos de la ficha.';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(msg)),
         );
@@ -627,7 +627,7 @@ class _EntityCard extends StatelessWidget {
   });
 
   String get _entityLabel {
-    final you = entity.kind == LiveSheetEntityKind.user ? ' (you)' : '';
+    final you = entity.kind == LiveSheetEntityKind.user ? ' (tú)' : '';
     return '${entity.name}$you';
   }
 

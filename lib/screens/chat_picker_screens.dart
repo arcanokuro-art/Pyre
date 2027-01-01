@@ -457,15 +457,15 @@ class _OrganizedCharacterPickerBodyState
         child: EmptyState(
           icon: liveCount == 0 ? Icons.person_outline : Icons.search_off,
           title: liveCount == 0
-              ? 'No characters yet'
+              ? 'Aún no hay personajes'
               : q.isNotEmpty
-                  ? 'No matches'
+                  ? 'Sin resultados'
                   : 'Todos los personajes ya están en este chat.',
           subtitle: liveCount == 0
               ? 'Importa o crea uno desde Biblioteca.'
               : q.isNotEmpty
-                  ? 'Try a different search term.'
-                  : 'They\'re all members already.',
+                  ? 'Prueba con otra búsqueda.'
+                  : 'Todos ya son miembros.',
         ),
       );
     } else {
@@ -573,12 +573,12 @@ class _GroupCharacterPickerScreenState
           Expanded(
             child: _OrganizedCharacterPickerBody(
               subtitle: widget.primary != null
-                  ? 'Pick the members. ${widget.primary!.name} opens the '
-                      'chat (their greeting starts it); everyone joins the '
-                      'scene.'
-                  : 'Pick the members. The first one you pick opens the '
-                      'chat (their greeting starts it); everyone joins the '
-                      'scene.',
+                  ? 'Elige los miembros. ${widget.primary!.name} inicia el '
+                      'chat con su saludo; todos participan en la '
+                      'escena.'
+                  : 'Elige los miembros. El primero que elijas inicia el '
+                      'chat con su saludo; todos participan en la '
+                      'escena.',
               excludeIds: const {},
               buildRow: (c) {
                 final isLockedPrimary = c.id == widget.primary?.id;
@@ -654,10 +654,10 @@ class _GroupCharacterPickerScreenState
                       Expanded(
                         child: Text(
                           n == 0
-                              ? 'Pick at least one member'
+                              ? 'Elige al menos un miembro'
                               : n == 1
                                   ? 'Un miembro · chat individual'
-                                  : '$n members',
+                                  : '$n miembros',
                           style: TextStyle(
                             color: n > 1
                                 ? EmberColors.primary
@@ -935,10 +935,10 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
     );
     final n = _selected.length;
     final status = n == 0
-        ? 'No persona'
+        ? 'Sin perfil'
         : n == 1
             ? 'Solo — 1 persona'
-            : 'Persona party — $n personas (your messages = the whole group)';
+            : 'Grupo de perfiles · $n perfiles (tus mensajes representan a todo el grupo)';
 
     Widget row(Persona p) => CheckboxListTile(
           value: _selected.contains(p.id),
@@ -1025,13 +1025,13 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                           ? Icons.face_outlined
                           : Icons.search_off,
                       title: store.personas.where((p) => !p.deleted).isEmpty
-                          ? 'No personas yet'
-                          : 'No matches',
+                          ? 'Aún no hay perfiles'
+                          : 'Sin resultados',
                       subtitle: store.personas
                               .where((p) => !p.deleted)
                               .isEmpty
                           ? 'Crea uno desde la pestaña de perfiles para jugar con una identidad concreta.'
-                          : 'Nothing matches your search.',
+                          : 'No hay resultados para tu búsqueda.',
                     ),
                   )
                 : ListView.builder(

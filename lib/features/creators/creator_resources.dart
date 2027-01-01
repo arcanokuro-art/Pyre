@@ -68,7 +68,7 @@ class CreatorResources extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const resources = {
-      'model_sheet': 'Modelo global / Model Sheet',
+      'model_sheet': 'Modelo global / Ficha de modelo',
       'front_view': 'Vista frontal',
       'back_view': 'Vista trasera',
     };

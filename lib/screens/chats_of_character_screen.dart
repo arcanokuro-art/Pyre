@@ -28,7 +28,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(character?.name ?? 'Chats'),
+        title: Text(character?.name ?? 'Conversaciones'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -118,7 +118,7 @@ class _ChatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lastMsg = chat.messages.isEmpty ? null : chat.messages.last;
-    final lastText = lastMsg?.text ?? 'No messages yet.';
+    final lastText = lastMsg?.text ?? 'Aún no hay mensajes.';
     final persona = chat.personaId == null
         ? null
         : store.personas.firstWhere(

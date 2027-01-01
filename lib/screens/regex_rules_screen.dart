@@ -123,7 +123,7 @@ class RegexRulesScreen extends StatelessWidget {
                             color: EmberColors.textMid),
                       ),
                       title: Text(
-                        r.name.isEmpty ? '(unnamed rule)' : r.name,
+                        r.name.isEmpty ? 'Regla sin nombre' : r.name,
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       subtitle: Text(
@@ -186,13 +186,13 @@ class RegexRulesScreen extends StatelessWidget {
 
   static String _subtitleFor(RegexRule r) {
     final streamBits = <String>[];
-    if (r.streams.contains(RegexStream.userInput)) streamBits.add('User');
+    if (r.streams.contains(RegexStream.userInput)) streamBits.add('Usuario');
     if (r.streams.contains(RegexStream.aiOutput)) streamBits.add('IA');
     final stageBits = <String>[];
-    if (r.affectsDisplay) stageBits.add('display');
-    if (r.affectsPrompt) stageBits.add('prompt');
+    if (r.affectsDisplay) stageBits.add('pantalla');
+    if (r.affectsPrompt) stageBits.add('instrucción');
     final flags = r.flags.isEmpty ? '' : '/${r.flags}';
-    final pat = r.pattern.isEmpty ? '(empty)' : '/${r.pattern}$flags';
+    final pat = r.pattern.isEmpty ? '(vacío)' : '/${r.pattern}$flags';
     return '$pat  ·  ${streamBits.join("+")}  ·  ${stageBits.join("+")}';
   }
 
@@ -257,10 +257,10 @@ class RegexRulesScreen extends StatelessWidget {
         }
       }
       final parts = <String>[
-        'Imported $added rule${added == 1 ? "" : "s"}',
-        if (skipped > 0) '$skipped duplicate${skipped == 1 ? "" : "s"} skipped',
+        'Se importaron $added ${added == 1 ? "regla" : "reglas"}',
+        if (skipped > 0) 'Se omitieron $skipped ${skipped == 1 ? "duplicado" : "duplicados"}',
         if (disabledCount > 0)
-          '$disabledCount imported disabled (review before enabling)',
+          '$disabledCount importadas desactivadas (revísalas antes de activarlas)',
       ];
       messenger.showSnackBar(SnackBar(content: Text('${parts.join(' · ')}.')));
     } catch (e) {
@@ -344,10 +344,10 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     final raw = _find.text;
     if (raw.trim().isEmpty) return null;
     final lit = parseRegexLiteral(raw);
-    if (lit.pattern.isEmpty) return 'Pattern is empty.';
+    if (lit.pattern.isEmpty) return 'El patrón está vacío.';
     return regexPatternIsValid(lit.pattern, lit.flags)
         ? null
-        : 'Invalid regex — this rule would never match anything.';
+        : 'La expresión regular no es válida y nunca coincidiría.';
   }
 
   /// Build the in-progress rule from the current form fields (for preview /
@@ -605,7 +605,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
               border: Border.all(color: EmberColors.stroke),
             ),
             child: SelectableText(
-              preview.isEmpty ? '(empty)' : preview,
+              preview.isEmpty ? '(vacío)' : preview,
               style: TextStyle(color: EmberColors.textHigh),
             ),
           ),

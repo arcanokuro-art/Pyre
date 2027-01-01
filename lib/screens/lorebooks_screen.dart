@@ -75,10 +75,10 @@ class LorebookList extends StatelessWidget {
         icon: Icons.menu_book_outlined,
         title: 'Aún no hay libros de conocimientos',
         subtitle: hiddenCount > 0
-            ? 'You have $hiddenCount embedded lorebook${hiddenCount == 1 ? "" : "s"} '
-                'bound to characters (kept out of this list to reduce '
-                'clutter — they still inject in chat). Create or import '
-                'a new one to add it here.'
+            ? 'Tienes $hiddenCount libro${hiddenCount == 1 ? "" : "s"} integrado${hiddenCount == 1 ? "" : "s"} '
+                'vinculados a personajes. Se omiten de esta lista para mantenerla '
+                'ordenada y siguen disponibles en el chat. Crea o importa '
+                'uno para añadirlo aquí.'
             : 'Los libros aportan información del mundo o datos al chat cuando aparecen palabras clave.',
         ctaLabel: 'Crear',
         ctaIcon: Icons.add,
@@ -355,7 +355,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
               await _embedIntoCard(context, store, l, messenger);
             },
           ),
-          _menuSectionLabel('Library'),
+          _menuSectionLabel('Biblioteca'),
           // 2026-07-13 (community request): lorebooks file into folders too —
           // the same sub-sheet as the character/persona kebabs, over
           // folder.lorebookIds.
@@ -532,9 +532,9 @@ Future<void> _embedIntoCard(
     SnackBar(
       content: Text(
         embedded
-            ? 'Embedded "${l.name}" into ${char.name}. '
+            ? 'Se integró «${l.name}» en ${char.name}. '
                 'Se incluirá al exportar la tarjeta.'
-            : 'Linked "${l.name}" to ${char.name} as a shared lorebook.',
+            : 'Se vinculó «${l.name}» a ${char.name} como libro compartido.',
       ),
     ),
   );
@@ -608,7 +608,7 @@ Future<void> importLorebookFile(BuildContext context) async {
 Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
   final store = context.read<AppStore>();
   final nameCtl =
-      TextEditingController(text: existing?.name ?? 'New lorebook');
+      TextEditingController(text: existing?.name ?? 'Nuevo libro de conocimientos');
   final descCtl = TextEditingController(text: existing?.description ?? '');
   // Completeness-gaps: inline blank-name error (was a silent no-op). Tracked
   // via StatefulBuilder so the dialog can rebuild with the error / clear it.
@@ -739,7 +739,7 @@ class LorebookEditScreen extends StatelessWidget {
                   child: ExpansionTile(
                     title: Text(
                       entry.keys.isEmpty
-                          ? (entry.constant ? '(constant)' : '(no keys)')
+                          ? (entry.constant ? 'Constante' : 'Sin palabras clave')
                           : entry.keys.join(', '),
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
