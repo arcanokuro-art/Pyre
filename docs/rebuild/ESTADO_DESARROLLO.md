@@ -96,3 +96,11 @@ El Debian y el APK de esa ejecución se generaron como artefactos de prueba. Sus
 Las pruebas de widgets simulan tamaños y temas de plataforma. No se instalaron los paquetes en una laptop Ubuntu ni en un dispositivo Android físico. La revisión visual de todos los estados, menús secundarios, diálogos, perfiles con datos reales y la simulación con el núcleo nativo sigue pendiente. Los textos de excepciones de bibliotecas externas y las interpolaciones dinámicas requieren revisión adicional. Los candidatos heurísticos deben clasificarse antes de aceptar R13.
 
 El workflow guarda capturas y compila paquetes de prueba. No publica una versión oficial ni modifica main.
+
+### Validación ampliada
+
+La [ejecución 35](https://github.com/arcanokuro-art/Pyre/actions/runs/53119922845), revisión `c0615b2`, aprobó los trabajos de Rust, Linux y Android ARM64. Flutter registró 2,491 pruebas aprobadas y 2 omitidas. Las 49 pruebas específicas de localización aprobaron, incluidas pantallas adicionales y un control con texto ampliado. Se ajustó la distribución de las etiquetas de controles deslizantes para evitar desbordamientos en pantallas estrechas.
+
+La auditoría estática informó 190 candidatos heurísticos. Queda pendiente clasificarlos y verificar los estados no cubiertos en dispositivos reales. La aprobación de CI no implica la aceptación completa de R13.
+
+Los artefactos `pyre-linux-deb-pruebas` y `pyre-android-arm64-pruebas` contienen los paquetes de prueba. SHA-256 del Debian `f459a3370aace723d1070827d37049ed0099689abc3ebeea83292879e56e041f` y del APK `4620e84a846a468237b00fab33f26ba7a7534501726713d4c87848b0f85ff563`.
