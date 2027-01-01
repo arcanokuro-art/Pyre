@@ -20,13 +20,13 @@
 // Why JS injection here and not navigation control? webview_windows
 // doesn't expose a per-request navigation delegate. We compensate
 // by (a) injecting the click+blob hook so downloads are caught
-// before the page tries to navigate, and (b) the import '../services/ui_error_es_mx.dart';
-import callback
+// before the page tries to navigate, and (b) the import callback
 // runs through Discover's `_importFromUrl`, which already validates
 // the URL is on the trusted-host allowlist before fetching.
 
 import 'dart:async';
 import 'dart:convert';
+import '../services/ui_error_es_mx.dart';
 import 'dart:io';
 import 'dart:typed_data';
 

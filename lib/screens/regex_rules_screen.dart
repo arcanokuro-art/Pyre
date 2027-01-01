@@ -1,7 +1,6 @@
 // Pyre 1.1 (F4) — Regex (find/replace) management UI.
 //
-// A list of rules (enable/disable + edit + delete + add-new + import '../services/ui_error_es_mx.dart';
-import from a
+// A list of rules (enable/disable + edit + delete + add-new + import
 // SillyTavern regex .json), and a full-screen editor with a LIVE TEST box so
 // the user sees the effect of their rule immediately.
 //
@@ -9,6 +8,7 @@ import from a
 // screen only manages the rule list in AppStore.
 
 import 'dart:convert';
+import '../services/ui_error_es_mx.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';

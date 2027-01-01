@@ -129,6 +129,11 @@ def main():
     parser.add_argument('--crear-inventario', action='store_true', help='Guardar inventario inicial para revisión')
     args = parser.parse_args()
     errors = []
+    # Las directivas mal insertadas en comentarios pueden romper la compilación.
+    for path in (ROOT / 'lib').rglob('*.dart'):
+        for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            if line.startswith('import ') and line[7:8] not in (chr(39), chr(34)):
+                errors.append(f'Directiva import inválida: {path.relative_to(ROOT)}:{number}')
     main_dart = (ROOT / 'lib/main.dart').read_text()
     for required in ("locale: const Locale('es', 'MX')",
                      "supportedLocales: const [Locale('es', 'MX')]",
