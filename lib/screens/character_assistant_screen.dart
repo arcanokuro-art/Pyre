@@ -5037,7 +5037,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               size: 16,
             ),
             label: Text(
-              _showCanvas ? 'Chat' : 'Ficha',
+              _showCanvas ? 'Conversación' : 'Ficha',
               style: TextStyle(color: EmberColors.primary),
             ),
             onPressed: () => setState(() => _showCanvas = !_showCanvas),

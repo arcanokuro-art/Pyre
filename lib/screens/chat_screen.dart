@@ -3189,8 +3189,8 @@ class _ChatScreenState extends State<ChatScreen> {
           (chat.characterIds.isNotEmpty
               ? (chat.characterSnapshots[chat.characterIds.first]?.name ??
                   store.characterById(chat.characterIds.first)?.name ??
-                  'Character')
-              : 'Character');
+                  'Personaje')
+              : 'Personaje');
       final content = asSillyTavern
           ? chatToSillyTavernJsonl(
               chat: chat,
@@ -4950,7 +4950,7 @@ class _ChatScreenState extends State<ChatScreen> {
     // group, else the single character's name (unchanged for 1:1 chats).
     final headerFallback = groupMembers.length > 1
         ? groupChatHeaderTitle([for (final m in groupMembers) m.name])
-        : (character?.name ?? 'Chat');
+        : (character?.name ?? 'Conversación');
     // The chat's bubble opacity drives both message bubbles AND the
     // top/bottom chrome (app bar + input bar) so the character art shows
     // through everywhere instead of being clipped to a narrow band.

@@ -180,8 +180,7 @@ ChatImportResult _importPyreJson(
   // Collision-safe id.
   if (existingChatIds.contains(chat.id)) {
     chat.id = newId('chat');
-    warnings.add('A chat with the same id already exists — imported as a new '
-        'copy.');
+    warnings.add('Ya existe una conversación con el mismo identificador. Se importó como una copia nueva.');
   }
 
   // Character binding. pyre.chat.v1 is self-contained (it carries the frozen
@@ -192,10 +191,8 @@ ChatImportResult _importPyreJson(
   if (primary != null && !bound) {
     final name = chat.characterSnapshots[primary]?.name;
     warnings.add(name != null && name.isNotEmpty
-        ? "The character '$name' isn't in your library — imported as a "
-            'standalone copy (it uses the snapshot saved in the file).'
-        : "This chat's character isn't in your library — imported as a "
-            'standalone copy.');
+        ? "El personaje '$name' no está en tu biblioteca. Se importó una copia independiente con los datos guardados en el archivo."
+        : "El personaje de esta conversación no está en tu biblioteca. Se importó una copia independiente.");
   }
 
   final title = _titleFor(chat, chat.characterSnapshots[primary]?.name);
@@ -302,10 +299,8 @@ ChatImportResult _importJsonl(
     if (candidateCharacterId != null) {
       final name = (header?['character_name'] as String?)?.trim();
       warnings.add(name != null && name.isNotEmpty
-          ? "The character '$name' isn't in your library — imported as a "
-              'standalone chat.'
-          : "This chat's character isn't in your library — imported as a "
-              'standalone chat.');
+          ? "El personaje '$name' no está en tu biblioteca. Se importó una conversación independiente."
+          : "El personaje de esta conversación no está en tu biblioteca. Se importó una conversación independiente.");
     }
   }
 
@@ -315,8 +310,7 @@ ChatImportResult _importJsonl(
     final savedId = meta['pyre_chat_id'];
     if (savedId is String && savedId.isNotEmpty) {
       if (existingChatIds.contains(savedId)) {
-        warnings.add('A chat with the same id already exists — imported as a '
-            'new copy.');
+        warnings.add('Ya existe una conversación con el mismo identificador. Se importó como una copia nueva.');
       } else {
         chatId = savedId;
       }
@@ -335,9 +329,7 @@ ChatImportResult _importJsonl(
   );
 
   if (format == ChatImportFormat.pyreJsonl) {
-    warnings.add('JSONL import restores the message timeline only — chat '
-        'title, memory, and branch snapshots are in the full-fidelity Pyre '
-        'JSON export.');
+    warnings.add('La importación JSONL solo restaura la secuencia de mensajes. El título, la memoria y las ramas se conservan en la exportación JSON completa de Pyre.');
   }
 
   final title = (header?['character_name'] as String?)?.trim();

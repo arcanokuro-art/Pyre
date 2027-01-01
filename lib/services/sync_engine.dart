@@ -1634,7 +1634,7 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
       addLocal('persona', p.id, p.mtime, p.name);
     }
     for (final c in store.chats) {
-      addLocal('chat', c.id, c.mtime, c.title ?? 'Chat');
+      addLocal('chat', c.id, c.mtime, c.title ?? 'Conversación');
     }
     for (final p in store.presets) {
       if (!p.locked) addLocal('preset', p.id, p.mtime, p.name);
@@ -1674,7 +1674,7 @@ class SyncEngine extends ChangeNotifier with WidgetsBindingObserver {
     addRemoteList('characters', 'character',
         (m) => (m['name'] as String?) ?? '');
     addRemoteList('personas', 'persona', (m) => (m['name'] as String?) ?? '');
-    addRemoteList('chats', 'chat', (m) => (m['title'] as String?) ?? 'Chat');
+    addRemoteList('chats', 'chat', (m) => (m['title'] as String?) ?? 'Conversación');
     addRemoteList('presets', 'preset', (m) => (m['name'] as String?) ?? '');
     addRemoteList('lorebooks', 'lorebook', (m) => (m['name'] as String?) ?? '');
     addRemoteList('regexRules', 'regexRule', (m) => (m['name'] as String?) ?? '');

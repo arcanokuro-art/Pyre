@@ -34,7 +34,7 @@ jobs:
           channel: stable
           cache: true
       - name: Dependencias Linux
-        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libnotify-dev libayatana-appindicator3-dev xvfb
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libnotify-dev libayatana-appindicator3-dev xvfb fonts-dejavu-core
       - name: Generar puente
         run: |
           flutter pub get
@@ -64,6 +64,7 @@ jobs:
           import base64
           from pathlib import Path
           for path in sorted(Path('build/r13-capturas').glob('*.png')):
+              if path.name not in {'linux-biblioteca.png', 'android-charMujer.png', 'android-conversaciones.png', 'android-conexiones.png'}: continue
               print('R13_IMAGE_BEGIN ' + path.name)
               data = base64.b64encode(path.read_bytes()).decode()
               for offset in range(0, len(data), 4000):

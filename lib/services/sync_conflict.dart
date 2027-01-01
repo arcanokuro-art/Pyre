@@ -69,7 +69,7 @@ class SyncConflict {
   bool get remoteIsNewer => remote.mtime > local.mtime;
 
   /// A short, user-readable description of which side is newer, for the dialog.
-  String get newerSideLabel => remoteIsNewer ? 'Other device' : 'This device';
+  String get newerSideLabel => remoteIsNewer ? 'Otro dispositivo' : 'Este dispositivo';
 }
 
 /// PURE conflict detector. Given the LOCAL records, the INCOMING (remote)

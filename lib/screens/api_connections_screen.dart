@@ -190,7 +190,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                               if (active) ...[
                                 const SizedBox(width: 6),
                                 _ProviderBadge(
-                                  label: 'CHAT',
+                                  label: 'CONVERSACIÓN',
                                   color: EmberColors.primary,
                                 ),
                               ],

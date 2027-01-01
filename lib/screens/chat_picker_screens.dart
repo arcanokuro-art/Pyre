@@ -222,7 +222,7 @@ Future<void> startNewChatFlow(BuildContext context) async {
         children: [
           ListTile(
             leading: Icon(Icons.person_outline, color: EmberColors.primary),
-            title: const Text('Chat'),
+            title: const Text('Conversación'),
             subtitle: Text(
               'Elige un personaje para conversar.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),

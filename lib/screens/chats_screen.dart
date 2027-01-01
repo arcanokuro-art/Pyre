@@ -216,7 +216,7 @@ class _CharacterChatsRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    character?.name ?? 'Chat',
+                    character?.name ?? 'Conversación',
                     style: const TextStyle(
                         fontWeight: FontWeight.w700, fontSize: 15),
                   ),

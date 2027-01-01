@@ -2551,7 +2551,7 @@ void _showCharacterMenu(BuildContext context, AppStore store, Character c) {
   showMenuSheet<void>(
     context,
     itemsBuilder: (sheet) => [
-          _menuSectionLabel('Chat'),
+          _menuSectionLabel('Conversación'),
           ListTile(
             leading: Icon(Icons.add_comment_outlined,
                 color: EmberColors.primary),

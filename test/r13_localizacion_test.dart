@@ -1,8 +1,10 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -44,6 +46,7 @@ class _Storage implements StoreBackend {
 }
 
 const _capture = bool.fromEnvironment('R13_CAPTURAS');
+bool _reviewFont = false;
 
 Future<void> _captureScreen(WidgetTester tester, String name) async {
   if (!_capture) return;
@@ -67,10 +70,11 @@ Widget _app(AppStore store, Widget screen, TargetPlatform platform) {
     child: RepaintBoundary(
       key: const ValueKey('r13-capture'),
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         locale: const Locale('es', 'MX'),
         supportedLocales: const [Locale('es', 'MX')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: ThemeData(platform: platform),
+        theme: ThemeData(platform: platform, fontFamily: _capture && _reviewFont ? 'R13Review' : null),
         home: screen,
       ),
     ),
@@ -81,6 +85,15 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory temporaryDirectory;
   setUpAll(() async {
+    if (_capture && Platform.isLinux) {
+      final font = File('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf');
+      if (await font.exists()) {
+        final loader = FontLoader('R13Review')
+          ..addFont(Future.value(ByteData.sublistView(await font.readAsBytes())));
+        await loader.load();
+        _reviewFont = true;
+      }
+    }
     temporaryDirectory = await Directory.systemTemp.createTemp('pyre-r13-');
     PathProviderPlatform.instance = _TestPaths(temporaryDirectory.path);
   });
