@@ -145,3 +145,16 @@ Base revisada [c5d6783](https://github.com/arcanokuro-art/Pyre/commit/c5d6783). 
 - Se añadieron pruebas de invariantes y revisiones SQLite en Rust, paridad de memoria mediante el puente nativo, proyección de perfiles y valores fijos en Flutter.
 - El entorno local no dispone de Flutter, Rust ni Android SDK. Las pruebas y compilaciones se ejecutan mediante GitHub Actions. No se dispuso de credenciales API ni dispositivos físicos para pruebas reales.
 - La revisión visual física y las mediciones de estabilidad y rendimiento siguen pendientes. Los paquetes de CI son de prueba y no constituyen aceptación funcional.
+
+### Resultados de CI de la revisión R01–R10
+
+La [ejecución 53261246562](https://github.com/arcanokuro-art/Pyre/actions/runs/53261246562) de [938d817](https://github.com/arcanokuro-art/Pyre/commit/938d8177ad905336987da9e31e877b34394bbc6c) aprobó los trabajos Rust, Linux y Android ARM64. Se ejecutaron Cargo Check, Clippy y pruebas Rust, Flutter Analyze, pruebas Flutter, integración del puente nativo y revisión de paquetes. Flutter registró 2,498 pruebas aprobadas y 2 omitidas. Las 49 pruebas específicas de localización aprobaron.
+
+Los artefactos de prueba se encuentran en esa ejecución de GitHub Actions.
+
+| Paquete | SHA-256 |
+|---|---|
+| Debian amd64 | `9e97f8143191dd9ceca79d5df039a3ce746e8fc6a35ebc9aed3a1150a7039783` |
+| Android ARM64 | `4f8ffc9ca4938ca7b0cfbd25c6c4a26da71a7b09bd79b20c4cf180306edf376a` |
+
+La aprobación de CI acredita compilación y pruebas automatizadas. La aceptación de cada requisito permanece sujeta a las verificaciones pendientes indicadas en la tabla. No se realizó instalación física ni se usaron credenciales de proveedores externos.
