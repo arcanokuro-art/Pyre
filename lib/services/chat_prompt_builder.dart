@@ -39,6 +39,7 @@ import 'lorebook_inject.dart';
 import 'memory.dart' as ltm;
 import 'preset_assembly.dart';
 import 'prompt_plan.dart';
+import 'profile_context.dart';
 import 'regex_rules.dart';
 import 'story_roadmap.dart' as roadmap;
 
@@ -84,6 +85,9 @@ class PromptSegment {
 class ChatPromptInputs {
   /// The chat being sent.
   final Chat chat;
+
+  /// Validación nativa del camino activo, cuando está disponible.
+  final List<MemoryCheckpoint>? validatedMemory;
 
   /// The resolved RESPONDER character for this turn (the selected
   /// responder's snapshot/library record), or null if none. Mirrors
@@ -189,6 +193,7 @@ class ChatPromptInputs {
 
   const ChatPromptInputs({
     required this.chat,
+    this.validatedMemory,
     required this.character,
     required this.persona,
     this.personaParty = const [],
@@ -550,7 +555,7 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
   // Pyre 1.1 (F1): the LTM recap can be placed anywhere via the {{summary}}
   // macro. We resolve it ONCE here and let `fill()` substitute it; if the
   // macro fires we suppress the hardcoded recap block below (no double inject).
-  final recap = ltm.buildRecapBlock(chat);
+  final recap = ltm.buildRecapBlock(chat, validated: inputs.validatedMemory);
   // `fill()` flips this when it substitutes a {{summary}} occurrence. We SEED
   // it from a pre-scan of BOTH preset fields so the suppression is robust to
   // fill order: the main prompt is filled BEFORE the hardcoded-recap decision
@@ -1133,7 +1138,7 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
   }
 
   // Replay only the post-recap window so we don't blow the context.
-  final start = ltm.firstUncoveredIndex(chat);
+  final start = ltm.firstUncoveredIndex(chat, validated: inputs.validatedMemory);
   var windowed = chat.messages.sublist(start.clamp(0, chat.messages.length));
   // Slice D-3: reactive context-recovery trim. `maxHistoryMessages == null`
   // (the overwhelming default — every non-recovery call) leaves `windowed`
@@ -1332,6 +1337,27 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
     }
   }
 
+  final activeCharacters = <Character>[];
+  if (isPartyScene) {
+    for (final id in chat.characterIds) {
+      final member = chat.characterSnapshots[id] ?? inputs.lookupCharacter(id);
+      if (member != null) activeCharacters.add(member);
+    }
+  } else if (character != null) {
+    activeCharacters.add(character);
+  }
+  final activePersonas = isPersonaParty
+      ? inputs.personaParty
+      : <Persona>[if (persona != null) persona];
+  final profileContext = rebuiltProfileContext(activeCharacters, activePersonas);
+  if (profileContext.isNotEmpty) {
+    // Los datos de perfil nunca se incorporan al bloque de sistema.
+    final firstNonSystem = planSegments.indexWhere((s) => s.slot != PlanSlot.leadingSystem);
+    planSegments.insert(firstNonSystem < 0 ? planSegments.length : firstNonSystem, PlanSegment(
+      role: 'user', slot: PlanSlot.beforeHistoryTurn,
+      kind: PromptSegmentKind.character, content: profileContext, id: nextId('profileData'),
+    ));
+  }
   final plan = PromptPlan(planSegments);
   final turns = plan.toChatTurns();
 

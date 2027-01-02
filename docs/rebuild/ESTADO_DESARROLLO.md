@@ -120,3 +120,28 @@ La [ejecución 53154327867](https://github.com/arcanokuro-art/Pyre/actions/runs/
 SHA-256 del Debian `98a220f87cb13148e0224a29a94af5cfd3416839d210487d2e97c08aec984f1f` y del APK `6c85ba037e23117f277e98b3eda3b4d15fc33a1f7a4c3299f8f51ed30772eb75`.
 
 Se corrigió después de esa ejecución la presentación de un marcador interno del creador y de avisos locales sin proveedor. La revisión posterior se valida en el flujo de GitHub Actions de la rama. Las capturas se generaron mediante pruebas de widgets con tamaños simulados. La descarga local del archivo de capturas devolvió HTTP 503, por lo que no se pudo completar su inspección visual en esta revisión. Sigue pendiente la comprobación en dispositivos físicos y de los candidatos heurísticos restantes.
+
+## R01–R10 · Auditoría de continuación
+
+Base revisada [c5d6783](https://github.com/arcanokuro-art/Pyre/commit/c5d6783). Los porcentajes expresan estados de aceptación. Un 50 % indica implementación parcial y requiere todavía evidencia funcional. No se considera aceptado ningún requisito solo por compilar.
+
+| Requisito | Estado | Implementado y corregido | Pendiente y límites |
+|---|---|---|---|
+| R01 | 50 % | Formularios conservados. Se fijó el fondo de las secciones plegables al tema para evitar superficies grises. Pruebas de widgets y capturas simuladas existentes. | Comparar todas las pantallas y estados con la interfaz original en Ubuntu, Android y tabletas. Revisar desplazamiento y desbordamientos físicos. |
+| R02 | 50 % | Chat original con streaming, edición, variantes y cancelación. El contexto del creador reconstruido incorpora datos de perfiles activos como datos narrativos. | Verificar las cuatro combinaciones con un proveedor real y completar la migración del ensamblador y del transporte a Rust. |
+| R03 | 50 % | Checkpoints con huellas de contenido y camino. El ensamblador consulta la validación Rust para el camino activo y conserva compatibilidad si el puente no está disponible. Se descartan anclas negativas y registros eliminados. | Persistencia y recuperación completas en SQLite, contradicciones y pruebas prolongadas de ramas. No se cambiaron parámetros de memoria. |
+| R04 | 50 % | Adaptadores originales de API y pruebas simuladas. Adaptadores Rust con pruebas de HTTP/SSE y cancelación. Se añadió `cargo check` al flujo. | Integrar todas las capacidades y parámetros del transporte Rust con el chat. No hay credenciales ni autorización para pruebas con proveedores reales en este entorno. |
+| R05 | 50 % | Cuatro HTML comprobados localmente contra sus SHA-256. Los controles fijos muestran su valor y se validan los campos obligatorios visibles al guardar. Rust valida valores fijos del inventario, impide cambiar el tipo y eliminar campos fijos existentes. SQLite conserva revisiones. | Paridad completa de controles dinámicos y constantes de transición. Faltan pruebas funcionales de todas las combinaciones y validación del inventario campo por campo. |
+| R06 | 50 % | Controles de vínculos en creadores y estado narrativo con validación de eventos existentes. | CRUD e historial de relaciones por historia, recuperación contextual y evidencia de evolución aún no integrados integralmente. |
+| R07 | 50 % | Biblioteca y activación contextual existentes, prioridades, pruebas de alcance e importación. | Migración de la selección y el presupuesto a Rust y separación completa de datos importados de instrucciones privilegiadas, incluidos marcadores de presets. |
+| R08 | 50 % | Recursos 2D originales y asociaciones en formularios. | Verificar todos los estados y su recuperación contextual durante el roleplay en ambas plataformas. |
+| R09 | 50 % | Selección, galería, referencias locales y vistas previas existentes. | Verificar organización, archivos faltantes, carga progresiva e instalación en Android y Linux. |
+| R10 | 50 % | Historial, variantes y ramas existentes. Validación de memoria del camino activo en el chat y pruebas de huellas. | Prueba de cierre y reapertura de múltiples historias y ramas con persistencia SQLite completa. |
+
+### Evidencia y limitaciones de esta revisión
+
+- Se verificaron los cuatro archivos privados con `tool/verificar_referencias.py`. No se incorporaron al repositorio.
+- La auditoría `tool/auditar_es_mx.py` y las tres pruebas de Python aprobaron localmente. Persisten 175 candidatos heurísticos de R13 que requieren clasificación contextual.
+- Se añadieron pruebas de invariantes y revisiones SQLite en Rust, paridad de memoria mediante el puente nativo, proyección de perfiles y valores fijos en Flutter.
+- El entorno local no dispone de Flutter, Rust ni Android SDK. Las pruebas y compilaciones se ejecutan mediante GitHub Actions. No se dispuso de credenciales API ni dispositivos físicos para pruebas reales.
+- La revisión visual física y las mediciones de estabilidad y rendimiento siguen pendientes. Los paquetes de CI son de prueba y no constituyen aceptación funcional.

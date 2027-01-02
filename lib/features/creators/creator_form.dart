@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'creator_schema.dart';
 import 'creator_repetitions.dart';
 import 'creator_resources.dart';
+import '../../theme.dart';
 
 /// Formulario nativo basado en las claves y opciones de la referencia verificada.
 /// Las secciones con recursos y listas se integran mediante [sectionContent].
@@ -127,10 +128,11 @@ class CreatorForm extends StatefulWidget {
   });
 
   @override
-  State<CreatorForm> createState() => _CreatorFormState();
+  State<CreatorForm> createState() => CreatorFormState();
 }
 
-class _CreatorFormState extends State<CreatorForm> {
+class CreatorFormState extends State<CreatorForm> {
+  CreatorSchema? _loadedSchema;
   late final Future<CreatorSchema> _schema =
       (widget.schema == null ? CreatorSchema.load(widget.kind) : Future.value(widget.schema!)).then((schema) {
     for (final section in schema.sections) {
@@ -152,6 +154,7 @@ class _CreatorFormState extends State<CreatorForm> {
         });
       }
     }
+    _loadedSchema = schema;
     return schema;
   });
   late final JsonMap _data = _copy(widget.initial);
@@ -166,6 +169,25 @@ class _CreatorFormState extends State<CreatorForm> {
   }
 
   JsonMap _copy(JsonMap value) => _clone(value) as JsonMap;
+
+  /// Valida el esquema completo, incluidas las secciones plegadas.
+  String? validateFields() {
+    final schema = _loadedSchema;
+    if (schema == null) return 'Espera a que cargue el creador.';
+    for (final section in schema.sections) {
+      for (final field in (section['fields'] as List).cast<JsonMap>()) {
+        if (!fieldVisible(field, _data) || field['required'] != true) continue;
+        final value = readPath(_data, field['key'] as String);
+        if (value == null || (value is String && value.trim().isEmpty)) {
+          final label = field['label'] as String;
+          return 'Completa «${_fieldLabelsEsMx[label] ?? label}» en ${section['title']}.';
+        }
+      }
+    }
+    return null;
+  }
+
+  JsonMap snapshot() => _copy(_data);
 
   void _changed() => widget.onChanged(_copy(_data));
 
@@ -209,7 +231,11 @@ class _CreatorFormState extends State<CreatorForm> {
     final path = field['key'] as String;
     final rawLabel = field['label'] as String;
     final label = _fieldLabelsEsMx[rawLabel] ?? rawLabel;
-    final value = readPath(_data, path)?.toString() ?? '';
+    final stored = readPath(_data, path)?.toString() ?? '';
+    final fixedOptions = (field['options'] as List).cast<JsonMap>();
+    final value = field['type'] == 'fixed' && stored.isNotEmpty && fixedOptions.isNotEmpty
+        ? (fixedOptions.where((o) => o['value'] == stored).firstOrNull?['label'] as String? ?? stored)
+        : stored;
     if (field['type'] != 'select') {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -222,7 +248,7 @@ class _CreatorFormState extends State<CreatorForm> {
               ? (v) => (v == null || v.trim().isEmpty) ? 'Este campo es obligatorio.' : null
               : null,
           decoration: InputDecoration(labelText: label),
-          onChanged: (v) => _set(path, v),
+          onChanged: field['type'] == 'fixed' || field['disabled'] == true ? null : (v) => _set(path, v),
         ),
       );
     }
@@ -280,6 +306,10 @@ class _CreatorFormState extends State<CreatorForm> {
           for (final section in schema.sections)
             ExpansionTile(
               key: PageStorageKey('${widget.kind.key}:${section['id']}'),
+              backgroundColor: EmberColors.bgDeep,
+              collapsedBackgroundColor: EmberColors.bgDeep,
+              shape: const Border(),
+              collapsedShape: const Border(),
               title: Text(section['title'] as String),
               initiallyExpanded: section['id'] == 'perfil',
               childrenPadding: const EdgeInsets.symmetric(horizontal: 16),

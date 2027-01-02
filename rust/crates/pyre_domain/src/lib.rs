@@ -41,6 +41,45 @@ impl DomainError {
     }
 }
 
+// El inventario aprobado es la única fuente de opciones fijas. No se
+// transforman campos desconocidos ni valores de perfiles antiguos.
+pub fn fixed_fields(kind: ProfileKind) -> Vec<(String, Value)> {
+    use std::sync::OnceLock;
+    static SCHEMA: OnceLock<Value> = OnceLock::new();
+    let schema = SCHEMA.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../../assets/rebuild/creadores.json"))
+            .expect("El inventario de creadores debe ser JSON válido")
+    });
+    let key = match kind {
+        ProfileKind::CharHombre => "char_hombre",
+        ProfileKind::CharMujer => "char_mujer",
+        ProfileKind::UserHombre => "user_hombre",
+        ProfileKind::UserMujer => "user_mujer",
+    };
+    let mut result = Vec::new();
+    if let Some(sections) = schema[key]["sections"].as_array() {
+        for section in sections {
+            if let Some(fields) = section["fields"].as_array() {
+                for field in fields {
+                    if field["type"] != "fixed" && field["disabled"] != true {
+                        continue;
+                    }
+                    let value = field.get("default").filter(|v| !v.is_null())
+                        .or_else(|| field["options"].as_array()?.first()?.get("value"));
+                    if let (Some(path), Some(value)) = (field["key"].as_str(), value) {
+                        result.push((path.to_owned(), value.clone()));
+                    }
+                }
+            }
+        }
+    }
+    result
+}
+
+fn field_at<'a>(fields: &'a Value, path: &str) -> Option<&'a Value> {
+    path.split('.').try_fold(fields, |value, part| value.get(part))
+}
+
 impl Profile {
     pub fn validate(&self) -> Result<(), DomainError> {
         if self.id.trim().is_empty() {
@@ -60,6 +99,18 @@ impl Profile {
                 "campos_invalidos",
                 "Los campos del perfil deben ser un objeto JSON.",
             ));
+        }
+        for (path, expected) in fixed_fields(self.kind) {
+            // Los perfiles anteriores pueden omitir el campo. Si existe,
+            // debe respetar el valor de la plantilla aprobada.
+            if let Some(value) = field_at(&self.fields, &path) {
+                if value != &expected {
+                    return Err(DomainError::new(
+                        "campo_fijo_invalido",
+                        "Un campo fijo del perfil no coincide con su plantilla.",
+                    ));
+                }
+            }
         }
         Ok(())
     }
@@ -102,6 +153,20 @@ mod tests {
         assert_eq!(p, copy);
         assert!(!p.kind.is_character());
         assert!(ProfileKind::CharHombre.is_character());
+    }
+
+    #[test]
+    fn enforces_only_approved_fixed_values() {
+        let mut p = Profile {
+            id: "p".into(), kind: ProfileKind::CharHombre, revision: 1,
+            fields: json!({"identidad": {"genero": "hombre", "orientacion": "heterosexual"},
+                "extension": {"valor": 7}}),
+        };
+        assert!(p.validate().is_ok());
+        p.fields["identidad"]["genero"] = json!("mujer");
+        assert_eq!(p.validate().unwrap_err().code, "campo_fijo_invalido");
+        p.kind = ProfileKind::CharMujer;
+        assert!(p.validate().is_ok());
     }
 
     #[test]

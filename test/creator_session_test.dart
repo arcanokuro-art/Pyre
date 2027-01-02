@@ -39,5 +39,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(saved?['fields']['identidad']['nombre'], 'Prueba');
     expect(saved?['revision'], 1);
+    expect(saved?['fields']['identidad']['genero'], 'hombre');
+    expect(saved?['fields']['sexualidad_intimidad']['orientacion_sexual'], 'heterosexual');
   });
 }

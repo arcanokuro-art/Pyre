@@ -1,3 +1,4 @@
+import '../core/native/pyre_memory.dart';
 import '../services/ui_error_es_mx.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -1488,13 +1489,14 @@ class _ChatScreenState extends State<ChatScreen> {
     // THIS provider (so `_buildTurns`'s own pre-trim read against the
     // learned-limit cache decides), and is the exact shrunk window on a
     // context-recovery retry (set below, just before we recurse).
-    final turns = _buildTurns(
+    final turns = await _buildTurns(
       store,
       chat,
       guide: _inFlightGuide,
       maxHistoryMessages: _contextTrimWindow,
       provider: provider,
     );
+    if (!mounted || !_generating || _streamMessageId != assistantId) return;
     // 2026-07-04 (Gui approved): "Start reply with" prefill. When the preset
     // sets it, the filled text rides as a TRAILING ASSISTANT turn — the
     // Anthropic-native assistant prefix, which most local/RP OpenAI-compat
@@ -2472,11 +2474,18 @@ class _ChatScreenState extends State<ChatScreen> {
   /// never added to `chat.messages`, never persisted). The injection itself is
   /// the pure `injectGuide` inside `buildChatPrompt`; here we just resolve the
   /// position from settings and pass the note through.
-  List<ChatTurn> _buildTurns(AppStore store, Chat chat,
+  Future<List<ChatTurn>> _buildTurns(AppStore store, Chat chat,
       {String? guide,
       bool includePostHistory = true,
       int? maxHistoryMessages,
-      ApiProvider? provider}) {
+      ApiProvider? provider}) async {
+    List<MemoryCheckpoint>? validatedMemory;
+    try {
+      validatedMemory = await PyreMemory.validate(chat);
+    } catch (_) {
+      // Conserva la lectura compatible si el puente no está disponible.
+      debugPrint('No se pudo validar la memoria con el núcleo nativo.');
+    }
     // Use the selected responder for the system prompt (so the right
     // character's voice is described). For >1 member chats, also include
     // a brief roster so the LLM knows the other personas in the scene.
@@ -2542,7 +2551,7 @@ class _ChatScreenState extends State<ChatScreen> {
           store.learnedContextLimits['${provider.id}|${provider.model}'];
       if (learnedLimitTokens != null && learnedLimitTokens > 0) {
         final windowStart =
-            ltm.firstUncoveredIndex(chat).clamp(0, chat.messages.length);
+            ltm.firstUncoveredIndex(chat, validated: validatedMemory).clamp(0, chat.messages.length);
         final windowLen = chat.messages.length - windowStart;
         final estimated = _estimatePromptTokens(store, chat, character,
             persona, preset, windowStart);
@@ -2560,6 +2569,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     final inputs = ChatPromptInputs(
       chat: chat,
+      validatedMemory: validatedMemory,
       character: character,
       persona: persona,
       personaParty: personaParty,
@@ -3408,7 +3418,8 @@ class _ChatScreenState extends State<ChatScreen> {
           'No hay proveedor configurado. Abre Más → Conexiones API.');
       return;
     }
-    final turns = _buildTurns(store, chat);
+    final turns = await _buildTurns(store, chat);
+    if (!mounted || !_generating || _streamMessageId != last.id) return;
     // Continue nudge — preset override if provided (ST presets define it
     // as `continue_nudge_prompt`), else our default.
     final preset = store.activePreset;
@@ -3662,7 +3673,8 @@ class _ChatScreenState extends State<ChatScreen> {
     // Impersonate/Guide fix: drop the preset's post-history (char-voice
     // "stay in character") instructions — they contradict the OOC "write as
     // {{user}}" turn appended just below, which triggered refusals.
-    final turns = _buildTurns(store, chat, includePostHistory: false);
+    final turns = await _buildTurns(store, chat, includePostHistory: false);
+    if (!mounted || _generating) return;
     // Impersonation prompt — preset override if provided (ST presets define
     // it as `impersonation_prompt`), else our default. Wave CW tuned the
     // default; Wave CX.1 added the examples nudge. Guide Part 2 extracted the
@@ -4811,7 +4823,8 @@ class _ChatScreenState extends State<ChatScreen> {
           'No hay proveedor configurado. Abre Más → Conexiones API.');
       return;
     }
-    final turns = _buildTurns(store, chat, guide: guide);
+    final turns = await _buildTurns(store, chat, guide: guide);
+    if (!mounted || !_generating || _streamMessageId != m.id) return;
     final pinnedVariant = _streamVariantIndex;
     await _keepAliveStart(); // Wave BM
     try {

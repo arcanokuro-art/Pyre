@@ -103,6 +103,32 @@ impl Store {
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)
             .map_err(db_error)?;
+        let previous: Option<String> = tx
+            .query_row("SELECT document FROM profiles WHERE id = ?1", [&profile.id], |r| r.get(0))
+            .optional()
+            .map_err(db_error)?;
+        if let Some(previous) = previous {
+            let previous: Profile = serde_json::from_str(&previous).map_err(db_error)?;
+            if previous.kind != profile.kind {
+                return Err(DomainError::new(
+                    "tipo_inmutable",
+                    "El tipo del perfil no se puede cambiar al guardar una revisión.",
+                ));
+            }
+            // Un campo fijo ya guardado no puede desaparecer al editar.
+            let previous_fields = previous.fields;
+            for (path, _) in pyre_domain::fixed_fields(profile.kind) {
+                let get = |value: &serde_json::Value| {
+                    path.split('.').try_fold(value.clone(), |v, part| v.get(part).cloned())
+                };
+                if get(&previous_fields).is_some() && get(&profile.fields).is_none() {
+                    return Err(DomainError::new(
+                        "campo_fijo_ausente",
+                        "No se puede quitar un campo fijo del perfil.",
+                    ));
+                }
+            }
+        }
         let current: Option<u64> = tx
             .query_row(
                 "SELECT revision FROM profiles WHERE id = ?1",
@@ -247,6 +273,23 @@ mod tests {
             .query_row("SELECT count(*) FROM profile_revisions", [], |r| r.get(0))
             .unwrap();
         assert_eq!(count, 2);
+    }
+
+    #[test]
+    fn rejects_kind_changes_and_removal_of_fixed_fields() {
+        let mut db = Store::in_memory().unwrap();
+        let mut p = Profile {
+            id: "p".into(), kind: ProfileKind::CharHombre, revision: 1,
+            fields: json!({"identidad": {"genero": "hombre", "orientacion": "heterosexual"}}),
+        };
+        db.save_profile(&p, 0).unwrap();
+        p.revision = 2;
+        p.kind = ProfileKind::CharMujer;
+        assert_eq!(db.save_profile(&p, 1).unwrap_err().code, "tipo_inmutable");
+        p.kind = ProfileKind::CharHombre;
+        p.fields = json!({"identidad": {"genero": "hombre"}});
+        assert_eq!(db.save_profile(&p, 1).unwrap_err().code, "campo_fijo_ausente");
+        assert_eq!(db.load_profile("p").unwrap().unwrap().revision, 1);
     }
 
     #[test]

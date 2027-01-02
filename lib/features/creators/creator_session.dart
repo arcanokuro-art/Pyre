@@ -56,6 +56,7 @@ class CreatorSession extends StatefulWidget {
 class _CreatorSessionState extends State<CreatorSession> {
   late JsonMap _fields = Map<String, dynamic>.from(widget.document.fields);
   late JsonMap _metadata = Map<String, dynamic>.from(widget.document.metadata);
+  final _formKey = GlobalKey<CreatorFormState>();
   bool _saving = false;
   String? _error;
 
@@ -66,15 +67,16 @@ class _CreatorSessionState extends State<CreatorSession> {
   void _set(String key, dynamic value) => setState(() => _metadata[key] = value);
 
   Future<void> _save() async {
-    final name = (readPath(_fields, widget.document.kind == CreatorKind.charHombre ||
-      widget.document.kind == CreatorKind.charMujer ? 'identity.nombre' : 'identidad.nombre') as String? ?? '').trim();
-    if (name.isEmpty) {
-      setState(() => _error = 'El nombre es obligatorio.');
+    final form = _formKey.currentState;
+    final validation = form?.validateFields() ?? (form == null ? 'Espera a que cargue el creador.' : null);
+    if (validation != null) {
+      setState(() => _error = validation);
       return;
     }
+    final fields = form!.snapshot();
     setState(() { _saving = true; _error = null; });
     try {
-      final profile = widget.document.nextProfile(_fields, _metadata);
+      final profile = widget.document.nextProfile(fields, _metadata);
       final result = await (widget.save ?? PyreNative.saveProfile)(profile, widget.document.revision);
       if (mounted) {
         widget.onSaved?.call(result);
@@ -144,7 +146,7 @@ class _CreatorSessionState extends State<CreatorSession> {
       actions: [TextButton(onPressed: _saving ? null : _save, child: const Text('Guardar'))]),
     body: Column(children: [
       if (_error != null) Padding(padding: const EdgeInsets.all(8), child: Text(_error!)),
-      Expanded(child: CreatorForm(kind: widget.document.kind, initial: _fields, schema: widget.schema,
+      Expanded(child: CreatorForm(key: _formKey, kind: widget.document.kind, initial: _fields, schema: widget.schema,
         references: widget.references, onChanged: (value) => _fields = value,
         header: ExpansionTile(title: const Text('Avatar y galería'), children: [_media()]),
         footer: _user ? Column(children: [

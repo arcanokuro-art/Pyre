@@ -236,7 +236,7 @@ List<MemoryCheckpoint> findValidCheckpoints(Chat chat) {
   final contentAnchors = <int>{
     for (final c in chat.memoryCheckpoints)
       if (c.contentHash.isNotEmpty &&
-          c.anchorMessageIdx < chat.messages.length)
+          c.anchorMessageIdx >= 0 && c.anchorMessageIdx < chat.messages.length)
         c.anchorMessageIdx,
   };
   final contentHashes = contentAnchors.isEmpty
@@ -244,7 +244,7 @@ List<MemoryCheckpoint> findValidCheckpoints(Chat chat) {
       : computeContentHashesAtAnchors(chat.messages, contentAnchors);
   final valid = <MemoryCheckpoint>[];
   for (final c in chat.memoryCheckpoints) {
-    if (c.anchorMessageIdx >= chat.messages.length) continue;
+    if (c.deleted || c.anchorMessageIdx < 0 || c.anchorMessageIdx >= chat.messages.length) continue;
     // Branch check — an empty pathHash is the legacy always-valid sentinel.
     if (c.pathHash.isNotEmpty &&
         c.pathHash != computePathHash(chat.messages, c.anchorMessageIdx)) {
@@ -1020,9 +1020,9 @@ void wipeAllCheckpoints(Chat chat) {
 /// concatenates them as pure prose separated by blank lines — no
 /// "Checkpoint X of Y" labels would only fight the model's continuity
 /// when reading the recap as the established story.
-String buildRecapBlock(Chat chat) {
+String buildRecapBlock(Chat chat, {List<MemoryCheckpoint>? validated}) {
   if (!chat.memoryEnabled) return '';
-  final valid = findValidCheckpoints(chat);
+  final valid = validated ?? findValidCheckpoints(chat);
   if (valid.isEmpty) return '';
   final capped = valid.length > kMaxCheckpointsInPrompt
       ? valid.sublist(valid.length - kMaxCheckpointsInPrompt)
@@ -1086,9 +1086,9 @@ String recencyBoundedRecap(
 /// replayed, silently dropping context. With memory disabled we clamp to 0 so
 /// the full history replays. (Gating here means every consumer — the chat
 /// builder AND the token-breakdown panel — stays consistent with the recap.)
-int firstUncoveredIndex(Chat chat) {
+int firstUncoveredIndex(Chat chat, {List<MemoryCheckpoint>? validated}) {
   if (!chat.memoryEnabled) return 0;
-  final valid = findValidCheckpoints(chat);
+  final valid = validated ?? findValidCheckpoints(chat);
   if (valid.isEmpty) return 0;
   return valid.last.anchorMessageIdx + 1;
 }

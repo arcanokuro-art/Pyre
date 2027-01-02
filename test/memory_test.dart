@@ -705,6 +705,15 @@ void main() {
           memoryCheckpoints: ckpts,
         );
 
+    test('ignora anclas negativas y puntos eliminados', () {
+      final chat = chatWith([msg('a')], [
+        MemoryCheckpoint(id: 'negativo', summary: 'x', anchorMessageIdx: -1, pathHash: ''),
+        MemoryCheckpoint(id: 'baja', summary: 'x', anchorMessageIdx: 0, pathHash: '', deleted: true),
+      ]);
+      expect(findValidCheckpoints(chat), isEmpty);
+      expect(firstUncoveredIndex(chat), 0);
+    });
+
     test('no checkpoints → 0 orphans', () {
       expect(countOrphanedCheckpoints(chatWith([msg('a')], [])), 0);
     });

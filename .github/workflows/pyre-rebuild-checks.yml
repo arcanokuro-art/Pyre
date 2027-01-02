@@ -16,6 +16,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Comprobar contratos y dependencias Rust
+        run: cargo check --manifest-path rust/Cargo.toml --workspace --locked
       - name: Pruebas de dominio, almacenamiento y simulación
         run: cargo test --manifest-path rust/Cargo.toml --workspace
       - name: Análisis Rust
